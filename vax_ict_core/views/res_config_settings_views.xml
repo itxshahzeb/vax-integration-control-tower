@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.vax_ict_core</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Integration Control Tower" string="Integration Control Tower" name="vax_ict_core"
+                     groups="vax_ict_core.group_ict_admin">
+                    <block title="Security" name="ict_security">
+                        <setting string="Credential encryption"
+                                 help="The key is read from 'ict_encryption_key' in the Odoo configuration file, never from the database.">
+                            <field name="ict_encryption_configured" readonly="1"/>
+                            <div class="text-muted" invisible="ict_encryption_configured">
+                                Not configured: credentials cannot be saved until a key is set and the server restarted.
+                            </div>
+                            <button name="action_ict_reencrypt_credentials" type="object" string="Re-encrypt credentials"
+                                    class="btn-link" icon="oi-arrow-right" invisible="not ict_encryption_configured"
+                                    confirm="Re-encrypt every stored credential with the current primary key?"/>
+                        </setting>
+                        <setting string="Audit retention" help="Audit entries older than this are purged (and the purge itself is audited). 0 keeps them forever.">
+                            <field name="ict_audit_retention_days"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="ict_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'vax_ict_core', 'bin_size': False}</field>
+    </record>
+</odoo>

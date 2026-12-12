@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_integration_view_form_stripe" model="ir.ui.view">
+        <field name="name">ict.integration.form.stripe</field>
+        <field name="model">ict.integration</field>
+        <field name="inherit_id" ref="vax_ict_core.ict_integration_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Stripe" name="stripe" invisible="connector_key != 'stripe'">
+                    <field name="connector_key" invisible="1"/>
+                    <group>
+                        <group string="Matching">
+                            <field name="stripe_provider_ids" widget="many2many_tags" groups="vax_ict_core.group_ict_manager"/>
+                            <field name="stripe_reference_metadata_key"/>
+                        </group>
+                        <group string="API">
+                            <field name="stripe_api_version" placeholder="account default"/>
+                            <field name="stripe_signature_tolerance"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Stripe payments and refunds are matched to Odoo payment transactions by provider reference
+                        (the payment intent or refund ID), then by payment reference. Nothing is posted to accounting.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

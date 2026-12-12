@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_integration_view_list" model="ir.ui.view">
+        <field name="name">ict.integration.list</field>
+        <field name="model">ict.integration</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('draft', 'paused')">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="connector_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="environment" widget="badge" decoration-warning="environment == 'test'" decoration-info="environment == 'live'"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-danger="state == 'error'"/>
+                <field name="health" widget="badge" decoration-success="health == 'healthy'"
+                       decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                <field name="last_success_at"/>
+                <field name="last_webhook_at" optional="hide"/>
+                <field name="error_rate_24h" optional="show"/>
+                <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ict_integration_view_kanban" model="ir.ui.view">
+        <field name="name">ict.integration.kanban</field>
+        <field name="model">ict.integration</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="health"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="health" widget="badge" decoration-success="health == 'healthy'"
+                                   decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                        </div>
+                        <div class="text-muted"><field name="connector_id"/> · <field name="environment"/></div>
+                        <div class="small"><field name="health_message"/></div>
+                        <footer>
+                            <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                            <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="ict_integration_view_form" model="ir.ui.view">
+        <field name="name">ict.integration.form</field>
+        <field name="model">ict.integration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_credentials" type="object" string="Set credentials"
+                            class="btn-primary" invisible="credentials_complete or not id"
+                            groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_test_connection" type="object" string="Test connection"
+                            invisible="not id" groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary"
+                            invisible="state == 'active' or not credentials_complete" groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_pause" type="object" string="Pause" invisible="state != 'active'"
+                            groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_backfill" type="object" string="Fetch missed records"
+                            invisible="state != 'active'" groups="vax_ict_core.group_ict_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,paused"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="transaction_count" widget="statinfo" string="Transactions"/>
+                        </button>
+                        <button name="action_view_failed" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bolt">
+                            <field name="event_count" widget="statinfo" string="Events"/>
+                        </button>
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_job_count" widget="statinfo" string="Queued"/>
+                        </button>
+                        <button name="action_view_incidents" type="object" class="oe_stat_button" icon="fa-fire">
+                            <field name="open_incident_count" widget="statinfo" string="Incidents"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Test" bg_color="text-bg-warning" invisible="environment != 'test' or not active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Main Shopify store"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="connector_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="environment"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="health" widget="badge" decoration-success="health == 'healthy'"
+                                   decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                            <field name="health_message" invisible="not health_message"/>
+                            <field name="last_success_at"/>
+                            <field name="last_connection_test_at" invisible="not last_connection_test_at"/>
+                            <field name="last_connection_message" invisible="not last_connection_test_at"
+                                   decoration-danger="not last_connection_test_ok"/>
+                            <field name="last_connection_test_ok" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="General" name="general">
+                            <group>
+                                <group>
+                                    <field name="owner_id" widget="many2one_avatar_user"/>
+                                    <field name="timezone"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                </group>
+                                <group>
+                                    <field name="active" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Authentication" name="authentication" groups="vax_ict_core.group_ict_manager">
+                            <field name="credentials_complete" invisible="1"/>
+                            <p class="text-muted">
+                                Secrets are encrypted with a key kept outside the database and are never shown again.
+                                The fingerprint tells two values apart without revealing them.
+                            </p>
+                            <field name="credential_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="label"/>
+                                    <field name="is_set" string="Stored"/>
+                                    <field name="fingerprint"/>
+                                    <field name="set_at"/>
+                                    <field name="set_by_id"/>
+                                </list>
+                            </field>
+                            <button name="action_set_credentials" type="object" string="Set or replace credentials"
+                                    class="btn-secondary" icon="fa-key"/>
+                            <group class="mt-3">
+                                <field name="token_expires_at"/>
+                            </group>
+                        </page>
+                        <page string="Webhooks" name="webhooks" groups="vax_ict_core.group_ict_manager">
+                            <group>
+                                <field name="webhook_url" widget="CopyClipboardChar" readonly="1"/>
+                                <field name="webhook_verified"/>
+                                <field name="last_webhook_at"/>
+                                <field name="webhook_rejected_count"/>
+                                <field name="last_rejected_at" invisible="not last_rejected_at"/>
+                                <field name="webhook_max_bytes"/>
+                            </group>
+                            <field name="webhook_setup_info" readonly="1" class="text-muted" invisible="not webhook_setup_info"/>
+                            <button name="action_regenerate_webhook_token" type="object" string="Generate a new webhook URL"
+                                    class="btn-link" groups="vax_ict_core.group_ict_admin"
+                                    confirm="The current URL stops working. Update it at the provider. Continue?"/>
+                        </page>
+                        <page string="Synchronization" name="sync">
+                            <group>
+                                <group>
+                                    <field name="direction"/>
+                                    <field name="sync_interval"/>
+                                    <field name="sync_window_days"/>
+                                    <field name="batch_size"/>
+                                </group>
+                                <group>
+                                    <field name="last_sync_at"/>
+                                    <field name="last_sync_state"/>
+                                    <field name="pagination_state" invisible="not pagination_state"/>
+                                </group>
+                            </group>
+                            <field name="schedule_ids" context="{'default_integration_id': id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                    <field name="interval"/>
+                                    <field name="window_days"/>
+                                    <field name="next_run_at"/>
+                                    <field name="last_run_at"/>
+                                    <field name="last_run_state"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Mappings" name="mappings">
+                            <field name="mapping_ids" context="{'default_integration_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="direction"/>
+                                    <field name="external_field"/>
+                                    <field name="odoo_model"/>
+                                    <field name="odoo_field"/>
+                                    <field name="transform_key"/>
+                                    <field name="required"/>
+                                    <field name="default_value"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Recovery" name="recovery">
+                            <group>
+                                <group string="Retries">
+                                    <field name="retry_limit"/>
+                                    <field name="backoff_base"/>
+                                    <field name="backoff_max"/>
+                                </group>
+                                <group string="Retry these failures">
+                                    <field name="retry_rate_limit"/>
+                                    <field name="retry_network"/>
+                                    <field name="retry_provider_server"/>
+                                    <field name="retry_unknown"/>
+                                </group>
+                                <group string="Dead-letter">
+                                    <field name="dead_letter_incident"/>
+                                    <field name="dead_letter_severity" invisible="not dead_letter_incident"/>
+                                </group>
+                            </group>
+                            <p class="text-muted">
+                                Authentication, authorization, validation and business-conflict failures are never
+                                retried automatically: they go straight to dead-letter.
+                            </p>
+                        </page>
+                        <page string="Monitoring" name="monitoring">
+                            <group>
+                                <group>
+                                    <field name="active_health_check"/>
+                                    <field name="failure_rate_threshold"/>
+                                    <field name="stale_after_hours"/>
+                                </group>
+                                <group>
+                                    <field name="error_rate_24h"/>
+                                    <field name="avg_duration_ms"/>
+                                    <field name="last_health_check_at"/>
+                                </group>
+                            </group>
+                            <field name="alert_rule_ids" context="{'default_integration_id': id, 'default_company_id': company_id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="trigger_type"/>
+                                    <field name="threshold"/>
+                                    <field name="severity"/>
+                                    <field name="notification_policy"/>
+                                    <field name="recipient_ids" widget="many2many_tags"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Retention" name="retention">
+                            <group>
+                                <group>
+                                    <field name="store_raw_payload"/>
+                                    <field name="payload_retention_days"/>
+                                    <field name="event_retention_days"/>
+                                </group>
+                                <group>
+                                    <field name="transaction_retention_days"/>
+                                    <field name="reconciliation_retention_days"/>
+                                    <field name="redact_keys" placeholder="e.g. note, gift_message"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ict_integration_view_search" model="ir.ui.view">
+        <field name="name">ict.integration.search</field>
+        <field name="model">ict.integration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="connector_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="active_state" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="unhealthy" string="Unhealthy" domain="[('health', 'in', ('degraded', 'down'))]"/>
+                <filter name="live" string="Live" domain="[('environment', '=', 'live')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_connector" string="Connector" context="{'group_by': 'connector_id'}"/>
+                    <filter name="group_health" string="Health" context="{'group_by': 'health'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ict_integration_action" model="ir.actions.act_window">
+        <field name="name">Integrations</field>
+        <field name="res_model">ict.integration</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect your first integration</p>
+            <p>Pick a connector (install the Shopify or Stripe addon), set its credentials, test the connection and activate it.</p>
+        </field>
+    </record>
+
+    <record id="ict_tag_action" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">ict.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="ict_tag_view_list" model="ir.ui.view">
+        <field name="name">ict.tag.list</field>
+        <field name="model">ict.tag</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+</odoo>

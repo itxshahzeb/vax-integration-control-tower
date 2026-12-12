@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_event_view_list" model="ir.ui.view">
+        <field name="name">ict.event.list</field>
+        <field name="model">ict.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state in ('failed', 'dead')" decoration-muted="state == 'ignored'">
+                <field name="received_at"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="event_type"/>
+                <field name="provider_event_id"/>
+                <field name="external_reference" optional="show"/>
+                <field name="source" optional="hide"/>
+                <field name="signature_valid" optional="show"/>
+                <field name="duplicate_count" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'processed'"
+                       decoration-info="state == 'queued'" decoration-danger="state in ('failed', 'dead')"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_event_view_form" model="ir.ui.view">
+        <field name="name">ict.event.form</field>
+        <field name="model">ict.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="provider_event_id"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="integration_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="event_type"/>
+                            <field name="external_id"/>
+                            <field name="external_reference"/>
+                            <field name="transaction_id"/>
+                        </group>
+                        <group>
+                            <field name="received_at"/>
+                            <field name="source"/>
+                            <field name="signature_valid"/>
+                            <field name="payload_hash"/>
+                            <field name="payload_size"/>
+                            <field name="duplicate_count"/>
+                            <field name="last_duplicate_at" invisible="not duplicate_count"/>
+                            <field name="processed_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sanitized payload" name="payload">
+                            <field name="sanitized_payload" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                        </page>
+                        <page string="Raw payload" name="raw" groups="vax_ict_core.group_ict_admin">
+                            <p class="text-muted">Kept only until processed unless the integration keeps raw payloads. May contain personal data.</p>
+                            <field name="raw_payload" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ict_event_view_search" model="ir.ui.view">
+        <field name="name">ict.event.search</field>
+        <field name="model">ict.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="provider_event_id"/>
+                <field name="external_id"/>
+                <field name="external_reference"/>
+                <field name="event_type"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="failed" string="Failed" domain="[('state', 'in', ('failed', 'dead'))]"/>
+                <filter name="queued" string="Queued" domain="[('state', '=', 'queued')]"/>
+                <filter name="duplicates" string="With duplicates" domain="[('duplicate_count', '>', 0)]"/>
+                <separator/>
+                <filter name="received_at" string="Received" date="received_at"/>
+                <group>
+                    <filter name="group_integration" string="Integration" context="{'group_by': 'integration_id'}"/>
+                    <filter name="group_type" string="Event type" context="{'group_by': 'event_type'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="ict_event_action" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">ict.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No event received yet</p>
+            <p>Webhooks and backfilled records appear here once an integration is active.</p>
+        </field>
+    </record>
+</odoo>

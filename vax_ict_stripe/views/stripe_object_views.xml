@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vax_stripe_object_view_list" model="ir.ui.view">
+        <field name="name">vax.stripe.object.list</field>
+        <field name="model">vax.stripe.object</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="status in ('canceled', 'failed')">
+                <field name="stripe_created_at"/>
+                <field name="integration_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="object_type"/>
+                <field name="stripe_id"/>
+                <field name="reference"/>
+                <field name="status" widget="badge"/>
+                <field name="amount" sum="Gross"/>
+                <field name="fee" sum="Fees"/>
+                <field name="net" sum="Net"/>
+                <field name="currency_id"/>
+                <field name="settlement_currency_code" optional="hide"/>
+                <field name="payment_transaction_id"/>
+                <field name="matched" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="vax_stripe_object_view_form" model="ir.ui.view">
+        <field name="name">vax.stripe.object.form</field>
+        <field name="model">vax.stripe.object</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_payment" type="object" string="Open Odoo payment" invisible="not payment_transaction_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="stripe_id"/></h1>
+                        <field name="object_type"/>
+                    </div>
+                    <group>
+                        <group string="Amounts">
+                            <field name="amount"/>
+                            <field name="fee"/>
+                            <field name="net"/>
+                            <field name="currency_id"/>
+                            <field name="settlement_currency_code"/>
+                        </group>
+                        <group string="Stripe">
+                            <field name="status"/>
+                            <field name="stripe_created_at"/>
+                            <field name="arrival_date" invisible="object_type != 'payout'"/>
+                            <field name="payment_intent_id"/>
+                            <field name="charge_id"/>
+                            <field name="balance_transaction_id"/>
+                            <field name="livemode"/>
+                            <field name="last_event_type"/>
+                        </group>
+                        <group string="Odoo">
+                            <field name="integration_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="reference"/>
+                            <field name="description"/>
+                            <field name="payment_transaction_id"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        A succeeded payment is not a bank payout: fees and the net amount come from Stripe's balance
+                        transaction, payouts are separate records. Nothing here is posted to accounting.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="vax_stripe_object_view_search" model="ir.ui.view">
+        <field name="name">vax.stripe.object.search</field>
+        <field name="model">vax.stripe.object</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="stripe_id"/>
+                <field name="reference"/>
+                <field name="payment_intent_id"/>
+                <field name="integration_id"/>
+                <filter name="payments" string="Payments" domain="[('object_type', '=', 'payment_intent')]"/>
+                <filter name="refunds" string="Refunds" domain="[('object_type', '=', 'refund')]"/>
+                <filter name="disputes" string="Disputes" domain="[('object_type', '=', 'dispute')]"/>
+                <filter name="payouts" string="Payouts" domain="[('object_type', '=', 'payout')]"/>
+                <separator/>
+                <filter name="unmatched" string="Not matched" domain="[('matched', '=', False), ('object_type', 'in', ('payment_intent', 'refund'))]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'object_type'}"/>
+                    <filter name="group_currency" string="Currency" context="{'group_by': 'currency_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'stripe_created_at:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="vax_stripe_object_view_pivot" model="ir.ui.view">
+        <field name="name">vax.stripe.object.pivot</field>
+        <field name="model">vax.stripe.object</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="object_type" type="row"/>
+                <field name="currency_id" type="col"/>
+                <field name="amount" type="measure"/>
+                <field name="fee" type="measure"/>
+                <field name="net" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="vax_stripe_object_action" model="ir.actions.act_window">
+        <field name="name">Stripe records</field>
+        <field name="res_model">vax.stripe.object</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No Stripe record yet</p>
+            <p>Payments, refunds, disputes and payouts appear here as Stripe events are processed.</p>
+        </field>
+    </record>
+    <menuitem id="menu_vax_stripe_objects" name="Stripe records" parent="vax_ict_core.menu_ict_operations"
+              action="vax_stripe_object_action" sequence="60"/>
+</odoo>

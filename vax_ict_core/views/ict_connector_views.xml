@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_connector_view_list" model="ir.ui.view">
+        <field name="name">ict.connector.list</field>
+        <field name="model">ict.connector</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="technical_key"/>
+                <field name="version"/>
+                <field name="installed_module"/>
+                <field name="service_available"/>
+                <field name="integration_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_connector_view_form" model="ir.ui.view">
+        <field name="name">ict.connector.form</field>
+        <field name="model">ict.connector</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="technical_key" readonly="1"/>
+                            <field name="version"/>
+                            <field name="installed_module" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="service_available"/>
+                            <field name="integration_count"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <separator string="Supported features"/>
+                    <field name="supported_features"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ict_connector_action" model="ir.actions.act_window">
+        <field name="name">Connectors</field>
+        <field name="res_model">ict.connector</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No connector installed</p>
+            <p>Install a connector addon such as Shopify or Stripe for Integration Control Tower.</p>
+        </field>
+    </record>
+</odoo>

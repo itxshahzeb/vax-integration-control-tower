@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#2c3e50}
+.g{width:1200px;padding:36px 40px;box-sizing:border-box;background:#f4f6fa}
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.tag{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;padding:6px 14px;border-radius:20px}
+.hd h1{margin:0;font-size:26px;color:#1b2a4a}
+.row{display:flex;gap:18px}
+.c{flex:1;background:#fff;border-radius:14px;border:1px solid #e3e8f0;box-shadow:0 6px 18px rgba(27,42,74,.07);padding:20px 20px 22px;position:relative}
+.n{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:12px}
+.c h3{margin:0 0 10px;font-size:17px;color:#1b2a4a}
+.path{font-size:13px;color:#4a5568;background:#f4f6fa;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.5}
+.path b{color:#1b2a4a}
+.chk{font-size:13.5px;margin:6px 0;display:flex;align-items:center;gap:8px}
+.box{width:16px;height:16px;border-radius:4px;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 16px}
+.key{font-family:Menlo,Consolas,monospace;font-size:13px;background:#1b2a4a;color:#d6e2f5;border-radius:8px;padding:9px 11px;margin:8px 0 6px;letter-spacing:.3px}
+.note{font-size:12.5px;color:#7f8c8d;line-height:1.45}
+.arrow{position:absolute;right:-16px;top:44%;font-size:20px;color:#a0aec0;z-index:2}
+.foot{margin-top:20px;font-size:13px;color:#4a5568;background:#fff;border:1px dashed #c3ccda;border-radius:10px;padding:10px 14px}
+</style></head><body>
+<div class="g" id="shopify">
+ <div class="hd"><span class="tag" style="background:#5e8e3e">Shopify admin</span><h1>Get your Shopify API credentials</h1></div>
+ <div class="row">
+  <div class="c"><div class="n" style="background:#5e8e3e">1</div><h3>Create a custom app</h3>
+   <div class="path"><b>Settings</b> › Apps and sales channels › <b>Develop apps</b> › <b>Create an app</b></div>
+   <div class="note">Name it e.g. <i>Odoo Control Tower</i>. Allow custom app development if Shopify asks.</div><span class="arrow">➜</span></div>
+  <div class="c"><div class="n" style="background:#5e8e3e">2</div><h3>Choose API scopes</h3>
+   <div class="path"><b>Configuration</b> › Admin API integration › <b>Configure</b></div>
+   <div class="chk"><span class="box" style="background:#5e8e3e">✓</span>read_orders</div>
+   <div class="chk"><span class="box" style="background:#5e8e3e">✓</span>read_customers</div>
+   <div class="chk"><span class="box" style="background:#5e8e3e">✓</span>read_products</div><span class="arrow">➜</span></div>
+  <div class="c"><div class="n" style="background:#5e8e3e">3</div><h3>Install &amp; copy token</h3>
+   <div class="path"><b>Install app</b> › API credentials › Admin API access token › <b>Reveal once</b></div>
+   <div class="key">shpat_••••••••••••••••</div>
+   <div class="note">Shown only once — store it safely.</div><span class="arrow">➜</span></div>
+  <div class="c"><div class="n" style="background:#5e8e3e">4</div><h3>Copy the API secret key</h3>
+   <div class="path"><b>API credentials</b> › API key and secret key</div>
+   <div class="key">API secret key ••••••••</div>
+   <div class="note">Used by Odoo to verify webhook signatures.</div></div>
+ </div>
+ <div class="foot">In Odoo: <b>Control Tower › Configuration › Integrations › New › Shopify</b> → enter the shop domain → <b>Set or replace credentials</b> → paste token &amp; secret → <b>Test connection</b> → <b>Activate</b> → <b>Register webhooks in Shopify</b>.</div>
+</div>
+<div style="height:30px"></div>
+<div class="g" id="stripe">
+ <div class="hd"><span class="tag" style="background:#5851db">Stripe dashboard</span><h1>Get your Stripe API key and webhook secret</h1></div>
+ <div class="row">
+  <div class="c"><div class="n" style="background:#5851db">1</div><h3>Create a restricted key</h3>
+   <div class="path"><b>Developers</b> › API keys › <b>Create restricted key</b></div>
+   <div class="note">Use test mode for a Test integration, live mode for Production.</div><span class="arrow">➜</span></div>
+  <div class="c"><div class="n" style="background:#5851db">2</div><h3>Grant read access</h3>
+   <div class="chk"><span class="box" style="background:#5851db">R</span>PaymentIntents · Charges</div>
+   <div class="chk"><span class="box" style="background:#5851db">R</span>Refunds · Disputes</div>
+   <div class="chk"><span class="box" style="background:#5851db">R</span>Payouts · Balance · Events</div>
+   <div class="key">rk_test_••••••••••••</div><span class="arrow">➜</span></div>
+  <div class="c"><div class="n" style="background:#5851db">3</div><h3>Add a webhook endpoint</h3>
+   <div class="path"><b>Developers</b> › Webhooks › <b>Add endpoint</b></div>
+   <div class="note">Paste the <b>Webhook URL</b> from the Odoo integration and select the events listed on its Webhooks tab.</div><span class="arrow">➜</span></div>
+  <div class="c"><div class="n" style="background:#5851db">4</div><h3>Copy the signing secret</h3>
+   <div class="path">Endpoint › <b>Signing secret</b> › Reveal</div>
+   <div class="key">whsec_••••••••••••</div>
+   <div class="note">Odoo checks every event's signature with it.</div></div>
+ </div>
+ <div class="foot">In Odoo: <b>Integrations › New › Stripe</b> → <b>Set or replace credentials</b> → paste key &amp; signing secret → choose payment providers on the <b>Stripe</b> tab → <b>Test connection</b> → <b>Activate</b>.</div>
+</div>
+</body></html>

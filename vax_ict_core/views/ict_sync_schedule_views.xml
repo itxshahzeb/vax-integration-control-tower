@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_sync_schedule_view_list" model="ir.ui.view">
+        <field name="name">ict.sync.schedule.list</field>
+        <field name="model">ict.sync.schedule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="integration_id"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="interval"/>
+                <field name="window_days"/>
+                <field name="next_run_at"/>
+                <field name="last_run_at"/>
+                <field name="last_run_state"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_sync_schedule_action" model="ir.actions.act_window">
+        <field name="name">Schedules</field>
+        <field name="res_model">ict.sync.schedule</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

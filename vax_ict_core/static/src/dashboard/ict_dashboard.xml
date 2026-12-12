@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="vax_ict_core.IctDashboard">
+        <div class="o_action o_ict_dashboard">
+            <div class="o_control_panel o_ict_cp d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom">
+                <h4 class="m-0 me-auto o_ict_title">Integration Control Tower</h4>
+                <select class="form-select form-select-sm w-auto o_ict_integration" t-on-change="setIntegration"
+                        t-if="state.data and state.data.integrations.length > 1">
+                    <option value="">All integrations</option>
+                    <t t-foreach="state.data.integrations" t-as="i" t-key="i.id">
+                        <option t-att-value="i.id" t-att-selected="state.integrationId === i.id" t-esc="i.name"/>
+                    </t>
+                </select>
+                <select class="form-select form-select-sm w-auto o_ict_period" t-on-change="setPeriod">
+                    <t t-foreach="periods" t-as="p" t-key="p.key">
+                        <option t-att-value="p.key" t-att-selected="state.period === p.key" t-esc="p.label"/>
+                    </t>
+                </select>
+                <button class="btn btn-sm btn-secondary o_ict_refresh" t-on-click="() => this.load()" title="Refresh">
+                    <i t-att-class="'fa fa-refresh' + (state.loading ? ' fa-spin' : '')"/> Refresh
+                </button>
+            </div>
+
+            <div class="o_content o_ict_scroll">
+                <div class="o_ict_inner">
+                    <!-- Error -->
+                    <div t-if="state.error" class="alert alert-danger o_ict_error" role="alert">
+                        <i class="fa fa-exclamation-circle me-1"/> <t t-esc="state.error"/>
+                        <button class="btn btn-link btn-sm" t-on-click="() => this.load()">Try again</button>
+                    </div>
+                    <!-- First load -->
+                    <div t-elif="!state.data" class="o_ict_loading text-center text-muted py-5">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"/>
+                    </div>
+                    <!-- Nothing configured -->
+                    <div t-elif="state.data.empty" class="o_ict_empty text-center py-5">
+                        <i class="fa fa-plug fa-3x text-muted mb-3"/>
+                        <h3>No integration yet</h3>
+                        <p class="text-muted">Add a Shopify or Stripe integration, test it and activate it. Its health, events and failures will show up here.</p>
+                        <button t-if="state.isManager" class="btn btn-primary"
+                                t-on-click="() => this.openXmlId('vax_ict_core.ict_integration_action')">Add an integration</button>
+                    </div>
+                    <t t-else="">
+                        <t t-set="d" t-value="state.data"/>
+                        <t t-set="k" t-value="d.kpis"/>
+                        <!-- KPI cards -->
+                        <div class="o_ict_kpis">
+                            <div class="o_ict_kpi" t-on-click="() => this.openXmlId('vax_ict_core.ict_integration_action')">
+                                <span class="o_ict_kpi_label">Connectors</span>
+                                <span class="o_ict_kpi_value"><t t-esc="k.connectors_healthy"/> / <t t-esc="k.connectors_total"/></span>
+                                <span class="o_ict_kpi_sub">healthy</span>
+                            </div>
+                            <div class="o_ict_kpi" t-on-click="() => this.openEvents(false, 'Events')">
+                                <span class="o_ict_kpi_label">Events received</span>
+                                <span class="o_ict_kpi_value" t-esc="fmt(k.events)"/>
+                                <span class="o_ict_kpi_sub"><t t-esc="fmt(k.events_duplicate)"/> duplicates · <t t-esc="fmt(k.events_rejected)"/> rejected</span>
+                            </div>
+                            <div class="o_ict_kpi" t-on-click="() => this.openTransactions(['success'], 'Successful transactions')">
+                                <span class="o_ict_kpi_label">Success rate</span>
+                                <span class="o_ict_kpi_value" t-esc="k.success_rate === null ? '–' : k.success_rate + '%'"/>
+                                <span class="o_ict_kpi_sub"><t t-esc="fmt(k.tx_success)"/> of <t t-esc="fmt(k.transactions)"/> · avg <t t-esc="fmt(k.avg_ms)"/> ms</span>
+                            </div>
+                            <div t-att-class="'o_ict_kpi' + (k.tx_failed ? ' o_ict_kpi_danger' : '')"
+                                 t-on-click="() => this.openTransactions(['failed', 'dead'], 'Failed transactions')">
+                                <span class="o_ict_kpi_label">Failed</span>
+                                <span class="o_ict_kpi_value" t-esc="fmt(k.tx_failed)"/>
+                                <span class="o_ict_kpi_sub"><t t-esc="fmt(k.tx_dead)"/> dead-letter</span>
+                            </div>
+                            <div class="o_ict_kpi" t-on-click="() => this.openList('ict.retry.job', 'Retry queue', [['state', 'in', ['pending', 'running', 'awaiting_approval']]])">
+                                <span class="o_ict_kpi_label">Queue</span>
+                                <span class="o_ict_kpi_value" t-esc="fmt(k.queue_depth)"/>
+                                <span class="o_ict_kpi_sub">
+                                    <t t-if="k.oldest_pending_minutes">oldest due <t t-esc="k.oldest_pending_minutes"/> min</t>
+                                    <t t-else="">nothing overdue</t>
+                                    <t t-if="k.awaiting_approval"> · <t t-esc="k.awaiting_approval"/> to approve</t>
+                                </span>
+                            </div>
+                            <div t-att-class="'o_ict_kpi' + (k.critical_incidents ? ' o_ict_kpi_danger' : '')"
+                                 t-on-click="() => this.openList('ict.incident', 'Open incidents', [['is_open', '=', true]], [[false, 'kanban'], [false, 'list'], [false, 'form']])">
+                                <span class="o_ict_kpi_label">Open incidents</span>
+                                <span class="o_ict_kpi_value" t-esc="fmt(k.open_incidents)"/>
+                                <span class="o_ict_kpi_sub"><t t-esc="k.critical_incidents"/> high or critical<t t-if="k.mttr_hours"> · MTTR <t t-esc="k.mttr_hours"/> h</t></span>
+                            </div>
+                            <div class="o_ict_kpi" t-on-click="() => this.openList('ict.reconciliation.line', 'Discrepancies', [['state', '=', 'open']])">
+                                <span class="o_ict_kpi_label">Differences to review</span>
+                                <span class="o_ict_kpi_value" t-esc="fmt(k.open_discrepancies)"/>
+                                <span class="o_ict_kpi_sub">from reconciliation</span>
+                            </div>
+                        </div>
+
+                        <div class="o_ict_grid">
+                            <!-- Trend -->
+                            <section class="o_ict_card o_ict_span2">
+                                <header><b>Transaction outcomes</b><span class="text-muted ms-2" t-esc="periodLabel"/></header>
+                                <div class="o_ict_chart" t-if="d.kpis.transactions"><canvas t-ref="trendChart"/></div>
+                                <div t-else="" class="o_ict_none">No transaction in this period.</div>
+                            </section>
+
+                            <!-- Health -->
+                            <section class="o_ict_card">
+                                <header><b>Connector health</b></header>
+                                <ul class="o_ict_rows">
+                                    <li t-foreach="d.health" t-as="h" t-key="h.id" t-on-click="() => this.openRecord('ict.integration', h.id)">
+                                        <span t-att-class="'o_ict_dot o_ict_dot_' + h.health"/>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex justify-content-between">
+                                                <b class="text-truncate" t-esc="h.name"/>
+                                                <span t-att-class="'o_ict_health o_ict_health_' + h.health" t-esc="healthLabel(h.health)"/>
+                                            </div>
+                                            <div class="small text-muted text-truncate">
+                                                <t t-esc="h.connector"/><t t-if="h.environment === 'test'"> · test</t>
+                                                · last success <t t-esc="ago(h.last_success_at)"/>
+                                                · last event <t t-esc="ago(h.last_webhook_at)"/>
+                                            </div>
+                                            <div t-if="h.message and h.health !== 'healthy'" class="small text-danger text-truncate" t-esc="h.message"/>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <!-- Recent failures -->
+                            <section class="o_ict_card o_ict_span2">
+                                <header>
+                                    <b>Recent failures</b>
+                                    <a class="ms-auto" t-on-click="() => this.openXmlId('vax_ict_core.ict_transaction_failed_action')">All failures</a>
+                                </header>
+                                <div t-if="!d.failures.length" class="o_ict_none"><i class="fa fa-check-circle text-success me-1"/>No failed transaction.</div>
+                                <div t-else="" class="table-responsive">
+                                <table class="table table-sm table-hover mb-0 o_ict_table">
+                                    <tbody>
+                                        <tr t-foreach="d.failures" t-as="f" t-key="f.id">
+                                            <td class="o_ict_link" t-on-click="() => this.openRecord('ict.transaction', f.id)">
+                                                <b t-esc="f.name"/>
+                                                <div class="small text-muted" t-esc="f.message"/>
+                                            </td>
+                                            <td class="small text-nowrap d-none d-md-table-cell" t-esc="f.connector"/>
+                                            <td class="small text-nowrap d-none d-md-table-cell"><span class="badge text-bg-light" t-esc="f.category"/></td>
+                                            <td class="small text-nowrap">
+                                                <span t-att-class="'badge ' + (f.status === 'dead' ? 'text-bg-danger' : 'text-bg-warning')"
+                                                      t-esc="f.status === 'dead' ? 'Dead-letter' : 'Retrying'"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <button t-if="f.retry and state.isOperator" class="btn btn-sm btn-outline-primary"
+                                                        t-on-click="() => this.retry(f.id)">Retry</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                </div>
+                            </section>
+
+                            <!-- Reconciliation -->
+                            <section class="o_ict_card">
+                                <header>
+                                    <b>Reconciliation</b>
+                                    <a t-if="state.isManager" class="ms-auto" t-on-click="newReconciliation">New run</a>
+                                </header>
+                                <div t-if="!d.reconciliations.length" class="o_ict_none">No reconciliation run yet.</div>
+                                <ul t-else="" class="o_ict_rows">
+                                    <li t-foreach="d.reconciliations" t-as="r" t-key="r.id" t-on-click="() => this.openRecord('ict.reconciliation', r.id)">
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex justify-content-between">
+                                                <b class="text-truncate" t-esc="r.name"/>
+                                                <span class="small text-muted text-nowrap" t-esc="r.state"/>
+                                            </div>
+                                            <div class="small">
+                                                <span class="text-success"><t t-esc="fmt(r.matched)"/> matched</span> ·
+                                                <span t-att-class="r.differences ? 'text-danger' : 'text-muted'"><t t-esc="fmt(r.differences)"/> differences</span>
+                                                <t t-if="r.open"> · <t t-esc="r.open"/> to review</t>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <!-- Incidents -->
+                            <section class="o_ict_card">
+                                <header>
+                                    <b>Open incidents</b>
+                                    <a class="ms-auto" t-on-click="() => this.openXmlId('vax_ict_core.ict_incident_action')">Board</a>
+                                </header>
+                                <div t-if="!d.incidents.length" class="o_ict_none"><i class="fa fa-check-circle text-success me-1"/>No open incident.</div>
+                                <ul t-else="" class="o_ict_rows">
+                                    <li t-foreach="d.incidents" t-as="i" t-key="i.id" t-on-click="() => this.openRecord('ict.incident', i.id)">
+                                        <span t-att-class="'o_ict_sev o_ict_sev_' + i.severity" t-esc="i.severity"/>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <b class="d-block text-truncate" t-esc="i.title"/>
+                                            <span class="small text-muted"><t t-esc="i.owner or 'Unassigned'"/> · <t t-esc="i.occurrences"/>×</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <!-- Retry queue -->
+                            <section class="o_ict_card">
+                                <header>
+                                    <b>Retry queue</b>
+                                    <a class="ms-auto" t-on-click="() => this.openXmlId('vax_ict_core.ict_retry_job_action')">Queue</a>
+                                </header>
+                                <div t-if="!d.queue.length" class="o_ict_none">The queue is empty.</div>
+                                <ul t-else="" class="o_ict_rows">
+                                    <li t-foreach="d.queue" t-as="j" t-key="j.id" t-on-click="() => this.openRecord('ict.retry.job', j.id)">
+                                        <div class="flex-grow-1 min-w-0">
+                                            <b class="d-block text-truncate" t-esc="j.name"/>
+                                            <span class="small text-muted"><t t-esc="j.kind"/> · attempt <t t-esc="j.attempt"/> · <t t-esc="j.connector"/></span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <!-- Quick actions -->
+                            <section class="o_ict_card">
+                                <header><b>Quick actions</b></header>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-light text-start" t-on-click="() => this.openXmlId('vax_ict_core.ict_transaction_action')">
+                                        <i class="fa fa-exchange me-2"/>Search transactions</button>
+                                    <button class="btn btn-light text-start" t-on-click="() => this.openXmlId('vax_ict_core.ict_reconciliation_line_action')">
+                                        <i class="fa fa-balance-scale me-2"/>Review differences</button>
+                                    <button class="btn btn-light text-start" t-on-click="() => this.openXmlId('vax_ict_core.ict_event_action')">
+                                        <i class="fa fa-bolt me-2"/>Event log</button>
+                                    <button t-if="state.isManager" class="btn btn-light text-start" t-on-click="() => this.openXmlId('vax_ict_core.ict_integration_action')">
+                                        <i class="fa fa-plug me-2"/>Integrations</button>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

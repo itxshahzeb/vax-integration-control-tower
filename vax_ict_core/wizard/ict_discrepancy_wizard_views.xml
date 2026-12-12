@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_discrepancy_wizard_view_form" model="ir.ui.view">
+        <field name="name">ict.discrepancy.wizard.form</field>
+        <field name="model">ict.discrepancy.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="line_ids" invisible="1"/>
+                <group>
+                    <field name="decision" readonly="1"/>
+                    <field name="note" placeholder="What was done, or why this difference is expected"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

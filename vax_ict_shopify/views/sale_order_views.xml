@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view_form_shopify" model="ir.ui.view">
+        <field name="name">sale.order.form.shopify</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Shopify" name="vax_shopify" invisible="not vax_shopify_order_id">
+                    <group>
+                        <group>
+                            <field name="vax_ict_integration_id"/>
+                            <field name="vax_shopify_order_id"/>
+                            <field name="vax_shopify_order_name"/>
+                            <field name="vax_shopify_created_at"/>
+                        </group>
+                        <group>
+                            <field name="vax_shopify_financial_status"/>
+                            <field name="vax_shopify_fulfillment_status"/>
+                            <field name="vax_shopify_cancelled"/>
+                            <field name="vax_shopify_total"/>
+                            <field name="vax_shopify_refunded_amount"/>
+                        </group>
+                    </group>
+                    <field name="vax_shopify_refund_ids" readonly="1">
+                        <list>
+                            <field name="shopify_refund_id"/>
+                            <field name="refunded_at"/>
+                            <field name="amount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_view_search_shopify" model="ir.ui.view">
+        <field name="name">sale.order.search.shopify</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <filter name="vax_shopify" string="From Shopify" domain="[('vax_shopify_order_id', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

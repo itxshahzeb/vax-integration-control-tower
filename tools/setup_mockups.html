@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#e9edf3;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#2d3748}
+.m{width:1100px;margin:20px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08);position:relative}
+.bar{height:34px;background:#eef1f5;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #dde3ea}
+.dot{width:11px;height:11px;border-radius:50%;background:#cfd6df}
+.url{margin-left:14px;background:#fff;border:1px solid #dde3ea;border-radius:6px;font-size:12px;color:#718096;padding:3px 12px;width:420px}
+.app{display:flex;min-height:520px}
+.side{width:210px;background:#f7f8fa;border-right:1px solid #e6eaf0;padding:16px 0}
+.side div{padding:9px 20px;font-size:13.5px;color:#4a5568}
+.side .on{background:#e4e9f2;color:#1a202c;font-weight:700;border-left:3px solid var(--a)}
+.main{flex:1;padding:24px 30px}
+.crumb{font-size:12.5px;color:#718096;margin-bottom:6px}
+h2{margin:0 0 18px;font-size:22px;color:#1a202c}
+.card{border:1px solid #e2e8f0;border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.card h4{margin:0 0 12px;font-size:15px;color:#1a202c}
+.btn{display:inline-block;background:var(--a);color:#fff;font-size:13px;font-weight:700;padding:8px 16px;border-radius:7px}
+.btn.g{background:#fff;color:#2d3748;border:1px solid #cbd5e0}
+.field{font-size:12.5px;color:#718096;margin:12px 0 4px}
+.inp{border:1px solid #cbd5e0;border-radius:7px;padding:9px 12px;font-size:13.5px;color:#2d3748;background:#fff}
+.mono{font-family:Menlo,Consolas,monospace;letter-spacing:.3px}
+.row{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:8px 0;border-bottom:1px solid #f0f2f5}
+.cb{width:16px;height:16px;border:1.5px solid #a0aec0;border-radius:4px;flex:0 0 16px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.cb.on{background:var(--a);border-color:var(--a)}
+.sel{margin-left:auto;font-size:12.5px;border:1px solid #cbd5e0;border-radius:6px;padding:3px 10px;color:#2d3748}
+.hl{outline:3px solid #f6ad55;outline-offset:3px;border-radius:8px}
+.call{position:absolute;background:#f6ad55;color:#1a202c;font-weight:800;font-size:13px;border-radius:14px;padding:4px 11px}
+.lbl{position:absolute;right:14px;top:6px;font-size:11px;color:#a0aec0;letter-spacing:1px;text-transform:uppercase}
+.muted{font-size:12.5px;color:#718096}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #edf0f4}th{color:#718096;font-weight:600;font-size:12px}
+</style></head><body>
+
+<!-- SHOPIFY -->
+<div class="m" id="sh1" style="--a:#3d7a3a"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">your-store.myshopify.com/admin/settings/apps/development</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Home</div><div>Orders</div><div>Products</div><div>Customers</div><div style="margin-top:20px">Settings</div><div>General</div><div class="on">Apps and sales channels</div><div>Payments</div></div>
+<div class="main"><div class="crumb">Settings › Apps and sales channels</div><h2>Develop apps</h2>
+<div class="card"><h4>Custom apps for your store</h4><p class="muted" style="margin:0 0 14px">Build an app that connects your store to an external system such as Odoo.</p><span class="btn hl">Create an app</span></div>
+<div class="card"><h4>Create an app</h4><div class="field">App name</div><div class="inp" style="width:380px">Odoo Control Tower</div><div class="field">App developer</div><div class="inp" style="width:380px">you@yourcompany.com</div><div style="margin-top:16px"><span class="btn">Create app</span></div></div>
+</div></div><span class="call" style="left:250px;top:180px">1</span></div>
+
+<div class="m" id="sh2" style="--a:#3d7a3a"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">your-store.myshopify.com/admin/apps/development/odoo-control-tower/configuration</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Overview</div><div class="on">Configuration</div><div>API credentials</div></div>
+<div class="main"><div class="crumb">Develop apps › Odoo Control Tower</div><h2>Admin API access scopes</h2>
+<div class="card"><input style="display:none"><div class="inp" style="width:420px;color:#a0aec0;margin-bottom:10px">Filter access scopes</div>
+<div class="row hl"><span class="cb on">✓</span><b>read_orders</b><span class="muted">&nbsp;Orders, transactions and fulfillments</span></div>
+<div class="row hl"><span class="cb on">✓</span><b>read_customers</b><span class="muted">&nbsp;Customer details</span></div>
+<div class="row hl"><span class="cb on">✓</span><b>read_products</b><span class="muted">&nbsp;Products, variants and SKUs</span></div>
+<div class="row"><span class="cb"></span>write_orders</div><div class="row"><span class="cb"></span>write_products</div>
+<div style="margin-top:16px"><span class="btn">Save</span></div></div>
+</div></div><span class="call" style="left:250px;top:215px">2</span></div>
+
+<div class="m" id="sh3" style="--a:#3d7a3a"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">your-store.myshopify.com/admin/apps/development/odoo-control-tower/api_credentials</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Overview</div><div>Configuration</div><div class="on">API credentials</div></div>
+<div class="main"><div class="crumb">Develop apps › Odoo Control Tower</div><h2>API credentials</h2>
+<div class="card"><h4>Admin API access token</h4><p class="muted" style="margin:0 0 10px">You can reveal this token only once. Copy it and paste it in Odoo.</p>
+<div class="inp mono hl" style="width:520px">shpat_••••••••••••••••••••••••••••</div><div style="margin-top:12px"><span class="btn g">Reveal token once</span></div></div>
+<div class="card"><h4>API key and secret key</h4><div class="field">API key</div><div class="inp mono" style="width:520px">••••••••••••••••••••••••••••••••</div>
+<div class="field">API secret key <span style="color:#c05621">(webhook signing secret)</span></div><div class="inp mono hl" style="width:520px">••••••••••••••••••••••••••••••••</div></div>
+</div></div><span class="call" style="left:250px;top:200px">3</span><span class="call" style="left:250px;top:440px">4</span></div>
+
+<div class="m" id="sh4" style="--a:#3d7a3a"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">your-store.myshopify.com/admin/products/variant</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Home</div><div>Orders</div><div class="on">Products</div><div>Customers</div></div>
+<div class="main"><div class="crumb">Products › Ceramic mug</div><h2>Inventory</h2>
+<div class="card"><div class="field">SKU (Stock Keeping Unit)</div><div class="inp mono hl" style="width:300px">DEMO-MUG</div>
+<p class="muted" style="margin:14px 0 0">The SKU must equal the <b>Internal Reference</b> of the product in Odoo. Orders with an unknown SKU stop with a clear message you can fix and retry.</p></div>
+</div></div><span class="call" style="left:250px;top:170px">5</span></div>
+
+<!-- STRIPE -->
+<div class="m" id="st1" style="--a:#4b45c6"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">dashboard.stripe.com/test/apikeys</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Home</div><div>Payments</div><div>Balances</div><div style="margin-top:20px">Developers</div><div class="on">API keys</div><div>Webhooks</div></div>
+<div class="main"><div class="crumb">Developers › API keys <span style="background:#fefcbf;color:#975a16;padding:1px 8px;border-radius:10px;margin-left:8px">Test mode</span></div><h2>API keys</h2>
+<div class="card"><h4>Standard keys</h4><table><tr><th>Name</th><th>Token</th></tr><tr><td>Publishable key</td><td class="mono">pk_test_••••••••</td></tr><tr><td>Secret key</td><td class="mono">sk_test_••••••••</td></tr></table></div>
+<div class="card"><h4>Restricted keys</h4><p class="muted" style="margin:0 0 12px">Limit access to only what Odoo needs.</p><span class="btn hl">+ Create restricted key</span></div>
+</div></div><span class="call" style="left:250px;top:390px">1</span></div>
+
+<div class="m" id="st2" style="--a:#4b45c6"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">dashboard.stripe.com/test/apikeys/create</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Developers</div><div class="on">API keys</div><div>Webhooks</div></div>
+<div class="main"><div class="crumb">API keys › Create restricted key</div><h2>Key name: Odoo Control Tower</h2>
+<div class="card"><table><tr><th>Resource</th><th>None</th><th>Read</th><th>Write</th></tr>
+<tr class="hl"><td>PaymentIntents</td><td><span class="cb"></span></td><td><span class="cb on">✓</span></td><td><span class="cb"></span></td></tr>
+<tr><td>Charges</td><td><span class="cb"></span></td><td><span class="cb on">✓</span></td><td><span class="cb"></span></td></tr>
+<tr><td>Refunds</td><td><span class="cb"></span></td><td><span class="cb on">✓</span></td><td><span class="cb"></span></td></tr>
+<tr><td>Disputes</td><td><span class="cb"></span></td><td><span class="cb on">✓</span></td><td><span class="cb"></span></td></tr>
+<tr><td>Payouts · Balance · Events</td><td><span class="cb"></span></td><td><span class="cb on">✓</span></td><td><span class="cb"></span></td></tr></table>
+<div style="margin-top:14px"><span class="btn">Create key</span>&nbsp;&nbsp;<span class="inp mono hl" style="display:inline-block">rk_test_••••••••••••••</span></div></div>
+</div></div><span class="call" style="left:250px;top:150px">2</span></div>
+
+<div class="m" id="st3" style="--a:#4b45c6"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">dashboard.stripe.com/test/webhooks/create</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Developers</div><div>API keys</div><div class="on">Webhooks</div></div>
+<div class="main"><div class="crumb">Webhooks › Add endpoint</div><h2>Listen to Stripe events</h2>
+<div class="card"><div class="field">Endpoint URL (copy it from the Odoo integration's Webhooks tab)</div><div class="inp mono hl" style="width:640px">https://erp.yourcompany.com/ict/webhook/••••••••••••••••</div>
+<div class="field">Events to send</div>
+<div class="row"><span class="cb on">✓</span>payment_intent.succeeded · payment_intent.payment_failed · payment_intent.canceled</div>
+<div class="row"><span class="cb on">✓</span>charge.refunded · refund.created · refund.updated</div>
+<div class="row"><span class="cb on">✓</span>charge.dispute.created · charge.dispute.closed</div>
+<div class="row"><span class="cb on">✓</span>payout.paid · payout.failed</div>
+<div style="margin-top:14px"><span class="btn">Add endpoint</span></div></div>
+</div></div><span class="call" style="left:250px;top:175px">3</span></div>
+
+<div class="m" id="st4" style="--a:#4b45c6"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">dashboard.stripe.com/test/webhooks/we_••••</span></div><span class="lbl">Illustration</span>
+<div class="app"><div class="side"><div>Developers</div><div>API keys</div><div class="on">Webhooks</div></div>
+<div class="main"><div class="crumb">Webhooks › erp.yourcompany.com</div><h2>Endpoint details</h2>
+<div class="card"><table><tr><th>Status</th><td><span style="color:#2f855a;font-weight:700">● Enabled</span></td></tr><tr><th>Events</th><td>11 events</td></tr><tr><th>API version</th><td>account default</td></tr></table></div>
+<div class="card"><h4>Signing secret</h4><p class="muted" style="margin:0 0 10px">Paste it in Odoo as the webhook signing secret.</p><div class="inp mono hl" style="width:420px">whsec_••••••••••••••••••••</div><div style="margin-top:12px"><span class="btn g">Reveal</span></div></div>
+</div></div><span class="call" style="left:250px;top:330px">4</span></div>
+</body></html>

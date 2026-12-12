@@ -1,0 +1,632 @@
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #2c3e50; max-width: 1200px; margin: 0 auto; line-height: 1.6;">
+
+    <!-- HERO -->
+    <section style="background-color: #1b2a4a; padding: 70px 40px; text-align: center; color: #ffffff; border-radius: 12px; margin-bottom: 30px;">
+        <div style="display: inline-block; background-color: #24385f; padding: 8px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px;">
+            Odoo 19 &middot; Community &amp; Enterprise &middot; Shopify &amp; Stripe
+        </div>
+        <h1 style="font-size: 48px; margin: 10px 0 15px 0; font-weight: 800; letter-spacing: -1px; color: #ffffff;">Integration Control Tower</h1>
+        <p style="font-size: 20px; margin: 0 auto 30px auto; max-width: 820px; color: #d6e2f5; font-weight: 300;">
+            Monitor, reconcile and recover every critical integration from one place. Signed webhooks,
+            automatic retries, dead-letter recovery, provider-vs-Odoo reconciliation, incidents and a
+            tamper-proof audit trail &mdash; with ready connectors for <b>Shopify</b> and <b>Stripe</b>.
+        </p>
+        <div style="display: inline-block; margin-top: 10px;">
+            <div style="display: inline-block; background-color: #24385f; padding: 12px 25px; border-radius: 8px; margin: 5px 10px;">
+                <strong style="font-size: 22px; display: block; color: #ffffff;">SIGNED</strong>
+                <span style="font-size: 12px; color: #d6e2f5; text-transform: uppercase;">Verified Webhooks</span>
+            </div>
+            <div style="display: inline-block; background-color: #24385f; padding: 12px 25px; border-radius: 8px; margin: 5px 10px;">
+                <strong style="font-size: 22px; display: block; color: #ffffff;">AUTO-RETRY</strong>
+                <span style="font-size: 12px; color: #d6e2f5; text-transform: uppercase;">Backoff &amp; Dead-letter</span>
+            </div>
+            <div style="display: inline-block; background-color: #24385f; padding: 12px 25px; border-radius: 8px; margin: 5px 10px;">
+                <strong style="font-size: 22px; display: block; color: #ffffff;">RECONCILE</strong>
+                <span style="font-size: 12px; color: #d6e2f5; text-transform: uppercase;">Provider vs Odoo</span>
+            </div>
+            <div style="display: inline-block; background-color: #24385f; padding: 12px 25px; border-radius: 8px; margin: 5px 10px;">
+                <strong style="font-size: 22px; display: block; color: #ffffff;">AUDITED</strong>
+                <span style="font-size: 12px; color: #d6e2f5; text-transform: uppercase;">Every Action Logged</span>
+            </div>
+        </div>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <span style="font-size: 12px; color: #d6e2f5; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 12px;">Supported Odoo Versions</span>
+            <div style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 6px 16px; border-radius: 6px; margin: 4px 6px; font-size: 13px; font-weight: 600;">Odoo 19 Community</div>
+            <div style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 6px 16px; border-radius: 6px; margin: 4px 6px; font-size: 13px; font-weight: 600;">Odoo 19 Enterprise</div>
+            <div style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 6px 16px; border-radius: 6px; margin: 4px 6px; font-size: 13px; font-weight: 600;">On-premise &amp; Odoo.sh</div>
+        </div>
+    </section>
+
+    <section style="padding: 20px 30px 40px 30px; text-align: center;">
+        <img src="screenshots/01_dashboard.png" alt="Integration Control Tower dashboard" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1; max-width: 1100px;"/>
+        <p style="color: #7f8c8d; font-size: 14px; margin-top: 15px;">One dashboard: connector health, events, success rate, failures, queue, open incidents and reconciliation differences.</p>
+    </section>
+
+    <!-- WHY -->
+    <section style="padding: 50px 30px; background-color: #ffffff;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">Why Choose This Module?</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+            <p style="font-size: 16px; color: #7f8c8d; max-width: 700px; margin: 20px auto 0 auto;">Integrations fail quietly. The Control Tower makes every failure visible, explains it in plain words, and gives you a safe way to fix it.</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: separate; border-spacing: 15px;">
+            <tr>
+                <td style="width: 33%; background-color: #ffffff; padding: 28px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 4px 15px rgba(0,0,0,0.05); vertical-align: top;">
+                    <div style="font-size: 34px; margin-bottom: 12px;">&#128274;</div>
+                    <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 19px;">Secure by Design</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Credentials are <b>encrypted</b> with a key kept in the Odoo config file, never in the database, and never shown again. Webhooks are <b>signature-checked</b> on the raw body.</p>
+                </td>
+                <td style="width: 33%; background-color: #ffffff; padding: 28px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 4px 15px rgba(0,0,0,0.05); vertical-align: top;">
+                    <div style="font-size: 34px; margin-bottom: 12px;">&#128260;</div>
+                    <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 19px;">Automatic Recovery</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Network and rate-limit errors are <b>retried with backoff</b>. Errors that need a human go to a <b>dead-letter</b> list with a clear message and a one-click Retry.</p>
+                </td>
+                <td style="width: 33%; background-color: #ffffff; padding: 28px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 4px 15px rgba(0,0,0,0.05); vertical-align: top;">
+                    <div style="font-size: 34px; margin-bottom: 12px;">&#9878;</div>
+                    <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 19px;">Reconciliation</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Compare provider records with Odoo: <b>missing</b> on either side, <b>amount</b> and <b>status</b> mismatches. Resolve or ignore each difference with a note.</p>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 33%; background-color: #ffffff; padding: 28px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 4px 15px rgba(0,0,0,0.05); vertical-align: top;">
+                    <div style="font-size: 34px; margin-bottom: 12px;">&#128680;</div>
+                    <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 19px;">Incidents &amp; Alerts</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Rules raise <b>incidents</b> for downtime, credential failures, dead-letters and differences. Repeats are grouped and escalate instead of flooding you.</p>
+                </td>
+                <td style="width: 33%; background-color: #ffffff; padding: 28px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 4px 15px rgba(0,0,0,0.05); vertical-align: top;">
+                    <div style="font-size: 34px; margin-bottom: 12px;">&#128221;</div>
+                    <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 19px;">Tamper-proof Audit</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Every retry, replay, decision and configuration change is logged with who and when. Audit entries <b>cannot be edited or deleted</b>.</p>
+                </td>
+                <td style="width: 33%; background-color: #ffffff; padding: 28px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 4px 15px rgba(0,0,0,0.05); vertical-align: top;">
+                    <div style="font-size: 34px; margin-bottom: 12px;">&#128101;</div>
+                    <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 19px;">Roles &amp; Multi-company</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Viewer, Operator, Manager and Administrator roles. Replays by operators need <b>manager approval</b>. Every record is isolated per company.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- WHAT YOU GET -->
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">What You Get</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+            <p style="font-size: 16px; color: #7f8c8d; max-width: 700px; margin: 20px auto 0 auto;">Three apps. Install the core, then the connectors you need.</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; background-color: #ffffff; border-radius: 12px; overflow: hidden; font-size: 15px;">
+            <tr style="background-color: #1b2a4a; color: #ffffff;">
+                <th style="padding: 14px 18px; text-align: left;">App</th><th style="padding: 14px 18px; text-align: left;">What it does</th>
+            </tr>
+            <tr><td style="padding: 14px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600;">Integration Control Tower</td><td style="padding: 14px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">Integration registry, encrypted credentials, webhook intake, transactions with every attempt, job queue, retry &amp; replay, reconciliation engine, incidents, alert rules, audit log, data retention and the dashboard.</td></tr>
+            <tr><td style="padding: 14px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600;">Control Tower: Shopify</td><td style="padding: 14px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">Imports Shopify <b>orders and refunds</b> as Odoo quotations (Admin GraphQL API + signed webhooks), never duplicates, catches up on missed orders and reconciles orders.</td></tr>
+            <tr><td style="padding: 14px 18px; font-weight: 600;">Control Tower: Stripe</td><td style="padding: 14px 18px; color: #555;">Stores Stripe <b>payments, refunds, disputes and payouts</b> with gross, fee and net, matches them to Odoo payment transactions and reconciles them. Nothing is posted to accounting.</td></tr>
+        </table>
+    </section>
+
+    <!-- CONFIG GUIDE -->
+    <section style="padding: 60px 30px 10px 30px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">Configuration Guide</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+            <p style="font-size: 16px; color: #7f8c8d; max-width: 700px; margin: 20px auto 0 auto;">All screenshots are taken from a working Odoo 19 database with the three apps installed.</p>
+        </div>
+
+    </section>
+
+    <section style="padding: 0 30px 20px 30px;">
+        <div style="background-color: #fff8e6; border: 1px solid #f5d98b; border-radius: 12px; padding: 22px 28px; color: #6b5300; font-size: 15px;">
+            <b>Before you start:</b> generate an encryption key and add it to your Odoo configuration file, then restart Odoo:<br/>
+            <code style="background-color: #fff; padding: 2px 6px; border-radius: 4px;">python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"</code><br/>
+            <code style="background-color: #fff; padding: 2px 6px; border-radius: 4px;">ict_encryption_key = &lt;the key&gt;</code> &nbsp;in the <code>[options]</code> section. Keep a backup of the key.
+            Webhooks need Odoo reachable on a public <b>HTTPS</b> address (<code>web.base.url</code>).
+        </div>
+    </section>
+
+    <section style="padding: 40px 30px;">
+        <div style="background-color: #ffffff; border-left: 6px solid #95bf47; border-radius: 12px; padding: 30px 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 1px solid #ecf0f1; border-right: 1px solid #ecf0f1; border-bottom: 1px solid #ecf0f1;">
+            <h3 style="margin: 0 0 15px 0; color: #2c3e50; font-size: 22px;">Part A &mdash; In your Shopify admin</h3>
+            <ol style="margin: 0; padding-left: 22px; color: #555; font-size: 15px;"><li style="margin-bottom: 10px;">Open <b>Settings &rarr; Apps and sales channels &rarr; Develop apps</b> and click <b>Create an app</b>.</li><li style="margin-bottom: 10px;">Under <b>Configuration &rarr; Admin API scopes</b> enable <code>read_orders</code>, <code>read_customers</code> and <code>read_products</code>.</li><li style="margin-bottom: 10px;">Click <b>Install app</b>, then copy the <b>Admin API access token</b> (<code>shpat_&hellip;</code>). Shopify shows it only once.</li><li style="margin-bottom: 10px;">From <b>API credentials</b> copy the app&#39;s <b>API secret key</b>: it signs the webhooks.</li><li style="margin-bottom: 10px;">Make sure each Shopify product variant has a <b>SKU</b> equal to the Odoo product&#39;s <b>Internal Reference</b>.</li></ol>
+        </div>
+    </section>
+    <section style="padding: 0 30px 30px 30px;"><img src="screenshots/00_shopify_admin_guide.png" alt="Shopify admin setup guide" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/></section>
+    <section style="padding: 0 20px 30px 20px;"><table style="width: 100%; border-collapse: collapse;"><tr><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/shopify_01_create_app.png" alt="Create a custom app" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #3d7a3a;">1.</b> Create a custom app</p></td><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/shopify_02_scopes.png" alt="Tick read_orders, read_customers, read_products" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #3d7a3a;">2.</b> Tick read_orders, read_customers, read_products</p></td></tr><tr><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/shopify_03_credentials.png" alt="Copy the access token and API secret key" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #3d7a3a;">3.</b> Copy the access token and API secret key</p></td><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/shopify_04_sku.png" alt="Set SKU = Odoo Internal Reference" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #3d7a3a;">4.</b> Set SKU = Odoo Internal Reference</p></td></tr></table>
+        <p style="text-align: center; font-size: 12px; color: #a0aec0; margin: 6px 0 0 0;">Illustrations of the setup screens. The real screens may look slightly different.</p></section>
+
+
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Shopify &middot; Step 1</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Create the Integration</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">In Odoo open <b>Control Tower &rarr; Configuration &rarr; Integrations</b>, click <b>New</b>, choose the <b>Shopify</b> connector and the environment. Health, last success and failure rate are tracked for each integration.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/03_integrations.png" alt="Integrations list" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/04_shopify_settings.png" alt="Shopify settings tab" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Shopify &middot; Step 2</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Shop Domain &amp; Options</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Enter the shop domain (<code>my-store.myshopify.com</code>). On the <b>Shopify</b> tab choose how customers are created, whether to confirm paid orders, what happens on cancellation, and the pinned <b>Admin API version</b>.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Shopify &middot; Step 3</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Store the Credentials</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">The <b>Authentication</b> tab lists the credentials the connector needs. Only a <b>fingerprint</b> is shown so you can tell values apart, never the secret itself.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/05_shopify_credentials.png" alt="Credentials with fingerprints" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/06_credentials_wizard.png" alt="Set credentials wizard" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Shopify &middot; Step 4</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Set or Replace Credentials</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Click <b>Set or replace credentials</b> and paste the access token and the webhook secret. Values are encrypted before saving; leave a field empty to keep the stored value. Then click <b>Test connection</b> and <b>Activate</b>.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Shopify &middot; Step 5</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Register the Webhooks</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">The <b>Webhooks</b> tab shows the unique, secret webhook URL of this integration. Click <b>Register webhooks in Shopify</b> to subscribe orders and refunds automatically, or add them by hand in Shopify in JSON format. Rejected (forged) deliveries are counted here.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/07_shopify_webhooks.png" alt="Shopify webhooks tab" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 40px 30px;">
+        <div style="background-color: #ffffff; border-left: 6px solid #635bff; border-radius: 12px; padding: 30px 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 1px solid #ecf0f1; border-right: 1px solid #ecf0f1; border-bottom: 1px solid #ecf0f1;">
+            <h3 style="margin: 0 0 15px 0; color: #2c3e50; font-size: 22px;">Part B &mdash; In your Stripe dashboard</h3>
+            <ol style="margin: 0; padding-left: 22px; color: #555; font-size: 15px;"><li style="margin-bottom: 10px;">Open <b>Developers &rarr; API keys</b> and create a <b>restricted key</b> with <b>Read</b> access to PaymentIntents, Charges, Refunds, Disputes, Payouts, Balance and Events.</li><li style="margin-bottom: 10px;">Use a <b>test</b> key (<code>rk_test_&hellip;</code>) for a Test integration and a live key for Production.</li><li style="margin-bottom: 10px;">Open <b>Developers &rarr; Webhooks &rarr; Add endpoint</b>, paste the integration&#39;s webhook URL (Step 2 below) and select the events listed on its Webhooks tab.</li><li style="margin-bottom: 10px;">Copy the endpoint&#39;s <b>Signing secret</b> (<code>whsec_&hellip;</code>).</li></ol>
+        </div>
+    </section>
+    <section style="padding: 0 30px 30px 30px;"><img src="screenshots/00_stripe_dashboard_guide.png" alt="Stripe dashboard setup guide" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/></section>
+    <section style="padding: 0 20px 30px 20px;"><table style="width: 100%; border-collapse: collapse;"><tr><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/stripe_01_api_keys.png" alt="Create a restricted key" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #4b45c6;">1.</b> Create a restricted key</p></td><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/stripe_02_restricted_key.png" alt="Give read access, copy the rk_test_ key" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #4b45c6;">2.</b> Give read access, copy the rk_test_ key</p></td></tr><tr><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/stripe_03_webhook_endpoint.png" alt="Add the Odoo webhook URL and events" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #4b45c6;">3.</b> Add the Odoo webhook URL and events</p></td><td style="width: 50%; padding: 10px; vertical-align: top;"><img src="screenshots/stripe_04_signing_secret.png" alt="Copy the signing secret" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/><p style="margin: 8px 0 0 0; font-size: 14px; color: #2c3e50;"><b style="color: #4b45c6;">4.</b> Copy the signing secret</p></td></tr></table>
+        <p style="text-align: center; font-size: 12px; color: #a0aec0; margin: 6px 0 0 0;">Illustrations of the setup screens. The real screens may look slightly different.</p></section>
+
+
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/08_stripe_settings.png" alt="Stripe settings tab" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Stripe &middot; Step 1</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Matching &amp; API Options</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Create an integration with the <b>Stripe</b> connector and store the restricted key and signing secret the same way as for Shopify. On the <b>Stripe</b> tab pick the Odoo <b>payment providers</b> to reconcile against, the metadata key holding the Odoo reference and an optional pinned <b>Stripe-Version</b>.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Stripe &middot; Step 2</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Webhook Endpoint</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Copy the webhook URL into Stripe. The tab lists exactly which Stripe events to select. Signatures are checked with a configurable time tolerance against replay attacks.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/09_stripe_webhooks.png" alt="Stripe webhooks tab" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/10_recovery_settings.png" alt="Recovery settings" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Both &middot; Step 3</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Retry Policy</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">On the <b>Recovery</b> tab set the number of attempts, the backoff and which error types are retried. Authentication, validation and business-conflict errors go straight to the dead-letter list and can raise an incident.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <!-- DAILY OPERATIONS -->
+    <section style="padding: 60px 30px 10px 30px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">Daily Operations</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+            <p style="font-size: 16px; color: #7f8c8d; max-width: 700px; margin: 20px auto 0 auto;">What your team sees and does every day.</p>
+        </div>
+
+    </section>
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Dashboard</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Act on What Matters</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Recent failures with a <b>Retry</b> button, reconciliation runs, open incidents, the retry queue and quick actions. Filter by integration and period.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/02_dashboard_operations.png" alt="Dashboard operations cards" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/12_transactions.png" alt="Transactions list" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Transactions</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Every Event, Traced</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Each webhook or fetched record becomes a transaction with its status, attempts, duration and the Odoo record it created. Duplicate deliveries are detected and never processed twice.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Transactions</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Clear Error Messages</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">A failed transaction explains the problem in plain words, e.g. <i>No Odoo product with reference NEW-SKU-7 &mdash; create or map it, then retry</i>, with the full attempt history.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/13_transaction_detail.png" alt="Dead-lettered transaction" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/14_retry_wizard.png" alt="Retry wizard" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Recovery</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Retry with a Reason</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Fix the cause, then click <b>Retry</b>. A reason is required and recorded in the audit log. Replays requested by operators wait for a <b>manager&#39;s approval</b>.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Recovery</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Retry Queue</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Every job with its kind, attempt number, result and state: automatic retries, manual retries, replays awaiting approval and dead-letters.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/19_retry_queue.png" alt="Retry queue" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/20_shopify_order.png" alt="Sale order with Shopify tab" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Shopify</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Orders in Sales</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Imported orders carry a <b>Shopify</b> tab with the Shopify order, payment and fulfillment status, totals and every refund.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Stripe</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Gross, Fee &amp; Net</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Stripe payments, refunds, disputes and payouts are stored with <b>gross, fee and net</b> and linked to the matching Odoo payment transaction.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/11_stripe_records.png" alt="Stripe records" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/15_reconciliation_run.png" alt="Reconciliation run" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Reconciliation</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Provider vs Odoo</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Scheduled or manual runs compare both sides for a period and report matched records, differences and the match rate.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Reconciliation</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Review Each Difference</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">See the provider and Odoo values side by side, open the Odoo record, then <b>Resolve</b> or <b>Ignore</b> with a note. Who decided and when is recorded.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/16_discrepancy.png" alt="Discrepancy detail" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 65%; padding-right: 30px; vertical-align: middle;">
+                    <img src="screenshots/17_incidents.png" alt="Incident kanban" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+                <td style="width: 35%; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #1b2a4a; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Incidents</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Incident Board</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Incidents move from New to Resolved with severity, owner and due date. A resolution summary is required, and resolution time is measured.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section style="padding: 50px 30px; background-color: #ffffff; border-radius: 12px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 35%; padding-right: 30px; vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Audit</span>
+                    <h2 style="font-size: 28px; color: #2c3e50; margin: 0 0 15px 0;">Who Did What, When</h2>
+                    <p style="color: #7f8c8d; font-size: 16px;">Credential changes (fingerprints only), activations, retries, decisions and incident transitions. The log is append-only.</p>
+                </td>
+                <td style="width: 65%; vertical-align: middle;">
+                    <img src="screenshots/18_audit_log.png" alt="Audit log" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid #ecf0f1;"/>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <!-- ROLES -->
+    <section style="padding: 50px 30px; background-color: #ffffff;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">Roles &amp; Permissions</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: center;">
+            <tr style="background-color: #1b2a4a; color: #ffffff;">
+                <th style="padding: 12px; text-align: left;">Capability</th><th style="padding: 12px;">Viewer</th><th style="padding: 12px;">Operator</th><th style="padding: 12px;">Manager</th><th style="padding: 12px;">Administrator</th>
+            </tr>
+            <tr style="background-color: #ffffff;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Dashboard, transactions, sanitized events</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #f8f9fa;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Retry a failed transaction</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #ffffff;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Replay</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #555;">needs approval</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #f8f9fa;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Resolve / ignore differences</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #ffffff;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Configure integrations, schedules, alert rules</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #f8f9fa;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Credentials</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #555;">test only</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #ffffff;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Raw payloads, webhook URL rotation, settings</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #14a38b;">&#10003;</td></tr>
+            <tr style="background-color: #f8f9fa;"><td style="padding: 11px 12px; text-align: left; border-bottom: 1px solid #ecf0f1;">Delete audit history</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td><td style="padding: 11px; border-bottom: 1px solid #ecf0f1; color: #c0392b;">&#10007;</td></tr>
+        </table>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section style="padding: 50px 30px; background-color: #f8f9fa; border-radius: 12px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">How It Works</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+        </div>
+
+        <table style="width: 100%; border-collapse: separate; border-spacing: 10px; text-align: center; font-size: 14px;">
+            <tr>
+                <td style="background-color: #ffffff; border-radius: 12px; padding: 20px 12px; border: 1px solid #ecf0f1; vertical-align: top; width: 20%;"><div style="font-size: 28px; color: #14a38b; font-weight: 800;">1</div><b style="color: #2c3e50;">Receive</b><p style="color: #7f8c8d; margin: 6px 0 0 0;">Webhook arrives; size and signature are checked on the raw body.</p></td>
+                <td style="background-color: #ffffff; border-radius: 12px; padding: 20px 12px; border: 1px solid #ecf0f1; vertical-align: top; width: 20%;"><div style="font-size: 28px; color: #14a38b; font-weight: 800;">2</div><b style="color: #2c3e50;">Store</b><p style="color: #7f8c8d; margin: 6px 0 0 0;">The event is saved before replying. Duplicates are counted, not re-queued.</p></td>
+                <td style="background-color: #ffffff; border-radius: 12px; padding: 20px 12px; border: 1px solid #ecf0f1; vertical-align: top; width: 20%;"><div style="font-size: 28px; color: #14a38b; font-weight: 800;">3</div><b style="color: #2c3e50;">Process</b><p style="color: #7f8c8d; margin: 6px 0 0 0;">A cron worker picks the job safely (no double processing) and runs the connector.</p></td>
+                <td style="background-color: #ffffff; border-radius: 12px; padding: 20px 12px; border: 1px solid #ecf0f1; vertical-align: top; width: 20%;"><div style="font-size: 28px; color: #14a38b; font-weight: 800;">4</div><b style="color: #2c3e50;">Recover</b><p style="color: #7f8c8d; margin: 6px 0 0 0;">Temporary errors retry with backoff; others dead-letter and raise an incident.</p></td>
+                <td style="background-color: #ffffff; border-radius: 12px; padding: 20px 12px; border: 1px solid #ecf0f1; vertical-align: top; width: 20%;"><div style="font-size: 28px; color: #14a38b; font-weight: 800;">5</div><b style="color: #2c3e50;">Reconcile</b><p style="color: #7f8c8d; margin: 6px 0 0 0;">Scheduled runs compare provider and Odoo and list every difference.</p></td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- TECHNICAL -->
+
+    <section style="padding: 60px 30px 10px 30px; text-align: center;" id="configuration-reference">
+        <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">Complete Configuration Reference</h2>
+        <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+        <p style="font-size: 16px; color: #7f8c8d; max-width: 760px; margin: 20px auto 0 auto;">Every tab and every field of a Shopify and a Stripe integration in Odoo, with what to enter and the recommended value.</p>
+    </section>
+    <section style="padding: 20px 30px;"><table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Name</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Your label for this connection, e.g. <i>Main Shopify store</i>.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">One per store / account</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Connector</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Shopify or Stripe. Decides which provider tab appears.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Required</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Environment</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Test, Staging or Production. A TEST ribbon shows on non-production integrations.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Test first, then Production</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Shop domain (Shopify)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">The store&#39;s <code>*.myshopify.com</code> address.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;"><code>my-store.myshopify.com</code></td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Company</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Company that owns the integration; records are isolated per company.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Your company</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Buttons</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;"><b>Test connection</b> calls the provider. <b>Activate</b> / <b>Pause</b> start or stop processing. <b>Fetch missed records</b> runs a backfill now.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Test &rarr; Activate</td></tr></table></section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">1</span>General</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Ownership and labels.</p>
+        <img src="screenshots/cfg_general.png" alt="General tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Owner</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Receives incident activities and notifications for this integration.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">The person responsible</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Timezone</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Timezone used to show dates for this integration.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Your store&#39;s timezone</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Tags</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Free labels for filtering and grouping.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Optional</td></tr></table>
+    </section>
+<section style="padding: 40px 30px 0 30px;"><h2 style="font-size: 28px; color: #2c3e50; margin: 0; border-left: 6px solid #95bf47; padding-left: 14px;">Shopify specifics</h2></section>
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">2</span>Authentication</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Shopify needs two secrets.</p>
+        <img src="screenshots/05_shopify_credentials.png" alt="Authentication tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Credentials</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Secrets needed by the connector: <b>Admin API access token</b> (<code>shpat_&hellip;</code>) and <b>Webhook signing secret</b> (the app&#39;s API secret key). Only a fingerprint, the date and the user who set it are shown.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">All marked Stored</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Set or replace credentials</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Opens a form with masked inputs. Values are encrypted before saving and never shown again; empty fields keep the stored value.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Use after rotating keys</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Token expiry</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Expiry date of the provider token, if it has one, for your reference.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Empty for Shopify / Stripe keys</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">3</span>Webhooks</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Where Shopify sends orders and refunds.</p>
+        <img src="screenshots/07_shopify_webhooks.png" alt="Webhooks tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Webhook Url</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">The unique, secret URL to give to the provider. Built from <code>web.base.url</code>, which must be HTTPS.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Copy into the provider</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Signature verified</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Ticked once a correctly signed webhook has arrived.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Should be ticked</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Last Webhook At</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">When the last webhook arrived.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Rejected deliveries / Last Rejected At</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Requests with a wrong or missing signature. They are refused with HTTP 401 and never processed.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Should stay 0</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Max webhook size (bytes)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Larger requests are refused before being read.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">1,048,576 (1 MB)</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Events to subscribe</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;"><code>orders/create</code>, <code>orders/updated</code>, <code>orders/paid</code>, <code>orders/cancelled</code>, <code>refunds/create</code> (format JSON). <b>Register webhooks in Shopify</b> does it for you.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">All listed events</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Signing secret</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">The app&#39;s <b>API secret key</b>; Shopify signs every webhook with it (HMAC-SHA256).</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Required</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Generate a new webhook URL</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Replaces the URL (administrators only). Update it in the provider afterwards.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Only if the URL leaked</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">4</span>Shopify tab</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">How Shopify orders become Odoo quotations.</p>
+        <img src="screenshots/04_shopify_settings.png" alt="Shopify tab tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Create missing customers</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Create an Odoo contact when the Shopify customer&#39;s email is unknown. Off: the order fails with a validation error until the customer exists in Odoo, then can be retried.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Confirm paid orders</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Confirm the quotation when Shopify reports it paid.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Off at first, then as needed</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">On cancellation</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;"><i>Record the cancellation only</i> or <i>Cancel quotations</i>. Confirmed orders are never cancelled automatically; reconciliation flags them.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Record only</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Shipping / tax product</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Service product used for shipping, tax, discount and rounding lines so the Odoo total equals the Shopify total.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Created automatically</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Product for unknown SKUs</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Used when a SKU matches no Odoo product. Empty: the order fails with a clear message so you can create/map the product and retry.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Empty (safer)</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Admin API version</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Pinned Shopify API version (YYYY-MM). Shopify supports each version about a year; upgrade after testing.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">2025-07</td></tr></table>
+    </section>
+<section style="padding: 40px 30px 0 30px;"><h2 style="font-size: 28px; color: #2c3e50; margin: 0; border-left: 6px solid #635bff; padding-left: 14px;">Stripe specifics</h2></section>
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">5</span>Authentication</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Stripe needs two secrets.</p>
+        <img src="screenshots/cfg_stripe_credentials.png" alt="Authentication tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Credentials</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Secrets needed by the connector: <b>Restricted API key</b> (<code>rk_test_&hellip;</code> / <code>rk_live_&hellip;</code>) and <b>Webhook signing secret</b> (<code>whsec_&hellip;</code>). Only a fingerprint, the date and the user who set it are shown.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">All marked Stored</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Set or replace credentials</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Opens a form with masked inputs. Values are encrypted before saving and never shown again; empty fields keep the stored value.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Use after rotating keys</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Token expiry</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Expiry date of the provider token, if it has one, for your reference.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Empty for Shopify / Stripe keys</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">6</span>Webhooks</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Where Stripe sends payment events.</p>
+        <img src="screenshots/09_stripe_webhooks.png" alt="Webhooks tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Webhook Url</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">The unique, secret URL to give to the provider. Built from <code>web.base.url</code>, which must be HTTPS.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Copy into the provider</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Signature verified</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Ticked once a correctly signed webhook has arrived.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Should be ticked</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Last Webhook At</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">When the last webhook arrived.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Rejected deliveries / Last Rejected At</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Requests with a wrong or missing signature. They are refused with HTTP 401 and never processed.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Should stay 0</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Max webhook size (bytes)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Larger requests are refused before being read.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">1,048,576 (1 MB)</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Events to subscribe</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;"><code>payment_intent.succeeded / payment_failed / canceled / processing / amount_capturable_updated</code>, <code>charge.refunded</code>, <code>charge.refund.updated</code>, <code>refund.created / updated / failed</code>, <code>charge.dispute.created / updated / closed</code>, <code>payout.paid / failed / canceled</code>.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">All listed events</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Signing secret</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">The endpoint&#39;s <b>Signing secret</b> (<code>whsec_&hellip;</code>) from Stripe &rarr; Developers &rarr; Webhooks.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Required</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Generate a new webhook URL</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Replaces the URL (administrators only). Update it in the provider afterwards.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Only if the URL leaked</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">7</span>Stripe tab</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">How Stripe records are matched to Odoo payments.</p>
+        <img src="screenshots/08_stripe_settings.png" alt="Stripe tab tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Odoo payment providers</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Odoo payment transactions of these providers are compared with Stripe. Empty: providers with the code <i>stripe</i>.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Your Stripe provider(s)</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Metadata key with the Odoo reference</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">When payments are not created by Odoo&#39;s Stripe provider, the PaymentIntent metadata key holding the Odoo reference. The description is always tried too.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Empty, or e.g. <code>odoo_ref</code></td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Stripe-Version</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Optional pinned API version. Empty uses the version set on the Stripe account.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Empty</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Signature tolerance (s)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Reject webhooks signed longer ago than this (replay protection).</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">300</td></tr></table>
+    </section>
+<section style="padding: 40px 30px 0 30px;"><h2 style="font-size: 28px; color: #2c3e50; margin: 0; border-left: 6px solid #14a38b; padding-left: 14px;">Shared by both connectors</h2></section>
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">8</span>Synchronization</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Catch up on anything missed and schedule recurring jobs.</p>
+        <img src="screenshots/cfg_synchronization.png" alt="Synchronization tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Direction</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Inbound: provider &rarr; Odoo.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Inbound</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Sync interval (minutes)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">How often to fetch records that were missed (e.g. while Odoo was down). 0 disables it.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">60</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Backfill window (days)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">How far back each backfill looks.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">3</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Batch Size</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Records handled per batch.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">50</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Last attempt / Last Sync State</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">When the last backfill ran and its result, e.g. <i>5 queued</i> or <i>Failed: &hellip;</i>.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Schedules</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Recurring jobs: <b>Backfill missed records</b> (hourly) and <b>Daily reconciliation</b> (every 1,440 minutes, 2-day window). Created automatically; adjust or add your own.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Keep both active</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">9</span>Mappings</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">Optional: copy extra payload values into Odoo fields without code.</p>
+        <img src="screenshots/cfg_mappings.png" alt="Mappings tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Direction</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Provider &rarr; Odoo.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">External Field</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Path in the provider payload, e.g. <code>name</code>, <code>note</code> or <code>customer.tags</code>.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Odoo Model / Odoo Field</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Where to write the value, e.g. <code>sale.order</code> / <code>client_order_ref</code>. Checked on save.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Transformation</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">As is, trim spaces, lower / upper case, integer, decimal or yes/no.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">As is</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Required</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Fail the transaction with a validation error when the value is missing.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Off</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Fallback</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Value used when the payload has none.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Optional</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">10</span>Recovery</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">How failures are retried and when a human is needed.</p>
+        <img src="screenshots/10_recovery_settings.png" alt="Recovery tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Max attempts</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Total tries before a transaction is dead-lettered.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">5</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Backoff base (s) / Backoff cap (s)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Wait before the next try grows exponentially from the base up to the cap, with jitter.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">30 / 3,600</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Retry rate limits</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Retry HTTP 429; the provider&#39;s Retry-After is respected.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Retry network errors</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Retry timeouts and connection errors.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Retry provider 5xx</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Retry provider server errors.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Retry unknown errors</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Retry unclassified errors, at most twice.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Incident on dead-letter / Severity</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Open an incident when a transaction is dead-lettered. Authentication, authorization, validation and business-conflict errors are never retried.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On / Medium</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">11</span>Monitoring</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">When the integration counts as Degraded or Down.</p>
+        <img src="screenshots/cfg_monitoring.png" alt="Monitoring tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Call the provider for health</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Run the connection test every hour as part of the health check.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">On in production</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Degraded above (%)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Health becomes Degraded when the 24-hour failure rate is above this.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">20</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Stale after (hours)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Degraded when there was no successful transaction for this long. 0 disables.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">24 (0 for quiet stores)</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Failure rate 24h / Avg processing / Last Health Check</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Live figures, read only.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">&mdash;</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Alert rules</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Rules specific to this integration. Global rules (Configuration &rarr; Alert rules) apply too: connector down, credentials rejected, dead-letter, failure rate, reconciliation differences.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Global rules are enough to start</td></tr></table>
+    </section>
+
+    <section style="padding: 35px 30px; border-bottom: 1px solid #ecf0f1;">
+        <h3 style="font-size: 24px; color: #2c3e50; margin: 0 0 8px 0;"><span style="display: inline-block; background-color: #14a38b; color: #fff; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; font-size: 15px; margin-right: 10px;">12</span>Retention</h3>
+        <p style="color: #7f8c8d; font-size: 15px; margin: 0 0 16px 0;">How long data is kept and what is hidden.</p>
+        <img src="screenshots/cfg_retention.png" alt="Retention tab" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;"/>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px;"><tr style="background-color: #1b2a4a; color: #ffffff;"><th style="padding: 10px 14px; text-align: left;">Field</th><th style="padding: 10px 14px; text-align: left;">What it does</th><th style="padding: 10px 14px; text-align: left;">Recommended</th></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Keep raw payloads</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Off: raw payloads are wiped once processed and only a sanitized copy is kept. On: administrators can read them until the retention below.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">Off</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Raw payloads (days)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">How long raw payloads are kept when enabled.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">7</td></tr><tr style="background-color: #ffffff;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Events / Transactions / Reconciliation results (days)</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Older records are purged by a daily job. The purge itself is audited.</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">90 / 180 / 365</td></tr><tr style="background-color: #f8f9fa;"><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 24%; vertical-align: top;">Extra keys to redact</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #555; vertical-align: top;">Comma-separated payload keys to hide, on top of built-in ones (emails, phones, addresses, tokens&hellip;).</td><td style="padding: 10px 14px; border-bottom: 1px solid #ecf0f1; color: #14a38b; font-weight: 600; width: 22%; vertical-align: top;">e.g. <code>note, gift_message</code></td></tr></table>
+    </section>
+    <!-- /CONFIG-REFERENCE -->
+
+    <section style="padding: 50px 30px; background-color: #ffffff;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 36px; color: #2c3e50; margin: 0 0 15px 0; font-weight: 700;">Technical Information</h2>
+            <div style="width: 60px; height: 4px; background-color: #14a38b; margin: 0 auto; border-radius: 2px;"></div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">Odoo version</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">19.0 Community and Enterprise (no Enterprise dependency)</td></tr>
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">Dependencies</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">Core: base, mail, web &middot; Shopify: sale_management, product &middot; Stripe: account, payment</td></tr>
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">Python libraries</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;"><code>cryptography</code>, <code>requests</code> (both ship with Odoo)</td></tr>
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">APIs</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">Shopify Admin GraphQL API (version pinned per integration) &middot; Stripe REST API</td></tr>
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">Background jobs</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">Requires at least one cron worker (<code>max_cron_threads &ge; 1</code>)</td></tr>
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">Tests</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">71 automated tests; provider APIs are mocked, no network used</td></tr>
+            <tr><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; font-weight: 600; width: 32%;">License</td><td style="padding: 12px 18px; border-bottom: 1px solid #ecf0f1; color: #555;">Odoo Proprietary License v1.0 (OPL-1)</td></tr>
+        </table>
+        <p style="color: #7f8c8d; font-size: 14px; margin-top: 20px;">
+            <b>Not included in v1:</b> product and customer sync from Shopify, posting Stripe fees or payouts to accounting, and automatic payout-to-bank reconciliation.
+        </p>
+    </section>
+
+    <!-- HELP -->
+    <section style="background-color: #1b2a4a; padding: 50px 40px; text-align: center; color: #ffffff; border-radius: 12px; margin-top: 30px;">
+        <h2 style="font-size: 32px; margin: 0 0 15px 0; color: #ffffff;">Need Help or Customization?</h2>
+        <p style="font-size: 17px; color: #d6e2f5; max-width: 700px; margin: 0 auto;">
+            Need another connector, a custom reconciliation rule or help with setup? Email us and we will get back to you.
+        </p>
+        <div style="margin-top: 22px;"><a href="mailto:shahzebvaxeer5616@gmail.com" style="display: inline-block; background-color: #14a38b; color: #ffffff; padding: 12px 28px; border-radius: 30px; font-weight: 700; text-decoration: none; font-size: 16px;">&#9993; shahzebvaxeer5616@gmail.com</a></div>
+        <p style="font-size: 13px; color: #d6e2f5; margin: 14px 0 0 0;">Muhammad Shahzeb &middot; Odoo developer</p>
+    </section>
+
+</div>

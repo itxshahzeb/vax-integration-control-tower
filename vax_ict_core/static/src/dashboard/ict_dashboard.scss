@@ -1,0 +1,121 @@
+// Integration Control Tower dashboard: light, navy / blue / teal accents.
+$ict-navy: #1b2a4a;
+$ict-blue: #3b6fd8;
+$ict-teal: #0e9f8e;
+$ict-red: #d64545;
+$ict-amber: #d99a1e;
+$ict-line: #e3e7ef;
+$ict-bg: #f4f6fa;
+
+.o_ict_dashboard {
+    background: $ict-bg;
+    .o_ict_title { color: $ict-navy; font-weight: 700; }
+    a { cursor: pointer; }
+}
+.o_ict_cp { background: #fff; }
+// Odoo keeps .o_action at overflow: hidden; the inner .o_content scrolls.
+.o_ict_scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.o_ict_inner { max-width: 1500px; margin: 0 auto; padding: 16px; }
+
+.o_ict_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.o_ict_kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid $ict-line;
+    border-left: 4px solid $ict-blue;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: box-shadow .15s ease;
+    &:hover, &:focus-visible { box-shadow: 0 4px 14px rgba(27, 42, 74, .1); }
+}
+.o_ict_kpi_danger { border-left-color: $ict-red; .o_ict_kpi_value { color: $ict-red; } }
+.o_ict_kpi_label { font-size: 12px; font-weight: 600; color: #5b6784; text-transform: uppercase; letter-spacing: .03em; }
+.o_ict_kpi_value { font-size: 26px; font-weight: 700; color: $ict-navy; font-variant-numeric: tabular-nums; }
+.o_ict_kpi_sub { font-size: 12px; color: #6b7690; }
+
+.o_ict_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.o_ict_card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid $ict-line;
+    border-radius: 8px;
+    padding: 14px 16px;
+    > header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        color: $ict-navy;
+        a { font-size: 13px; }
+    }
+}
+.o_ict_span2 { grid-column: span 2; }
+.o_ict_chart { position: relative; height: 260px; }
+.o_ict_none { color: #6b7690; padding: 18px 0; text-align: center; }
+
+.o_ict_rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 4px;
+        border-top: 1px solid $ict-line;
+        cursor: pointer;
+        &:first-child { border-top: 0; }
+        &:hover { background: #f7f9fd; }
+    }
+}
+.o_ict_table { td { vertical-align: middle; } .o_ict_link { cursor: pointer; min-width: 160px; } }
+
+.o_ict_dot {
+    flex: 0 0 auto;
+    width: 10px; height: 10px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #a0a8b8;
+}
+.o_ict_dot_healthy { background: $ict-teal; }
+.o_ict_dot_degraded { background: $ict-amber; }
+.o_ict_dot_down { background: $ict-red; }
+.o_ict_health { font-size: 12px; font-weight: 600; }
+.o_ict_health_healthy { color: $ict-teal; }
+.o_ict_health_degraded { color: $ict-amber; }
+.o_ict_health_down { color: $ict-red; }
+
+.o_ict_sev {
+    flex: 0 0 auto;
+    min-width: 62px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #e9edf5;
+    color: $ict-navy;
+}
+.o_ict_sev_high { background: #fde8d7; color: #a4520c; }
+.o_ict_sev_critical { background: #fbe0e0; color: $ict-red; }
+
+@media (max-width: 1100px) {
+    .o_ict_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    .o_ict_inner { padding: 10px; }
+    .o_ict_grid { grid-template-columns: 1fr; }
+    .o_ict_span2 { grid-column: span 1; }
+}

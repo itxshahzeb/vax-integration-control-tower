@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_ict" model="res.groups.privilege">
+        <field name="name">Integration Control Tower</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+    </record>
+
+    <record id="group_ict_viewer" model="res.groups">
+        <field name="name">Viewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Read-only: dashboard, transactions, sanitized events, audit.</field>
+    </record>
+    <record id="group_ict_operator" model="res.groups">
+        <field name="name">Operator</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="implied_ids" eval="[(4, ref('group_ict_viewer'))]"/>
+        <field name="comment">Retries failed transactions, requests replays (approved by a manager), resolves differences, works on assigned incidents.</field>
+    </record>
+    <record id="group_ict_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="implied_ids" eval="[(4, ref('group_ict_operator'))]"/>
+        <field name="comment">Configures integrations, mappings, schedules and alerts; approves replays; manages every incident; test-environment credentials only.</field>
+    </record>
+    <record id="group_ict_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="implied_ids" eval="[(4, ref('group_ict_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Everything, including live credentials, webhook URLs and raw payloads. Nobody can delete audit history.</field>
+    </record>
+
+    <data noupdate="1">
+        <record id="rule_ict_integration_company" model="ir.rule">
+            <field name="name">ict integration: allowed companies</field>
+            <field name="model_id" ref="model_ict_integration"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_credential_company" model="ir.rule">
+            <field name="name">ict credential: allowed companies</field>
+            <field name="model_id" ref="model_ict_credential"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_mapping_company" model="ir.rule">
+            <field name="name">ict mapping: allowed companies</field>
+            <field name="model_id" ref="model_ict_mapping"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_record_link_company" model="ir.rule">
+            <field name="name">ict record link: allowed companies</field>
+            <field name="model_id" ref="model_ict_record_link"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_event_company" model="ir.rule">
+            <field name="name">ict event: allowed companies</field>
+            <field name="model_id" ref="model_ict_event"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_transaction_company" model="ir.rule">
+            <field name="name">ict transaction: allowed companies</field>
+            <field name="model_id" ref="model_ict_transaction"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_transaction_attempt_company" model="ir.rule">
+            <field name="name">ict transaction attempt: allowed companies</field>
+            <field name="model_id" ref="model_ict_transaction_attempt"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_retry_job_company" model="ir.rule">
+            <field name="name">ict retry job: allowed companies</field>
+            <field name="model_id" ref="model_ict_retry_job"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_reconciliation_company" model="ir.rule">
+            <field name="name">ict reconciliation: allowed companies</field>
+            <field name="model_id" ref="model_ict_reconciliation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_reconciliation_line_company" model="ir.rule">
+            <field name="name">ict reconciliation line: allowed companies</field>
+            <field name="model_id" ref="model_ict_reconciliation_line"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_incident_company" model="ir.rule">
+            <field name="name">ict incident: allowed companies</field>
+            <field name="model_id" ref="model_ict_incident"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_incident_note_company" model="ir.rule">
+            <field name="name">ict incident note: allowed companies</field>
+            <field name="model_id" ref="model_ict_incident_note"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_audit_log_company" model="ir.rule">
+            <field name="name">ict audit log: allowed companies</field>
+            <field name="model_id" ref="model_ict_audit_log"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_alert_log_company" model="ir.rule">
+            <field name="name">ict alert log: allowed companies</field>
+            <field name="model_id" ref="model_ict_alert_log"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_sync_schedule_company" model="ir.rule">
+            <field name="name">ict sync schedule: allowed companies</field>
+            <field name="model_id" ref="model_ict_sync_schedule"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ict_alert_rule_company" model="ir.rule">
+            <field name="name">ict alert rule: allowed companies</field>
+            <field name="model_id" ref="model_ict_alert_rule"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ict_incident_operator_write" model="ir.rule">
+            <field name="name">ict incident: operators edit their own or unassigned incidents</field>
+            <field name="model_id" ref="model_ict_incident"/>
+            <field name="domain_force">['|', ('owner_id', '=', user.id), ('owner_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_ict_operator'))]"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_create" eval="False"/>
+        </record>
+        <record id="rule_ict_incident_manager_all" model="ir.rule">
+            <field name="name">ict incident: managers edit every incident</field>
+            <field name="model_id" ref="model_ict_incident"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_ict_manager'))]"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_create" eval="False"/>
+        </record>
+    </data>
+</odoo>

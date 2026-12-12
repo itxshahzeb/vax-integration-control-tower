@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_connector_shopify" model="ict.connector">
+        <field name="name">Shopify</field>
+        <field name="technical_key">shopify</field>
+        <field name="version">Admin GraphQL API</field>
+        <field name="installed_module">vax_ict_shopify</field>
+        <field name="sequence">10</field>
+        <field name="image_128" type="base64" file="vax_ict_shopify/static/description/icon.png"/>
+        <field name="supported_features">Order import (create, update, paid, cancelled)
+Refund import
+Signed webhooks with deduplication
+Scheduled backfill of missed orders
+Order reconciliation</field>
+    </record>
+    <data noupdate="1">
+        <record id="product_shopify_charges" model="product.product">
+            <field name="name">Shopify shipping, tax and adjustments</field>
+            <field name="type">service</field>
+            <field name="default_code">SHOPIFY-CHARGES</field>
+            <field name="list_price">0</field>
+            <field name="taxes_id" eval="[(5, 0, 0)]"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+        </record>
+    </data>
+</odoo>

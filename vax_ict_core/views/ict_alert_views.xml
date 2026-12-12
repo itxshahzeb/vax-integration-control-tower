@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_alert_rule_view_list" model="ir.ui.view">
+        <field name="name">ict.alert.rule.list</field>
+        <field name="model">ict.alert.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="trigger_type"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="threshold"/>
+                <field name="severity"/>
+                <field name="notification_policy"/>
+                <field name="recipient_ids" widget="many2many_tags"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_alert_rule_action" model="ir.actions.act_window">
+        <field name="name">Alert rules</field>
+        <field name="res_model">ict.alert.rule</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="ict_alert_log_view_list" model="ir.ui.view">
+        <field name="name">ict.alert.log.list</field>
+        <field name="model">ict.alert.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="sent_at"/>
+                <field name="rule_id"/>
+                <field name="incident_id"/>
+                <field name="recipient_id"/>
+                <field name="channel"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'"/>
+                <field name="error_message"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_alert_log_action" model="ir.actions.act_window">
+        <field name="name">Alert history</field>
+        <field name="res_model">ict.alert.log</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

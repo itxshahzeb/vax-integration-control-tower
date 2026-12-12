@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ict_root" name="Control Tower" action="ict_dashboard_action"
+              web_icon="vax_ict_core,static/description/icon.png" sequence="60"
+              groups="vax_ict_core.group_ict_viewer"/>
+
+    <menuitem id="menu_ict_dashboard" name="Dashboard" parent="menu_ict_root" action="ict_dashboard_action" sequence="1"/>
+
+    <menuitem id="menu_ict_operations" name="Operations" parent="menu_ict_root" sequence="10"/>
+    <menuitem id="menu_ict_transactions" name="Transactions" parent="menu_ict_operations" action="ict_transaction_action" sequence="10"/>
+    <menuitem id="menu_ict_events" name="Events" parent="menu_ict_operations" action="ict_event_action" sequence="20"/>
+    <menuitem id="menu_ict_jobs" name="Retry queue" parent="menu_ict_operations" action="ict_retry_job_action" sequence="30"/>
+    <menuitem id="menu_ict_incidents" name="Incidents" parent="menu_ict_operations" action="ict_incident_action" sequence="40"/>
+
+    <menuitem id="menu_ict_reconciliation" name="Reconciliation" parent="menu_ict_root" sequence="20"/>
+    <menuitem id="menu_ict_reconciliation_runs" name="Runs" parent="menu_ict_reconciliation" action="ict_reconciliation_action" sequence="10"/>
+    <menuitem id="menu_ict_discrepancies" name="Discrepancies" parent="menu_ict_reconciliation" action="ict_reconciliation_line_action" sequence="20"/>
+
+    <menuitem id="menu_ict_reporting" name="Analytics" parent="menu_ict_root" sequence="30"/>
+    <menuitem id="menu_ict_report_transactions" name="Transactions" parent="menu_ict_reporting" action="ict_transaction_analysis_action" sequence="10"/>
+    <menuitem id="menu_ict_report_audit" name="Audit log" parent="menu_ict_reporting" action="ict_audit_log_action" sequence="30"/>
+    <menuitem id="menu_ict_report_alerts" name="Alert history" parent="menu_ict_reporting" action="ict_alert_log_action" sequence="40"/>
+
+    <menuitem id="menu_ict_config" name="Configuration" parent="menu_ict_root" sequence="90"/>
+    <menuitem id="menu_ict_integrations" name="Integrations" parent="menu_ict_config" action="ict_integration_action" sequence="10"/>
+    <menuitem id="menu_ict_connectors" name="Connectors" parent="menu_ict_config" action="ict_connector_action" sequence="20"/>
+    <menuitem id="menu_ict_schedules" name="Schedules" parent="menu_ict_config" action="ict_sync_schedule_action" sequence="30"/>
+    <menuitem id="menu_ict_alert_rules" name="Alert rules" parent="menu_ict_config" action="ict_alert_rule_action" sequence="40"/>
+    <menuitem id="menu_ict_tags" name="Tags" parent="menu_ict_config" action="ict_tag_action" sequence="50"/>
+    <menuitem id="menu_ict_settings" name="Settings" parent="menu_ict_config" action="ict_settings_action" sequence="90"
+              groups="vax_ict_core.group_ict_admin"/>
+</odoo>

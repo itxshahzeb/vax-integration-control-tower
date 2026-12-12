@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_recovery_wizard_view_form" model="ir.ui.view">
+        <field name="name">ict.recovery.wizard.form</field>
+        <field name="model">ict.recovery.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="transaction_ids" invisible="1"/>
+                <field name="needs_approval" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="mode != 'retry'">
+                    Retry runs the failed operation again. If it already succeeded meanwhile, nothing happens.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="mode != 'replay'">
+                    Replay processes the event again, even if it succeeded. Connectors update the existing Odoo
+                    record instead of creating a second one.
+                    <span invisible="not needs_approval"><br/><b>A manager must approve this replay before it runs.</b></span>
+                </div>
+                <group>
+                    <field name="mode" readonly="1"/>
+                    <field name="attempts_summary" string="Prior attempts"/>
+                    <field name="reason" placeholder="Why? e.g. Fixed the product mapping for SKU 123"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

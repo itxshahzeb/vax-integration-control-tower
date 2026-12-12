@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_integration_view_form_shopify" model="ir.ui.view">
+        <field name="name">ict.integration.form.shopify</field>
+        <field name="model">ict.integration</field>
+        <field name="inherit_id" ref="vax_ict_core.ict_integration_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='environment']" position="after">
+                <field name="shopify_shop_domain" invisible="connector_key != 'shopify'"
+                       required="connector_key == 'shopify'" placeholder="my-store.myshopify.com"/>
+                <field name="connector_key" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='webhooks']//button[@name='action_regenerate_webhook_token']" position="before">
+                <button name="action_shopify_register_webhooks" type="object" string="Register webhooks in Shopify"
+                        class="btn-secondary me-2" invisible="connector_key != 'shopify' or not credentials_complete"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Shopify" name="shopify" invisible="connector_key != 'shopify'">
+                    <group>
+                        <group string="Orders">
+                            <field name="shopify_create_customers"/>
+                            <field name="shopify_confirm_paid"/>
+                            <field name="shopify_cancel_policy"/>
+                        </group>
+                        <group string="Products">
+                            <field name="shopify_charges_product_id"/>
+                            <field name="shopify_fallback_product_id"/>
+                            <field name="shopify_api_version"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Lines are matched to Odoo products by SKU (internal reference). Lines are imported with
+                        Shopify's prices and no Odoo taxes; Shopify's tax, shipping and order-level discounts become
+                        separate lines so the Odoo total equals the Shopify total.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_retry_job_view_list" model="ir.ui.view">
+        <field name="name">ict.retry.job.list</field>
+        <field name="model">ict.retry.job</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'dead'" decoration-warning="state == 'awaiting_approval'">
+                <header>
+                    <button name="action_run_now" type="object" string="Run now" groups="vax_ict_core.group_ict_operator"/>
+                    <button name="action_approve" type="object" string="Approve" groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" groups="vax_ict_core.group_ict_operator"/>
+                </header>
+                <field name="scheduled_at" string="Next run"/>
+                <field name="integration_id"/>
+                <field name="transaction_id"/>
+                <field name="kind"/>
+                <field name="attempt_no"/>
+                <field name="error_category" optional="show"/>
+                <field name="requested_by_id" optional="show"/>
+                <field name="request_reason" optional="hide"/>
+                <field name="result_message" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'done'"
+                       decoration-warning="state in ('awaiting_approval', 'failed')" decoration-danger="state == 'dead'"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_retry_job_view_form" model="ir.ui.view">
+        <field name="name">ict.retry.job.form</field>
+        <field name="model">ict.retry.job</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve replay" class="btn-primary"
+                            invisible="state != 'awaiting_approval'" groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_run_now" type="object" string="Run now" invisible="state != 'pending'"
+                            groups="vax_ict_core.group_ict_operator"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('pending', 'awaiting_approval')" groups="vax_ict_core.group_ict_operator"
+                            confirm="Cancel this job?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="job_uuid"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="transaction_id"/>
+                            <field name="integration_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="kind"/>
+                            <field name="attempt_no"/>
+                            <field name="priority"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_at"/>
+                            <field name="locked_at"/>
+                            <field name="locked_by"/>
+                            <field name="finished_at"/>
+                            <field name="requested_by_id"/>
+                            <field name="approved_by_id"/>
+                            <field name="idempotency_key"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="request_reason"/>
+                        <field name="result_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ict_retry_job_view_search" model="ir.ui.view">
+        <field name="name">ict.retry.job.search</field>
+        <field name="model">ict.retry.job</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="transaction_id"/>
+                <field name="integration_id"/>
+                <field name="job_uuid"/>
+                <filter name="waiting" string="Waiting" domain="[('state', 'in', ('pending', 'running', 'awaiting_approval'))]"/>
+                <filter name="approval" string="Awaiting approval" domain="[('state', '=', 'awaiting_approval')]"/>
+                <filter name="dead" string="Dead-letter" domain="[('state', '=', 'dead')]"/>
+                <group>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_integration" string="Integration" context="{'group_by': 'integration_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="ict_retry_job_action" model="ir.actions.act_window">
+        <field name="name">Retry queue</field>
+        <field name="res_model">ict.retry.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_waiting': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">The queue is empty</p>
+            <p>Jobs wait here for the worker, for their next retry or for a manager's approval.</p>
+        </field>
+    </record>
+</odoo>

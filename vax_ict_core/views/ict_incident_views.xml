@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_incident_view_kanban" model="ir.ui.view">
+        <field name="name">ict.incident.kanban</field>
+        <field name="model">ict.incident</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="0">
+                <field name="severity"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="title" class="fw-bold"/>
+                            <field name="severity" widget="badge" decoration-danger="severity in ('high', 'critical')"
+                                   decoration-warning="severity == 'medium'"/>
+                        </div>
+                        <field name="integration_id" class="text-muted"/>
+                        <div class="small text-muted">
+                            <field name="occurrence_count"/> occurrence(s) · due <field name="due_date"/>
+                        </div>
+                        <footer>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="ict_incident_view_list" model="ir.ui.view">
+        <field name="name">ict.incident.list</field>
+        <field name="model">ict.incident</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="severity == 'critical' and is_open" decoration-muted="not is_open">
+                <field name="is_open" column_invisible="1"/>
+                <field name="create_date" string="Opened"/>
+                <field name="title"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="severity" widget="badge" decoration-danger="severity in ('high', 'critical')"/>
+                <field name="source" optional="show"/>
+                <field name="occurrence_count"/>
+                <field name="owner_id" widget="many2one_avatar_user"/>
+                <field name="due_date"/>
+                <field name="resolution_hours" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state in ('resolved', 'closed')"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_incident_view_form" model="ir.ui.view">
+        <field name="name">ict.incident.form</field>
+        <field name="model">ict.incident</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_assign_to_me" type="object" string="Assign to me" invisible="owner_id or not is_open"/>
+                    <button name="action_investigate" type="object" string="Investigate" class="btn-primary"
+                            invisible="state not in ('new', 'assigned', 'waiting')"/>
+                    <button name="action_wait" type="object" string="Waiting" invisible="state != 'investigating'"/>
+                    <button name="action_resolve" type="object" string="Resolve" class="btn-primary"
+                            invisible="state not in ('assigned', 'investigating', 'waiting')"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'resolved'"/>
+                    <button name="action_ignore" type="object" string="Ignore" invisible="not is_open"
+                            groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="is_open"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,assigned,investigating,waiting,resolved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="transaction_count" widget="statinfo" string="Transactions"/>
+                        </button>
+                    </div>
+                    <field name="is_open" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="title" placeholder="What is broken?"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="integration_id" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="severity"/>
+                            <field name="source"/>
+                            <field name="reconciliation_id" invisible="not reconciliation_id"/>
+                        </group>
+                        <group>
+                            <field name="owner_id" widget="many2one_avatar_user"/>
+                            <field name="due_date"/>
+                            <field name="occurrence_count"/>
+                            <field name="last_occurrence_at"/>
+                            <field name="resolved_at" invisible="not resolved_at"/>
+                            <field name="resolution_hours" invisible="not resolved_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Investigation" name="investigation">
+                            <group>
+                                <field name="details" readonly="1" invisible="not details"/>
+                                <field name="root_cause"/>
+                                <field name="resolution_summary"/>
+                            </group>
+                        </page>
+                        <page string="Transactions" name="transactions">
+                            <field name="transaction_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="status"/>
+                                    <field name="error_category"/>
+                                    <field name="attempt_count"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="History" name="history">
+                            <field name="note_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="note_type"/>
+                                    <field name="author_id"/>
+                                    <field name="body"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="ict_incident_view_search" model="ir.ui.view">
+        <field name="name">ict.incident.search</field>
+        <field name="model">ict.incident</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="integration_id"/>
+                <field name="owner_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="open" string="Open" domain="[('is_open', '=', True)]"/>
+                <filter name="mine" string="Mine" domain="[('owner_id', '=', uid)]"/>
+                <filter name="severe" string="High and critical" domain="[('severity', 'in', ('high', 'critical'))]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_open', '=', True), ('due_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_severity" string="Severity" context="{'group_by': 'severity'}"/>
+                    <filter name="group_integration" string="Integration" context="{'group_by': 'integration_id'}"/>
+                    <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="ict_incident_view_pivot" model="ir.ui.view">
+        <field name="name">ict.incident.pivot</field>
+        <field name="model">ict.incident</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="severity" type="row"/>
+                <field name="state" type="col"/>
+                <field name="resolution_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="ict_incident_action" model="ir.actions.act_window">
+        <field name="name">Incidents</field>
+        <field name="res_model">ict.incident</field>
+        <field name="view_mode">kanban,list,form,pivot</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No open incident</p>
+            <p>Repeated failures, dead-letters, connector outages and reconciliation differences open incidents here.</p>
+        </field>
+    </record>
+</odoo>

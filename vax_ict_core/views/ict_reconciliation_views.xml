@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ict_reconciliation_view_list" model="ir.ui.view">
+        <field name="name">ict.reconciliation.list</field>
+        <field name="model">ict.reconciliation</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'failed'" decoration-warning="state == 'partial'">
+                <field name="create_date" string="Run"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="trigger" optional="show"/>
+                <field name="source_count"/>
+                <field name="odoo_count"/>
+                <field name="matched_count"/>
+                <field name="discrepancy_count"/>
+                <field name="open_count"/>
+                <field name="match_rate" optional="show"/>
+                <field name="duration_ms" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-warning="state == 'partial'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_reconciliation_view_form" model="ir.ui.view">
+        <field name="name">ict.reconciliation.form</field>
+        <field name="model">ict.reconciliation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_run" type="object" string="Run" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_run" type="object" string="Run again" invisible="state in ('draft', 'running')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_open" type="object" class="oe_stat_button" icon="fa-balance-scale">
+                            <field name="open_count" widget="statinfo" string="To review"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="integration_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="trigger"/>
+                        </group>
+                        <group>
+                            <field name="source_count"/>
+                            <field name="odoo_count"/>
+                            <field name="matched_count"/>
+                            <field name="discrepancy_count"/>
+                            <field name="match_rate"/>
+                            <field name="duration_ms"/>
+                            <field name="triggered_by_id"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not error_message">
+                        <field name="error_message" readonly="1"/>
+                    </div>
+                    <notebook>
+                        <page string="Results" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list decoration-success="state == 'matched'" decoration-danger="state == 'open'"
+                                      decoration-muted="state in ('resolved', 'ignored')">
+                                    <field name="discrepancy_type"/>
+                                    <field name="external_id"/>
+                                    <field name="external_reference"/>
+                                    <field name="odoo_record_name"/>
+                                    <field name="differences"/>
+                                    <field name="difference_amount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Parameters" name="parameters">
+                            <field name="parameters_json" widget="ace" options="{'mode': 'javascript'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="ict_reconciliation_view_search" model="ir.ui.view">
+        <field name="name">ict.reconciliation.search</field>
+        <field name="model">ict.reconciliation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="with_diff" string="With differences" domain="[('discrepancy_count', '>', 0)]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <group>
+                    <filter name="group_integration" string="Integration" context="{'group_by': 'integration_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="ict_reconciliation_action" model="ir.actions.act_window">
+        <field name="name">Reconciliation runs</field>
+        <field name="res_model">ict.reconciliation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Run your first reconciliation</p>
+            <p>Compare provider records with Odoo for a period: matched, missing on either side, duplicates and mismatches.</p>
+        </field>
+    </record>
+
+    <record id="ict_reconciliation_line_view_list" model="ir.ui.view">
+        <field name="name">ict.reconciliation.line.list</field>
+        <field name="model">ict.reconciliation.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'open'" decoration-muted="state in ('resolved', 'ignored')">
+                <header>
+                    <button name="action_resolve" type="object" string="Resolve" groups="vax_ict_core.group_ict_operator"/>
+                    <button name="action_ignore" type="object" string="Ignore" groups="vax_ict_core.group_ict_operator"/>
+                </header>
+                <field name="create_date" string="Found"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="discrepancy_type"/>
+                <field name="external_id"/>
+                <field name="external_reference"/>
+                <field name="odoo_record_name"/>
+                <field name="differences"/>
+                <field name="difference_amount" sum="Total"/>
+                <field name="currency_id" optional="show"/>
+                <field name="age_days"/>
+                <field name="owner_id" optional="show"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'" decoration-success="state == 'resolved'"/>
+            </list>
+        </field>
+    </record>
+    <record id="ict_reconciliation_line_view_form" model="ir.ui.view">
+        <field name="name">ict.reconciliation.line.form</field>
+        <field name="model">ict.reconciliation.line</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_resolve" type="object" string="Resolve" class="btn-primary"
+                            invisible="state != 'open'" groups="vax_ict_core.group_ict_operator"/>
+                    <button name="action_ignore" type="object" string="Ignore"
+                            invisible="state != 'open'" groups="vax_ict_core.group_ict_operator"/>
+                    <button name="action_open_odoo_record" type="object" string="Open Odoo record" invisible="not odoo_res_id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="odoo_res_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="discrepancy_type" readonly="1"/></h1>
+                        <h3><field name="external_id" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="reconciliation_id" readonly="1"/>
+                            <field name="integration_id"/>
+                            <field name="external_reference" readonly="1"/>
+                            <field name="odoo_model" readonly="1"/>
+                            <field name="odoo_record_name" readonly="1"/>
+                            <field name="transaction_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="difference_amount" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                            <field name="record_date" readonly="1"/>
+                            <field name="owner_id"/>
+                            <field name="age_days"/>
+                        </group>
+                    </group>
+                    <group string="Differences">
+                        <field name="differences" nolabel="1" colspan="2" readonly="1"/>
+                    </group>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Provider</h5>
+                            <field name="external_values" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Odoo</h5>
+                            <field name="odoo_values" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                        </div>
+                    </div>
+                    <group string="Decision" invisible="state in ('open', 'matched')">
+                        <field name="resolution_note"/>
+                        <field name="decided_by_id"/>
+                        <field name="decided_at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ict_reconciliation_line_view_search" model="ir.ui.view">
+        <field name="name">ict.reconciliation.line.search</field>
+        <field name="model">ict.reconciliation.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="external_id"/>
+                <field name="external_reference"/>
+                <field name="odoo_record_name"/>
+                <field name="integration_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="open" string="To review" domain="[('state', '=', 'open')]"/>
+                <filter name="differences" string="Differences" domain="[('state', '!=', 'matched')]"/>
+                <filter name="mine" string="Mine" domain="[('owner_id', '=', uid)]"/>
+                <separator/>
+                <filter name="found" string="Found" date="create_date"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'discrepancy_type'}"/>
+                    <filter name="group_integration" string="Integration" context="{'group_by': 'integration_id'}"/>
+                    <filter name="group_currency" string="Currency" context="{'group_by': 'currency_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_week" string="Week found" context="{'group_by': 'create_date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="ict_reconciliation_line_view_pivot" model="ir.ui.view">
+        <field name="name">ict.reconciliation.line.pivot</field>
+        <field name="model">ict.reconciliation.line</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="discrepancy_type" type="row"/>
+                <field name="create_date" interval="week" type="col"/>
+                <field name="difference_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="ict_reconciliation_line_action" model="ir.actions.act_window">
+        <field name="name">Discrepancies</field>
+        <field name="res_model">ict.reconciliation.line</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="domain">[('state', '!=', 'matched')]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to review</p>
+            <p>Differences found by reconciliation runs appear here.</p>
+        </field>
+    </record>
+</odoo>

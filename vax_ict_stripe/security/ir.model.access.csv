@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vax_stripe_object_viewer,vax.stripe.object viewer,model_vax_stripe_object,vax_ict_core.group_ict_viewer,1,0,0,0
+access_vax_stripe_object_account,vax.stripe.object accountant,model_vax_stripe_object,account.group_account_readonly,1,0,0,0
+access_payment_provider_ict_manager,payment.provider ict manager,payment.model_payment_provider,vax_ict_core.group_ict_manager,1,0,0,0
