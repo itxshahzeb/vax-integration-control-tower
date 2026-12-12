@@ -1,6 +1,6 @@
 {
     'name': "Shopify Connector – Control Tower",
-    'version': '17.0.1.0.2',
+    'version': '17.0.1.0.3',
     'category': 'Productivity/Integrations',
     'summary': "Shopify orders and refunds into Odoo, monitored and reconciled by the Control Tower",
     'description': """
