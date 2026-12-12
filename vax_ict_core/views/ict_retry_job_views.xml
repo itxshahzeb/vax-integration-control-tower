@@ -4,7 +4,7 @@
         <field name="name">ict.retry.job.list</field>
         <field name="model">ict.retry.job</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" decoration-danger="state == 'dead'" decoration-warning="state == 'awaiting_approval'">
+            <tree create="0" edit="0" decoration-danger="state == 'dead'" decoration-warning="state == 'awaiting_approval'">
                 <header>
                     <button name="action_run_now" type="object" string="Run now" groups="vax_ict_core.group_ict_operator"/>
                     <button name="action_approve" type="object" string="Approve" groups="vax_ict_core.group_ict_manager"/>
@@ -21,7 +21,7 @@
                 <field name="result_message" optional="show"/>
                 <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'done'"
                        decoration-warning="state in ('awaiting_approval', 'failed')" decoration-danger="state == 'dead'"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="ict_retry_job_view_form" model="ir.ui.view">
@@ -46,6 +46,7 @@
                             <field name="transaction_id"/>
                             <field name="integration_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_id" invisible="1"/>
                             <field name="kind"/>
                             <field name="attempt_no"/>
                             <field name="priority"/>
@@ -89,7 +90,7 @@
     <record id="ict_retry_job_action" model="ir.actions.act_window">
         <field name="name">Retry queue</field>
         <field name="res_model">ict.retry.job</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="context">{'search_default_waiting': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">The queue is empty</p>

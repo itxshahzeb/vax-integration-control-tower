@@ -18,9 +18,10 @@ class IctRecordLink(models.Model):
     synced_at = fields.Datetime(default=fields.Datetime.now)
     external_updated_at = fields.Char(help="Provider's last update stamp, to skip stale events.")
 
-    _external_unique = models.Constraint(
-        'UNIQUE(integration_id, external_type, external_id)',
-        "This provider record is already linked to an Odoo record.")
+    _sql_constraints = [
+        ('external_unique', 'UNIQUE(integration_id, external_type, external_id)',
+         "This provider record is already linked to an Odoo record."),
+    ]
 
     @api.model
     def _find(self, integration, external_type, external_id):

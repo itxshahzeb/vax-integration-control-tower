@@ -26,7 +26,9 @@ class IctSyncSchedule(models.Model):
     last_run_at = fields.Datetime(readonly=True)
     last_run_state = fields.Char(readonly=True)
 
-    _interval_positive = models.Constraint('CHECK(interval >= 5)', "Run at most every 5 minutes.")
+    _sql_constraints = [
+        ('interval_positive', 'CHECK(interval >= 5)', "Run at most every 5 minutes."),
+    ]
 
     def _run(self):
         self.ensure_one()
@@ -46,8 +48,6 @@ class IctSyncSchedule(models.Model):
     def _cron_run_schedules(self):
         due = self.sudo().search([('active', '=', True), ('next_run_at', '<=', fields.Datetime.now()),
                                   ('integration_id.state', '=', 'active')])
-        Cron = self.env['ir.cron']
-        Cron._commit_progress(remaining=len(due))
         for schedule in due:
             try:
                 schedule._run()
@@ -57,5 +57,4 @@ class IctSyncSchedule(models.Model):
                 schedule.with_context(ict_no_audit=True).write({
                     'last_run_at': fields.Datetime.now(), 'last_run_state': _("Error, see the server log"),
                     'next_run_at': fields.Datetime.now() + timedelta(minutes=schedule.interval)})
-            if Cron._commit_progress(1) <= 0:
-                break
+            self.env.cr.commit()

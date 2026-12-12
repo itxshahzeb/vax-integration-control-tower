@@ -1,9 +1,10 @@
+/** @odoo-module **/
+
 import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { user } from "@web/core/user";
 import { deserializeDateTime } from "@web/core/l10n/dates";
 
 const COLORS = { success: "#0e9f8e", failed: "#d64545", pending: "#3b6fd8" };
@@ -15,6 +16,7 @@ export class IctDashboard extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.user = useService("user");
         this.chartRef = useRef("trendChart");
         this.chart = null;
         this.periods = [
@@ -28,8 +30,8 @@ export class IctDashboard extends Component {
         onWillStart(async () => {
             const [, isOperator, isManager] = await Promise.all([
                 loadBundle("web.chartjs_lib"),
-                user.hasGroup("vax_ict_core.group_ict_operator"),
-                user.hasGroup("vax_ict_core.group_ict_manager"),
+                this.user.hasGroup("vax_ict_core.group_ict_operator"),
+                this.user.hasGroup("vax_ict_core.group_ict_manager"),
             ]);
             Object.assign(this.state, { isOperator, isManager });
             await this.load();

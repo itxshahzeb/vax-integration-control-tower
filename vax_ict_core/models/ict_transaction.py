@@ -5,7 +5,7 @@ from psycopg2 import IntegrityError
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import mute_logger
+from odoo.tools import create_index, mute_logger
 
 from ..services import backoff
 from ..services.errors import (ALERT_ADMIN, ERROR_CATEGORIES, UNKNOWN, UNKNOWN_MAX_ATTEMPTS, IctError,
@@ -49,7 +49,7 @@ class IctTransaction(models.Model):
     first_attempt_at = fields.Datetime(readonly=True)
     last_attempt_at = fields.Datetime(readonly=True)
     finished_at = fields.Datetime(readonly=True)
-    duration_ms = fields.Integer("Duration (ms)", readonly=True, aggregator='avg')
+    duration_ms = fields.Integer("Duration (ms)", readonly=True, group_operator='avg')
     error_code = fields.Char(readonly=True)
     error_category = fields.Selection(ERROR_CATEGORIES, readonly=True, index=True)
     safe_error_message = fields.Text("Error", readonly=True)
@@ -67,9 +67,13 @@ class IctTransaction(models.Model):
     reconciliation_count = fields.Integer(compute='_compute_counts')
     audit_count = fields.Integer(compute='_compute_counts')
 
-    _idempotency_unique = models.Constraint(
-        'UNIQUE(integration_id, idempotency_key)', "This operation is already registered for the integration.")
-    _status_create_idx = models.Index('(status, create_date)')
+    _sql_constraints = [
+        ('idempotency_unique', 'UNIQUE(integration_id, idempotency_key)',
+         "This operation is already registered for the integration."),
+    ]
+
+    def init(self):
+        create_index(self.env.cr, 'ict_transaction_status_create_idx', self._table, ['status', 'create_date'])
 
     @api.depends('external_reference', 'external_id', 'event_type')
     def _compute_name(self):
@@ -287,20 +291,20 @@ class IctTransaction(models.Model):
 
     def action_view_events(self):
         return {'type': 'ir.actions.act_window', 'name': _("Events"), 'res_model': 'ict.event',
-                'view_mode': 'list,form', 'domain': [('transaction_id', 'in', self.ids)]}
+                'view_mode': 'tree,form', 'domain': [('transaction_id', 'in', self.ids)]}
 
     def action_view_incidents(self):
         return {'type': 'ir.actions.act_window', 'name': _("Incidents"), 'res_model': 'ict.incident',
-                'view_mode': 'list,form', 'domain': [('id', 'in', self.incident_ids.ids)]}
+                'view_mode': 'tree,form', 'domain': [('id', 'in', self.incident_ids.ids)]}
 
     def action_view_reconciliation(self):
         return {'type': 'ir.actions.act_window', 'name': _("Reconciliation lines"),
-                'res_model': 'ict.reconciliation.line', 'view_mode': 'list,form',
+                'res_model': 'ict.reconciliation.line', 'view_mode': 'tree,form',
                 'domain': [('transaction_id', 'in', self.ids)]}
 
     def action_view_audit(self):
         return {'type': 'ir.actions.act_window', 'name': _("Audit"), 'res_model': 'ict.audit.log',
-                'view_mode': 'list', 'domain': [('model_name', '=', self._name), ('record_id', 'in', self.ids)]}
+                'view_mode': 'tree', 'domain': [('model_name', '=', self._name), ('record_id', 'in', self.ids)]}
 
 
 class IctTransactionAttempt(models.Model):
@@ -320,6 +324,6 @@ class IctTransactionAttempt(models.Model):
     outcome = fields.Selection([('running', "Running"), ('success', "Success"), ('failed', "Failed"),
                                 ('abandoned', "Abandoned (worker stopped)")], default='running', required=True)
     http_status = fields.Integer("HTTP status")
-    duration_ms = fields.Integer("Duration (ms)", aggregator='avg')
+    duration_ms = fields.Integer("Duration (ms)", group_operator='avg')
     error_category = fields.Selection(ERROR_CATEGORIES)
     safe_error_message = fields.Text("Error")

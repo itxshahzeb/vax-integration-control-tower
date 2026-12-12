@@ -4,7 +4,7 @@
         <field name="name">ict.reconciliation.list</field>
         <field name="model">ict.reconciliation</field>
         <field name="arch" type="xml">
-            <list decoration-danger="state == 'failed'" decoration-warning="state == 'partial'">
+            <tree decoration-danger="state == 'failed'" decoration-warning="state == 'partial'">
                 <field name="create_date" string="Run"/>
                 <field name="integration_id"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
@@ -20,7 +20,7 @@
                 <field name="duration_ms" optional="hide"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'"
                        decoration-warning="state == 'partial'" decoration-danger="state == 'failed'"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="ict_reconciliation_view_form" model="ir.ui.view">
@@ -44,6 +44,7 @@
                         <group>
                             <field name="integration_id" readonly="state != 'draft'" options="{'no_create': True}"/>
                             <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_id" invisible="1"/>
                             <field name="date_from" readonly="state != 'draft'"/>
                             <field name="date_to" readonly="state != 'draft'"/>
                             <field name="trigger"/>
@@ -64,7 +65,7 @@
                     <notebook>
                         <page string="Results" name="lines">
                             <field name="line_ids" readonly="1">
-                                <list decoration-success="state == 'matched'" decoration-danger="state == 'open'"
+                                <tree decoration-success="state == 'matched'" decoration-danger="state == 'open'"
                                       decoration-muted="state in ('resolved', 'ignored')">
                                     <field name="discrepancy_type"/>
                                     <field name="external_id"/>
@@ -74,15 +75,18 @@
                                     <field name="difference_amount"/>
                                     <field name="currency_id" column_invisible="1"/>
                                     <field name="state" widget="badge"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Parameters" name="parameters">
-                            <field name="parameters_json" widget="ace" options="{'mode': 'javascript'}"/>
+                            <field name="parameters_json" widget="ace" options="{'mode': 'js'}"/>
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -104,7 +108,7 @@
     <record id="ict_reconciliation_action" model="ir.actions.act_window">
         <field name="name">Reconciliation runs</field>
         <field name="res_model">ict.reconciliation</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Run your first reconciliation</p>
             <p>Compare provider records with Odoo for a period: matched, missing on either side, duplicates and mismatches.</p>
@@ -115,7 +119,7 @@
         <field name="name">ict.reconciliation.line.list</field>
         <field name="model">ict.reconciliation.line</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" decoration-danger="state == 'open'" decoration-muted="state in ('resolved', 'ignored')">
+            <tree create="0" edit="0" decoration-danger="state == 'open'" decoration-muted="state in ('resolved', 'ignored')">
                 <header>
                     <button name="action_resolve" type="object" string="Resolve" groups="vax_ict_core.group_ict_operator"/>
                     <button name="action_ignore" type="object" string="Ignore" groups="vax_ict_core.group_ict_operator"/>
@@ -133,7 +137,7 @@
                 <field name="age_days"/>
                 <field name="owner_id" optional="show"/>
                 <field name="state" widget="badge" decoration-danger="state == 'open'" decoration-success="state == 'resolved'"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="ict_reconciliation_line_view_form" model="ir.ui.view">
@@ -178,11 +182,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <h5>Provider</h5>
-                            <field name="external_values" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                            <field name="external_values" widget="ace" options="{'mode': 'js'}" readonly="1"/>
                         </div>
                         <div class="col-md-6">
                             <h5>Odoo</h5>
-                            <field name="odoo_values" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                            <field name="odoo_values" widget="ace" options="{'mode': 'js'}" readonly="1"/>
                         </div>
                     </div>
                     <group string="Decision" invisible="state in ('open', 'matched')">
@@ -233,7 +237,7 @@
     <record id="ict_reconciliation_line_action" model="ir.actions.act_window">
         <field name="name">Discrepancies</field>
         <field name="res_model">ict.reconciliation.line</field>
-        <field name="view_mode">list,form,pivot</field>
+        <field name="view_mode">tree,form,pivot</field>
         <field name="domain">[('state', '!=', 'matched')]</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="help" type="html">

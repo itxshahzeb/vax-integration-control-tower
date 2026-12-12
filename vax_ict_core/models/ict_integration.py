@@ -29,7 +29,9 @@ class IctTag(models.Model):
     name = fields.Char(required=True, translate=True)
     color = fields.Integer()
 
-    _name_unique = models.Constraint('UNIQUE(name)', "Tag names must be unique.")
+    _sql_constraints = [
+        ('name_unique', 'UNIQUE(name)', "Tag names must be unique."),
+    ]
 
 
 class IctIntegration(models.Model):
@@ -261,7 +263,8 @@ class IctIntegration(models.Model):
     # ------------------------------------------------------------------
     def action_test_connection(self):
         self.ensure_one()
-        self.check_access('write')
+        self.check_access_rights('write')
+        self.check_access_rule('write')
         try:
             message = self._get_service().test_connection()
             ok = True
@@ -393,7 +396,7 @@ class IctIntegration(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window', 'name': name, 'res_model': model,
-            'view_mode': 'list,form', 'domain': [('integration_id', '=', self.id)] + (extra or []),
+            'view_mode': 'tree,form', 'domain': [('integration_id', '=', self.id)] + (extra or []),
             'context': {'default_integration_id': self.id},
         }
 
@@ -423,7 +426,7 @@ class IctIntegration(models.Model):
                 rec._update_health()
             except Exception:  # noqa: BLE001 - one broken integration must not stop the others
                 _logger.exception("ICT health check failed for integration %s", rec.id)
-            self.env['ir.cron']._commit_progress(1)
+            self.env.cr.commit()
 
     def _update_health(self):
         self.ensure_one()
@@ -481,14 +484,13 @@ class IctIntegration(models.Model):
         """Purge raw payloads, old events, transactions and reconciliation results
         per integration, and old audit rows per the global setting. Audited."""
         now = fields.Datetime.now()
-        Cron = self.env['ir.cron']
         for rec in self.sudo().with_context(active_test=False).search([]):
             counts = rec._purge(now)
             if any(counts.values()):
                 self.env['ict.audit.log'].log('purge', rec, _(
                     "Purged %(raw)s raw payloads, %(ev)s events, %(tx)s transactions, %(rec)s reconciliation runs",
                     raw=counts['raw'], ev=counts['events'], tx=counts['transactions'], rec=counts['runs']))
-            Cron._commit_progress(1)
+            self.env.cr.commit()
         days = int(self.env['ir.config_parameter'].sudo().get_param('vax_ict_core.audit_retention_days', 730))
         if days > 0:
             old = self.env['ict.audit.log'].sudo().search([('timestamp', '<', now - timedelta(days=days))])

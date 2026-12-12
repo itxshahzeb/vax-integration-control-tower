@@ -4,7 +4,7 @@
         <field name="name">ict.integration.list</field>
         <field name="model">ict.integration</field>
         <field name="arch" type="xml">
-            <list decoration-muted="state in ('draft', 'paused')">
+            <tree decoration-muted="state in ('draft', 'paused')">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="connector_id"/>
@@ -18,7 +18,7 @@
                 <field name="error_rate_24h" optional="show"/>
                 <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
                 <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -30,18 +30,24 @@
                 <field name="health"/>
                 <field name="state"/>
                 <templates>
-                    <t t-name="card">
-                        <div class="d-flex justify-content-between">
-                            <field name="name" class="fw-bold fs-5"/>
-                            <field name="health" widget="badge" decoration-success="health == 'healthy'"
-                                   decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="health" widget="badge" decoration-success="health == 'healthy'"
+                                       decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                            </div>
+                            <div class="text-muted"><field name="connector_id"/> · <field name="environment"/></div>
+                            <div class="small"><field name="health_message"/></div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="owner_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-muted"><field name="connector_id"/> · <field name="environment"/></div>
-                        <div class="small"><field name="health_message"/></div>
-                        <footer>
-                            <field name="state" widget="badge" decoration-success="state == 'active'"/>
-                            <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
-                        </footer>
                     </t>
                 </templates>
             </kanban>
@@ -129,13 +135,13 @@
                                 The fingerprint tells two values apart without revealing them.
                             </p>
                             <field name="credential_ids" readonly="1">
-                                <list create="0" delete="0">
+                                <tree create="0" delete="0">
                                     <field name="label"/>
                                     <field name="is_set" string="Stored"/>
                                     <field name="fingerprint"/>
                                     <field name="set_at"/>
                                     <field name="set_by_id"/>
-                                </list>
+                                </tree>
                             </field>
                             <button name="action_set_credentials" type="object" string="Set or replace credentials"
                                     class="btn-secondary" icon="fa-key"/>
@@ -172,7 +178,7 @@
                                 </group>
                             </group>
                             <field name="schedule_ids" context="{'default_integration_id': id}">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="name"/>
                                     <field name="kind"/>
                                     <field name="interval"/>
@@ -181,12 +187,12 @@
                                     <field name="last_run_at"/>
                                     <field name="last_run_state"/>
                                     <field name="active" widget="boolean_toggle"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Mappings" name="mappings">
                             <field name="mapping_ids" context="{'default_integration_id': id}">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="sequence" widget="handle"/>
                                     <field name="direction"/>
                                     <field name="external_field"/>
@@ -196,7 +202,7 @@
                                     <field name="required"/>
                                     <field name="default_value"/>
                                     <field name="active" widget="boolean_toggle"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Recovery" name="recovery">
@@ -236,7 +242,7 @@
                                 </group>
                             </group>
                             <field name="alert_rule_ids" context="{'default_integration_id': id, 'default_company_id': company_id}">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="name"/>
                                     <field name="trigger_type"/>
                                     <field name="threshold"/>
@@ -245,7 +251,7 @@
                                     <field name="recipient_ids" widget="many2many_tags"/>
                                     <field name="active" widget="boolean_toggle"/>
                                     <field name="company_id" column_invisible="1"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Retention" name="retention">
@@ -264,7 +270,11 @@
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -294,7 +304,7 @@
     <record id="ict_integration_action" model="ir.actions.act_window">
         <field name="name">Integrations</field>
         <field name="res_model">ict.integration</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">tree,kanban,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Connect your first integration</p>
             <p>Pick a connector (install the Shopify or Stripe addon), set its credentials, test the connection and activate it.</p>
@@ -304,16 +314,16 @@
     <record id="ict_tag_action" model="ir.actions.act_window">
         <field name="name">Tags</field>
         <field name="res_model">ict.tag</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">tree</field>
     </record>
     <record id="ict_tag_view_list" model="ir.ui.view">
         <field name="name">ict.tag.list</field>
         <field name="model">ict.tag</field>
         <field name="arch" type="xml">
-            <list editable="bottom">
+            <tree editable="bottom">
                 <field name="name"/>
                 <field name="color" widget="color_picker"/>
-            </list>
+            </tree>
         </field>
     </record>
 </odoo>

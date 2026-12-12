@@ -25,7 +25,9 @@ class IctCredential(models.Model):
     set_at = fields.Datetime(readonly=True)
     set_by_id = fields.Many2one('res.users', readonly=True)
 
-    _key_unique = models.Constraint('UNIQUE(integration_id, key)', "A credential key is set once per integration.")
+    _sql_constraints = [
+        ('key_unique', 'UNIQUE(integration_id, key)', "A credential key is set once per integration."),
+    ]
 
     def _store(self, value):
         self.ensure_one()

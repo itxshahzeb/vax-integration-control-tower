@@ -6,7 +6,7 @@ from psycopg2 import IntegrityError
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
-from odoo.tools import mute_logger
+from odoo.tools import create_index, mute_logger
 
 from ..services import sanitize
 
@@ -51,9 +51,12 @@ class IctEvent(models.Model):
     last_duplicate_at = fields.Datetime(readonly=True)
     processed_at = fields.Datetime(readonly=True)
 
-    _provider_event_unique = models.Constraint(
-        'UNIQUE(integration_id, provider_event_id)', "This provider event was already received.")
-    _state_received_idx = models.Index('(state, received_at)')
+    _sql_constraints = [
+        ('provider_event_unique', 'UNIQUE(integration_id, provider_event_id)', "This provider event was already received."),
+    ]
+
+    def init(self):
+        create_index(self.env.cr, 'ict_event_state_received_idx', self._table, ['state', 'received_at'])
 
     @api.model
     def _ingest(self, integration, envelope, raw_body=None, signature_valid=False, source='webhook'):

@@ -1,4 +1,4 @@
-# Integration Control Tower (Odoo 19)
+# Integration Control Tower (Odoo 17)
 
 Monitor, reconcile and recover every critical integration in Odoo.
 
