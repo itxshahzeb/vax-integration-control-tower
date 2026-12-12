@@ -1,6 +1,6 @@
 {
     'name': "Integration Control Tower",
-    'version': '16.0.1.0.2',
+    'version': '16.0.1.0.3',
     'category': 'Productivity/Integrations',
     'summary': "Monitor, reconcile and recover every critical integration in Odoo",
     'description': """
