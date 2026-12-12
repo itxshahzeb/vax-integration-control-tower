@@ -30,7 +30,7 @@ Stripe connector for Integration Control Tower
     ],
     'price': 50.0,
     'currency': 'USD',
-    'images': ['static/description/screenshots/01_dashboard.png'],
+    'images': ['static/description/cover.png'],
     'installable': True,
     'application': False,
 }

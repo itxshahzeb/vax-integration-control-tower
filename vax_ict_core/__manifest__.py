@@ -60,7 +60,7 @@ Connectors are separate addons (Shopify, Stripe).
     },
     'price': 29.0,
     'currency': 'USD',
-    'images': ['static/description/screenshots/01_dashboard.png'],
+    'images': ['static/description/cover.png'],
     'installable': True,
     'application': True,
 }
