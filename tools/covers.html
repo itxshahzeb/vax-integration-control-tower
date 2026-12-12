@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#ddd;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.c{width:1120px;height:560px;position:relative;overflow:hidden;margin:0 0 20px;color:#fff;background:linear-gradient(135deg,#14213d 0%,#1b2a4a 55%,var(--a2) 140%)}
+.glow{position:absolute;width:640px;height:640px;border-radius:50%;right:-160px;top:-180px;background:radial-gradient(circle,var(--a) 0%,rgba(0,0,0,0) 62%);opacity:.35}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.l{position:absolute;left:64px;top:62px;width:500px}
+.pill{display:inline-block;font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 15px;border-radius:30px}
+.pill b{color:var(--a)}
+h1{font-size:58px;line-height:1.02;margin:24px 0 8px;font-weight:800;letter-spacing:-1.5px}
+h1 span{color:var(--a)}
+.sub{font-size:21px;color:#c9d6ec;margin:0 0 26px;line-height:1.35}
+.f{font-size:19px;margin:10px 0;display:flex;align-items:center;gap:12px;color:#eef3fb}
+.f i{width:26px;height:26px;border-radius:7px;background:var(--a);color:#14213d;font-style:normal;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;flex:0 0 26px}
+.ver{position:absolute;left:64px;bottom:44px;display:flex;gap:8px}
+.ver span{font-size:14px;font-weight:700;background:rgba(255,255,255,.12);padding:6px 11px;border-radius:6px}
+.shot{position:absolute;right:-70px;top:96px;width:600px;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:6px solid rgba(255,255,255,.95);transform:perspective(1400px) rotateY(-14deg) rotateX(4deg)}
+.badge{position:absolute;right:46px;bottom:40px;background:#fff;color:#14213d;border-radius:14px;padding:14px 20px;box-shadow:0 14px 30px rgba(0,0,0,.35);font-weight:800;font-size:18px;display:flex;align-items:center;gap:12px}
+.badge .dot{width:14px;height:14px;border-radius:50%;background:var(--a)}
+.badge small{display:block;font-weight:600;color:#5a6b85;font-size:13px}
+</style></head><body>
+<div class="c" id="core" style="--a:#2ee6b8;--a2:#0f6b5c">
+ <div class="grid"></div><div class="glow"></div>
+ <div class="l"><span class="pill">Odoo App · <b>Monitoring</b></span>
+  <h1>Integration<br><span>Control Tower</span></h1>
+  <p class="sub">See, fix and reconcile every integration from one dashboard.</p>
+  <div class="f"><i>✓</i>Signed webhooks &amp; health checks</div>
+  <div class="f"><i>✓</i>Auto-retry &amp; dead-letter recovery</div>
+  <div class="f"><i>✓</i>Reconciliation, incidents &amp; audit log</div></div>
+ <img class="shot" src="../../vax_ict_core/static/description/screenshots/01_dashboard.png">
+ <div class="badge"><span class="dot"></span><div>95.6% success<small>45 events · 0 queued</small></div></div>
+ <div class="ver"><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>Community &amp; Enterprise</span></div>
+</div>
+<div class="c" id="shopify" style="--a:#a6e36b;--a2:#3d6b1f">
+ <div class="grid"></div><div class="glow"></div>
+ <div class="l"><span class="pill">Control Tower · <b>Shopify</b></span>
+  <h1>Shopify orders<br><span>into Odoo</span></h1>
+  <p class="sub">Orders &amp; refunds imported safely, retried and reconciled.</p>
+  <div class="f"><i>✓</i>Orders &amp; refunds as Odoo quotations</div>
+  <div class="f"><i>✓</i>No duplicates · catches missed orders</div>
+  <div class="f"><i>✓</i>Order reconciliation Shopify ↔ Odoo</div></div>
+ <img class="shot" src="../../vax_ict_core/static/description/screenshots/20_shopify_order.png">
+ <div class="badge"><span class="dot"></span><div>Order #1002 imported<small>S00083 · refund $10.00 recorded</small></div></div>
+ <div class="ver"><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>Community &amp; Enterprise</span></div>
+</div>
+<div class="c" id="stripe" style="--a:#a5a2ff;--a2:#3a33a8">
+ <div class="grid"></div><div class="glow"></div>
+ <div class="l"><span class="pill">Control Tower · <b>Stripe</b></span>
+  <h1>Stripe payments<br><span>reconciled</span></h1>
+  <p class="sub">Payments, refunds, disputes &amp; payouts matched to Odoo.</p>
+  <div class="f"><i>✓</i>Gross, fee &amp; net for every payment</div>
+  <div class="f"><i>✓</i>Matched to Odoo payment transactions</div>
+  <div class="f"><i>✓</i>Missing &amp; mismatched payments flagged</div></div>
+ <img class="shot" src="../../vax_ict_core/static/description/screenshots/11_stripe_records.png">
+ <div class="badge"><span class="dot"></span><div>$758.00 gross<small>$25.27 fees · $732.73 net</small></div></div>
+ <div class="ver"><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>Community &amp; Enterprise</span></div>
+</div>
+</body></html>
