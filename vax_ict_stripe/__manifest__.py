@@ -1,6 +1,6 @@
 {
     'name': "Stripe Connector – Control Tower",
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'category': 'Productivity/Integrations',
     'summary': "Stripe payment, refund, dispute and payout monitoring and reconciliation",
     'description': """
