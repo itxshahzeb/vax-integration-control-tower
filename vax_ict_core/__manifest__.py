@@ -1,6 +1,6 @@
 {
     'name': "Integration Control Tower",
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Productivity/Integrations',
     'summary': "Monitor, reconcile and recover every critical integration in Odoo",
     'description': """
@@ -30,7 +30,6 @@ Connectors are separate addons (Shopify, Stripe).
     'external_dependencies': {'python': ['cryptography', 'requests']},
     'data': [
         'security/vax_ict_security.xml',
-        'security/ir.model.access.csv',
         'data/ir_cron_data.xml',
         'data/ict_alert_rule_data.xml',
         'views/ict_connector_views.xml',
@@ -49,6 +48,7 @@ Connectors are separate addons (Shopify, Stripe).
         'wizard/ict_discrepancy_wizard_views.xml',
         'views/ict_dashboard_views.xml',
         'views/ict_menus.xml',
+        'security/ir.access.csv',
     ],
     'assets': {
         'web.assets_backend': [

@@ -1,0 +1,56 @@
+id,name,model_id,group_id/id,operation,domain
+access_ict_connector_viewer,ict.connector viewer,ict.connector,vax_ict_core.group_ict_viewer,r,
+access_ict_connector_admin,ict.connector admin,ict.connector,vax_ict_core.group_ict_admin,crud,
+access_ict_tag_viewer,ict.tag viewer,ict.tag,vax_ict_core.group_ict_viewer,r,
+access_ict_tag_manager,ict.tag manager,ict.tag,vax_ict_core.group_ict_manager,cru,
+access_ict_tag_admin,ict.tag admin,ict.tag,vax_ict_core.group_ict_admin,crud,
+access_ict_integration_viewer,ict.integration viewer,ict.integration,vax_ict_core.group_ict_viewer,r,
+access_ict_integration_manager,ict.integration manager,ict.integration,vax_ict_core.group_ict_manager,cru,
+access_ict_integration_admin,ict.integration admin,ict.integration,vax_ict_core.group_ict_admin,crud,
+rule_ict_integration_company,ict integration: allowed companies,ict.integration,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_credential_manager,ict.credential manager,ict.credential,vax_ict_core.group_ict_manager,r,
+rule_ict_credential_company,ict credential: allowed companies,ict.credential,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_mapping_viewer,ict.mapping viewer,ict.mapping,vax_ict_core.group_ict_viewer,r,
+access_ict_mapping_manager,ict.mapping manager,ict.mapping,vax_ict_core.group_ict_manager,crud,
+rule_ict_mapping_company,ict mapping: allowed companies,ict.mapping,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_record_link_viewer,ict.record.link viewer,ict.record.link,vax_ict_core.group_ict_viewer,r,
+access_ict_record_link_admin,ict.record.link admin,ict.record.link,vax_ict_core.group_ict_admin,crud,
+rule_ict_record_link_company,ict record link: allowed companies,ict.record.link,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_event_viewer,ict.event viewer,ict.event,vax_ict_core.group_ict_viewer,r,
+rule_ict_event_company,ict event: allowed companies,ict.event,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_transaction_viewer,ict.transaction viewer,ict.transaction,vax_ict_core.group_ict_viewer,r,
+access_ict_transaction_operator,ict.transaction operator,ict.transaction,vax_ict_core.group_ict_operator,ru,
+rule_ict_transaction_company,ict transaction: allowed companies,ict.transaction,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_transaction_attempt_viewer,ict.transaction.attempt viewer,ict.transaction.attempt,vax_ict_core.group_ict_viewer,r,
+rule_ict_transaction_attempt_company,ict transaction attempt: allowed companies,ict.transaction.attempt,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_retry_job_viewer,ict.retry.job viewer,ict.retry.job,vax_ict_core.group_ict_viewer,r,
+access_ict_retry_job_operator,ict.retry.job operator,ict.retry.job,vax_ict_core.group_ict_operator,ru,
+rule_ict_retry_job_company,ict retry job: allowed companies,ict.retry.job,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_reconciliation_viewer,ict.reconciliation viewer,ict.reconciliation,vax_ict_core.group_ict_viewer,r,
+access_ict_reconciliation_manager,ict.reconciliation manager,ict.reconciliation,vax_ict_core.group_ict_manager,crud,
+rule_ict_reconciliation_company,ict reconciliation: allowed companies,ict.reconciliation,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_reconciliation_line_viewer,ict.reconciliation.line viewer,ict.reconciliation.line,vax_ict_core.group_ict_viewer,r,
+access_ict_reconciliation_line_operator,ict.reconciliation.line operator,ict.reconciliation.line,vax_ict_core.group_ict_operator,ru,
+rule_ict_reconciliation_line_company,ict reconciliation line: allowed companies,ict.reconciliation.line,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_incident_viewer,ict.incident viewer,ict.incident,vax_ict_core.group_ict_viewer,r,
+access_ict_incident_operator,ict.incident operator,ict.incident,vax_ict_core.group_ict_operator,cr,
+rule_ict_incident_operator_write,ict incident: operators edit their own or unassigned incidents,ict.incident,vax_ict_core.group_ict_operator,u,"['|', ('owner_id', '=', user.id), ('owner_id', '=', False)]"
+rule_ict_incident_manager_all,ict incident: managers edit every incident,ict.incident,vax_ict_core.group_ict_manager,ud,
+rule_ict_incident_company,ict incident: allowed companies,ict.incident,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_incident_note_viewer,ict.incident.note viewer,ict.incident.note,vax_ict_core.group_ict_viewer,r,
+access_ict_incident_note_operator,ict.incident.note operator,ict.incident.note,vax_ict_core.group_ict_operator,cr,
+rule_ict_incident_note_company,ict incident note: allowed companies,ict.incident.note,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_audit_log_viewer,ict.audit.log viewer,ict.audit.log,vax_ict_core.group_ict_viewer,r,
+rule_ict_audit_log_company,ict audit log: allowed companies,ict.audit.log,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_alert_rule_viewer,ict.alert.rule viewer,ict.alert.rule,vax_ict_core.group_ict_viewer,r,
+access_ict_alert_rule_manager,ict.alert.rule manager,ict.alert.rule,vax_ict_core.group_ict_manager,crud,
+rule_ict_alert_rule_company,ict alert rule: allowed companies,ict.alert.rule,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_ict_alert_log_viewer,ict.alert.log viewer,ict.alert.log,vax_ict_core.group_ict_viewer,r,
+rule_ict_alert_log_company,ict alert log: allowed companies,ict.alert.log,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_sync_schedule_viewer,ict.sync.schedule viewer,ict.sync.schedule,vax_ict_core.group_ict_viewer,r,
+access_ict_sync_schedule_manager,ict.sync.schedule manager,ict.sync.schedule,vax_ict_core.group_ict_manager,crud,
+rule_ict_sync_schedule_company,ict sync schedule: allowed companies,ict.sync.schedule,,crud,"[('company_id', 'in', company_ids)]"
+access_ict_credential_wizard_manager,ict.credential.wizard manager,ict.credential.wizard,vax_ict_core.group_ict_manager,crud,
+access_ict_credential_wizard_line_manager,ict.credential.wizard.line manager,ict.credential.wizard.line,vax_ict_core.group_ict_manager,crud,
+access_ict_recovery_wizard_operator,ict.recovery.wizard operator,ict.recovery.wizard,vax_ict_core.group_ict_operator,crud,
+access_ict_discrepancy_wizard_operator,ict.discrepancy.wizard operator,ict.discrepancy.wizard,vax_ict_core.group_ict_operator,crud,

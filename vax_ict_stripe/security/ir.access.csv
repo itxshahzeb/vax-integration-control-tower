@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_vax_stripe_object_viewer,vax.stripe.object viewer,vax.stripe.object,vax_ict_core.group_ict_viewer,r,
+access_vax_stripe_object_account,vax.stripe.object accountant,vax.stripe.object,account.group_account_readonly,r,
+rule_vax_stripe_object_company,Stripe record: allowed companies,vax.stripe.object,,crud,"[('company_id', 'in', company_ids)]"
+access_payment_provider_ict_manager,payment.provider ict manager,payment.provider,vax_ict_core.group_ict_manager,r,

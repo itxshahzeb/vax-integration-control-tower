@@ -1,6 +1,6 @@
 {
     'name': "Integration Control Tower: Stripe",
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Productivity/Integrations',
     'summary': "Stripe payment, refund, dispute and payout monitoring and reconciliation",
     'description': """
@@ -23,11 +23,10 @@ Stripe connector for Integration Control Tower
     'license': 'OPL-1',
     'depends': ['vax_ict_core', 'account', 'payment'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/vax_ict_stripe_security.xml',
         'data/ict_connector_data.xml',
         'views/stripe_object_views.xml',
         'views/ict_integration_views.xml',
+        'security/ir.access.csv',
     ],
     'price': 50.0,
     'currency': 'USD',

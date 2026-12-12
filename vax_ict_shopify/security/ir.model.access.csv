@@ -1,3 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_vax_shopify_refund_viewer,vax.shopify.refund viewer,model_vax_shopify_refund,vax_ict_core.group_ict_viewer,1,0,0,0
-access_vax_shopify_refund_salesman,vax.shopify.refund salesman,model_vax_shopify_refund,sales_team.group_sale_salesman,1,0,0,0

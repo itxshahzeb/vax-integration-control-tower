@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.0.1.0.0 (2026-12-12)
+
+Port to Odoo 20. Same features as 19.0.1.0.0.
+
+- Access rights and record rules merged into `ir.access` (`security/ir.access.csv`).
+- Dashboard moved to Owl 3 (`proxy`, signal refs, `this.` in templates).
+- System parameters read with the typed `get_str` / `get_int` API.
+
 ## 19.0.1.0.0 (2026-12-11)
 
 First release.

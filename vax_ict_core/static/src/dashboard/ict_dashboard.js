@@ -1,4 +1,4 @@
-import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -10,20 +10,19 @@ const COLORS = { success: "#0e9f8e", failed: "#d64545", pending: "#3b6fd8" };
 
 export class IctDashboard extends Component {
     static template = "vax_ict_core.IctDashboard";
-    static props = ["*"];
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
-        this.chartRef = useRef("trendChart");
+        this.chartRef = signal.ref();
         this.chart = null;
         this.periods = [
             { key: "24h", label: _t("Last 24 hours") },
             { key: "7d", label: _t("Last 7 days") },
             { key: "30d", label: _t("Last 30 days") },
         ];
-        this.state = useState({ period: "24h", integrationId: false, data: null, loading: true, error: false,
-                                isOperator: false, isManager: false });
+        this.state = proxy({ period: "24h", integrationId: false, data: null, loading: true, error: false,
+                             isOperator: false, isManager: false });
 
         onWillStart(async () => {
             const [, isOperator, isManager] = await Promise.all([
@@ -100,7 +99,7 @@ export class IctDashboard extends Component {
     // ------------------------------------------------------------------
     renderChart() {
         const data = this.state.data;
-        const canvas = this.chartRef.el;
+        const canvas = this.chartRef();
         if (!canvas || !data || data.empty) {
             this.chart?.destroy();
             this.chart = null;

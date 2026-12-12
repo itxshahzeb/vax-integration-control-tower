@@ -53,6 +53,9 @@ class TestStripe(IctCommon):
         super().setUpClass()
         cls.env.company.currency_id = cls.env.ref('base.USD')
         cls.provider = cls.env['payment.provider'].create({'name': 'Stripe (test)', 'code': 'none'})
+        cls.payment_method = cls.env['payment.method'].create({
+            'name': 'Card (test)', 'code': 'card_test', 'provider_id': cls.provider.id,
+        })
         cls.stripe = cls.env['ict.integration'].create({
             'name': 'Stripe', 'connector_id': cls.env.ref('vax_ict_stripe.ict_connector_stripe').id,
             'stripe_provider_ids': [(6, 0, cls.provider.ids)],
@@ -64,7 +67,7 @@ class TestStripe(IctCommon):
 
     def payment_tx(self, reference, provider_reference, amount=50.0, state='done', **vals):
         return self.env['payment.transaction'].create(dict({
-            'provider_id': self.provider.id, 'payment_method_id': self.env.ref('payment.payment_method_unknown').id,
+            'provider_id': self.provider.id, 'payment_method_id': self.payment_method.id,
             'amount': amount, 'currency_id': self.env.ref('base.USD').id, 'partner_id': self.partner.id,
             'reference': reference, 'provider_reference': provider_reference, 'state': state,
         }, **vals))

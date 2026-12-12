@@ -156,7 +156,7 @@ class IctIntegration(models.Model):
 
     @api.depends('webhook_token')
     def _compute_webhook_url(self):
-        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         for rec in self:
             rec.webhook_url = rec.webhook_token and '%s/ict/webhook/%s' % (base, rec.webhook_token)
 
@@ -489,7 +489,7 @@ class IctIntegration(models.Model):
                     "Purged %(raw)s raw payloads, %(ev)s events, %(tx)s transactions, %(rec)s reconciliation runs",
                     raw=counts['raw'], ev=counts['events'], tx=counts['transactions'], rec=counts['runs']))
             Cron._commit_progress(1)
-        days = int(self.env['ir.config_parameter'].sudo().get_param('vax_ict_core.audit_retention_days', 730))
+        days = self.env['ir.config_parameter'].sudo().get_int('vax_ict_core.audit_retention_days', 730)
         if days > 0:
             old = self.env['ict.audit.log'].sudo().search([('timestamp', '<', now - timedelta(days=days))])
             if old:

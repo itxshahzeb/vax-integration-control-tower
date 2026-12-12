@@ -218,7 +218,7 @@ class TestShopify(IctCommon):
             self.shop._get_service().test_connection()
 
     def test_register_webhooks_needs_https(self):
-        self.env['ir.config_parameter'].set_param('web.base.url', 'http://localhost:8069')
+        self.env['ir.config_parameter'].set_str('web.base.url', 'http://localhost:8069')
         with self.assertRaisesRegex(UserError, 'HTTPS') as err:
             self.shop.action_shopify_register_webhooks()
         self.assertIs(type(err.exception), UserError, "shown by the web client as a warning")

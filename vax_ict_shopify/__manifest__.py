@@ -1,6 +1,6 @@
 {
     'name': "Integration Control Tower: Shopify",
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Productivity/Integrations',
     'summary': "Shopify orders and refunds into Odoo, monitored and reconciled by the Control Tower",
     'description': """
@@ -23,11 +23,10 @@ Shopify connector for Integration Control Tower
     'license': 'OPL-1',
     'depends': ['vax_ict_core', 'sale_management', 'product'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/vax_ict_shopify_security.xml',
         'data/ict_connector_data.xml',
         'views/ict_integration_views.xml',
         'views/sale_order_views.xml',
+        'security/ir.access.csv',
     ],
     'price': 70.0,
     'currency': 'USD',
