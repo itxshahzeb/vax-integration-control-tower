@@ -5,25 +5,45 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <app data-string="Integration Control Tower" string="Integration Control Tower" name="vax_ict_core"
-                     groups="vax_ict_core.group_ict_admin">
-                    <block title="Security" name="ict_security">
-                        <setting string="Credential encryption"
-                                 help="The key is read from 'ict_encryption_key' in the Odoo configuration file, never from the database.">
-                            <field name="ict_encryption_configured" readonly="1"/>
-                            <div class="text-muted" invisible="ict_encryption_configured">
-                                Not configured: credentials cannot be saved until a key is set and the server restarted.
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Integration Control Tower" string="Integration Control Tower"
+                     data-key="vax_ict_core" groups="vax_ict_core.group_ict_admin">
+                    <h2>Security</h2>
+                    <div class="row mt16 o_settings_container" name="ict_security">
+                        <div class="col-12 col-lg-6 o_setting_box" id="ict_encryption_setting">
+                            <div class="o_setting_left_pane">
+                                <field name="ict_encryption_configured" readonly="1"/>
                             </div>
-                            <button name="action_ict_reencrypt_credentials" type="object" string="Re-encrypt credentials"
-                                    class="btn-link" icon="oi-arrow-right" invisible="not ict_encryption_configured"
-                                    confirm="Re-encrypt every stored credential with the current primary key?"/>
-                        </setting>
-                        <setting string="Audit retention" help="Audit entries older than this are purged (and the purge itself is audited). 0 keeps them forever.">
-                            <field name="ict_audit_retention_days"/>
-                        </setting>
-                    </block>
-                </app>
+                            <div class="o_setting_right_pane">
+                                <label for="ict_encryption_configured" string="Credential encryption"/>
+                                <div class="text-muted">
+                                    The key is read from 'ict_encryption_key' in the Odoo configuration file, never from the database.
+                                </div>
+                                <div class="text-muted" attrs="{'invisible': [('ict_encryption_configured', '!=', False)]}">
+                                    Not configured: credentials cannot be saved until a key is set and the server restarted.
+                                </div>
+                                <div class="content-group">
+                                    <button name="action_ict_reencrypt_credentials" type="object" string="Re-encrypt credentials"
+                                            class="btn-link" icon="fa-arrow-right" attrs="{'invisible': [('ict_encryption_configured', '=', False)]}"
+                                            confirm="Re-encrypt every stored credential with the current primary key?"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="ict_audit_retention_setting">
+                            <div class="o_setting_right_pane">
+                                <label for="ict_audit_retention_days" string="Audit retention"/>
+                                <div class="text-muted">
+                                    Audit entries older than this are purged (and the purge itself is audited). 0 keeps them forever.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="ict_audit_retention_days"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </xpath>
         </field>
     </record>

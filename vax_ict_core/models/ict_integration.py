@@ -8,6 +8,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from ..services import crypto
+from ..services.cron import commit_progress
 from ..services.errors import IctError, classify_exception
 from ..services.registry import get_service_class
 
@@ -29,7 +30,9 @@ class IctTag(models.Model):
     name = fields.Char(required=True, translate=True)
     color = fields.Integer()
 
-    _name_unique = models.Constraint('UNIQUE(name)', "Tag names must be unique.")
+    _sql_constraints = [
+        ('name_unique', 'UNIQUE(name)', "Tag names must be unique."),
+    ]
 
 
 class IctIntegration(models.Model):
@@ -169,19 +172,23 @@ class IctIntegration(models.Model):
     def _compute_counts(self):
         Event, Tx = self.env['ict.event'], self.env['ict.transaction']
         domain = [('integration_id', 'in', self.ids)]
-        events = dict(Event._read_group(domain, ['integration_id'], ['__count']))
-        txs = dict(Tx._read_group(domain, ['integration_id'], ['__count']))
-        failed = dict(Tx._read_group(domain + [('status', 'in', ('failed', 'dead'))], ['integration_id'], ['__count']))
-        incidents = dict(self.env['ict.incident']._read_group(
-            domain + [('state', 'not in', ('resolved', 'closed', 'ignored'))], ['integration_id'], ['__count']))
-        jobs = dict(self.env['ict.retry.job']._read_group(
-            domain + [('state', 'in', ('pending', 'running', 'awaiting_approval'))], ['integration_id'], ['__count']))
+        def count(Model, dom):
+            groups = Model._read_group(dom, ['integration_id'], ['integration_id'], lazy=False)
+            return {g['integration_id'][0]: g['__count'] for g in groups}
+
+        events = count(Event, domain)
+        txs = count(Tx, domain)
+        failed = count(Tx, domain + [('status', 'in', ('failed', 'dead'))])
+        incidents = count(self.env['ict.incident'],
+                          domain + [('state', 'not in', ('resolved', 'closed', 'ignored'))])
+        jobs = count(self.env['ict.retry.job'],
+                     domain + [('state', 'in', ('pending', 'running', 'awaiting_approval'))])
         for rec in self:
-            rec.event_count = events.get(rec, 0)
-            rec.transaction_count = txs.get(rec, 0)
-            rec.failed_count = failed.get(rec, 0)
-            rec.open_incident_count = incidents.get(rec, 0)
-            rec.pending_job_count = jobs.get(rec, 0)
+            rec.event_count = events.get(rec.id, 0)
+            rec.transaction_count = txs.get(rec.id, 0)
+            rec.failed_count = failed.get(rec.id, 0)
+            rec.open_incident_count = incidents.get(rec.id, 0)
+            rec.pending_job_count = jobs.get(rec.id, 0)
 
     # ------------------------------------------------------------------
     # CRUD
@@ -261,7 +268,8 @@ class IctIntegration(models.Model):
     # ------------------------------------------------------------------
     def action_test_connection(self):
         self.ensure_one()
-        self.check_access('write')
+        self.check_access_rights('write')
+        self.check_access_rule('write')
         try:
             message = self._get_service().test_connection()
             ok = True
@@ -393,7 +401,7 @@ class IctIntegration(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window', 'name': name, 'res_model': model,
-            'view_mode': 'list,form', 'domain': [('integration_id', '=', self.id)] + (extra or []),
+            'view_mode': 'tree,form', 'domain': [('integration_id', '=', self.id)] + (extra or []),
             'context': {'default_integration_id': self.id},
         }
 
@@ -423,7 +431,7 @@ class IctIntegration(models.Model):
                 rec._update_health()
             except Exception:  # noqa: BLE001 - one broken integration must not stop the others
                 _logger.exception("ICT health check failed for integration %s", rec.id)
-            self.env['ir.cron']._commit_progress(1)
+            commit_progress(self.env)
 
     def _update_health(self):
         self.ensure_one()
@@ -433,7 +441,8 @@ class IctIntegration(models.Model):
         domain = [('integration_id', '=', self.id), ('create_date', '>=', since)]
         total = Tx.search_count(domain)
         failed = Tx.search_count(domain + [('status', 'in', ('failed', 'dead'))])
-        [[avg]] = Tx._read_group(domain + [('status', '=', 'success')], [], ['duration_ms:avg'])
+        [res] = Tx._read_group(domain + [('status', '=', 'success')], ['duration_ms:avg'], [])
+        avg = res['duration_ms']
         rate = round(100.0 * failed / total, 1) if total else 0.0
 
         api_ok, api_message = True, ''
@@ -481,14 +490,13 @@ class IctIntegration(models.Model):
         """Purge raw payloads, old events, transactions and reconciliation results
         per integration, and old audit rows per the global setting. Audited."""
         now = fields.Datetime.now()
-        Cron = self.env['ir.cron']
         for rec in self.sudo().with_context(active_test=False).search([]):
             counts = rec._purge(now)
             if any(counts.values()):
                 self.env['ict.audit.log'].log('purge', rec, _(
                     "Purged %(raw)s raw payloads, %(ev)s events, %(tx)s transactions, %(rec)s reconciliation runs",
                     raw=counts['raw'], ev=counts['events'], tx=counts['transactions'], rec=counts['runs']))
-            Cron._commit_progress(1)
+            commit_progress(self.env)
         days = int(self.env['ir.config_parameter'].sudo().get_param('vax_ict_core.audit_retention_days', 730))
         if days > 0:
             old = self.env['ict.audit.log'].sudo().search([('timestamp', '<', now - timedelta(days=days))])

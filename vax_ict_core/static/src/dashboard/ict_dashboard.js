@@ -1,20 +1,20 @@
+/** @odoo-module **/
+
 import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
-import { loadBundle } from "@web/core/assets";
+import { loadJS } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { user } from "@web/core/user";
+import { sprintf } from "@web/core/utils/strings";
 import { deserializeDateTime } from "@web/core/l10n/dates";
 
 const COLORS = { success: "#0e9f8e", failed: "#d64545", pending: "#3b6fd8" };
 
 export class IctDashboard extends Component {
-    static template = "vax_ict_core.IctDashboard";
-    static props = ["*"];
-
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.user = useService("user");
         this.chartRef = useRef("trendChart");
         this.chart = null;
         this.periods = [
@@ -26,10 +26,11 @@ export class IctDashboard extends Component {
                                 isOperator: false, isManager: false });
 
         onWillStart(async () => {
+            // Odoo 16 ships Chart.js 2 as a plain library (no web.chartjs_lib bundle).
             const [, isOperator, isManager] = await Promise.all([
-                loadBundle("web.chartjs_lib"),
-                user.hasGroup("vax_ict_core.group_ict_operator"),
-                user.hasGroup("vax_ict_core.group_ict_manager"),
+                loadJS("/web/static/lib/Chart/Chart.js"),
+                this.user.hasGroup("vax_ict_core.group_ict_operator"),
+                this.user.hasGroup("vax_ict_core.group_ict_manager"),
             ]);
             Object.assign(this.state, { isOperator, isManager });
             await this.load();
@@ -79,12 +80,12 @@ export class IctDashboard extends Component {
             return _t("just now");
         }
         if (minutes < 60) {
-            return _t("%s min ago", minutes);
+            return sprintf(_t("%s min ago"), minutes);
         }
         if (minutes < 60 * 48) {
-            return _t("%s h ago", Math.round(minutes / 60));
+            return sprintf(_t("%s h ago"), Math.round(minutes / 60));
         }
-        return _t("%s days ago", Math.round(minutes / 1440));
+        return sprintf(_t("%s days ago"), Math.round(minutes / 1440));
     }
 
     healthLabel(h) {
@@ -112,19 +113,20 @@ export class IctDashboard extends Component {
             data: {
                 labels: trend.labels,
                 datasets: [
-                    { label: _t("Success"), data: trend.success, backgroundColor: COLORS.success, borderRadius: 3 },
-                    { label: _t("Failed"), data: trend.failed, backgroundColor: COLORS.failed, borderRadius: 3 },
-                    { label: _t("Pending"), data: trend.pending, backgroundColor: COLORS.pending, borderRadius: 3 },
+                    { label: _t("Success"), data: trend.success, backgroundColor: COLORS.success },
+                    { label: _t("Failed"), data: trend.failed, backgroundColor: COLORS.failed },
+                    { label: _t("Pending"), data: trend.pending, backgroundColor: COLORS.pending },
                 ],
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 animation: false,
-                plugins: { legend: { position: "bottom", labels: { boxWidth: 10 } } },
+                // Chart.js 2 options (Odoo 16)
+                legend: { position: "bottom", labels: { boxWidth: 10 } },
                 scales: {
-                    x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 12 } },
-                    y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
+                    xAxes: [{ stacked: true, gridLines: { display: false }, ticks: { maxTicksLimit: 12 } }],
+                    yAxes: [{ stacked: true, ticks: { beginAtZero: true, precision: 0 } }],
                 },
             },
         };
@@ -199,5 +201,8 @@ export class IctDashboard extends Component {
         });
     }
 }
+
+IctDashboard.template = "vax_ict_core.IctDashboard";
+IctDashboard.props = ["*"];
 
 registry.category("actions").add("vax_ict_dashboard", IctDashboard);

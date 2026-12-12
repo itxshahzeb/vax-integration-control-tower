@@ -64,7 +64,7 @@ class TestStripe(IctCommon):
 
     def payment_tx(self, reference, provider_reference, amount=50.0, state='done', **vals):
         return self.env['payment.transaction'].create(dict({
-            'provider_id': self.provider.id, 'payment_method_id': self.env.ref('payment.payment_method_unknown').id,
+            'provider_id': self.provider.id,
             'amount': amount, 'currency_id': self.env.ref('base.USD').id, 'partner_id': self.partner.id,
             'reference': reference, 'provider_reference': provider_reference, 'state': state,
         }, **vals))
@@ -234,4 +234,4 @@ class TestStripe(IctCommon):
             # fields of the form itself, not of embedded lists; group-restricted nodes are already removed
             fields = {node.get('name') for node in arch.iter('field')
                       if not any(a.tag == 'field' for a in node.iterancestors())}
-            self.stripe.with_user(user).web_read({name: {} for name in fields})
+            self.stripe.with_user(user).read(list(fields))

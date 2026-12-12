@@ -17,5 +17,6 @@ class VaxShopifyRefund(models.Model):
     refunded_at = fields.Datetime()
     note = fields.Char()
 
-    _refund_unique = models.Constraint('UNIQUE(integration_id, shopify_refund_id)',
-                                       "This Shopify refund is already recorded.")
+    _sql_constraints = [
+        ('refund_unique', 'UNIQUE(integration_id, shopify_refund_id)', "This Shopify refund is already recorded."),
+    ]

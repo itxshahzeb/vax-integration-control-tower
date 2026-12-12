@@ -51,7 +51,7 @@ class IctIncident(models.Model):
     reconciliation_id = fields.Many2one('ict.reconciliation', ondelete='set null')
     note_ids = fields.One2many('ict.incident.note', 'incident_id', string="History")
     resolved_at = fields.Datetime(readonly=True, copy=False)
-    resolution_hours = fields.Float("Hours to resolve", readonly=True, copy=False, aggregator='avg')
+    resolution_hours = fields.Float("Hours to resolve", readonly=True, copy=False, group_operator='avg')
     transaction_count = fields.Integer(compute='_compute_transaction_count')
 
     @api.depends('severity')
@@ -69,7 +69,7 @@ class IctIncident(models.Model):
             inc.transaction_count = len(inc.transaction_ids)
 
     @api.model
-    def _group_expand_states(self, states, domain):
+    def _group_expand_states(self, states, domain, order):
         return [key for key, _label in STATES if key not in ('closed', 'ignored')]
 
     @api.model_create_multi
@@ -197,7 +197,7 @@ class IctIncident(models.Model):
 
     def action_view_transactions(self):
         return {'type': 'ir.actions.act_window', 'name': _("Transactions"), 'res_model': 'ict.transaction',
-                'view_mode': 'list,form', 'domain': [('id', 'in', self.transaction_ids.ids)]}
+                'view_mode': 'tree,form', 'domain': [('id', 'in', self.transaction_ids.ids)]}
 
 
 class IctIncidentNote(models.Model):

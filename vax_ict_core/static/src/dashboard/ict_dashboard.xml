@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
-    <t t-name="vax_ict_core.IctDashboard">
+    <t t-name="vax_ict_core.IctDashboard" owl="1">
         <div class="o_action o_ict_dashboard">
             <div class="o_control_panel o_ict_cp d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom">
                 <h4 class="m-0 me-auto o_ict_title">Integration Control Tower</h4>
@@ -134,9 +134,9 @@
                                                 <div class="small text-muted" t-esc="f.message"/>
                                             </td>
                                             <td class="small text-nowrap d-none d-md-table-cell" t-esc="f.connector"/>
-                                            <td class="small text-nowrap d-none d-md-table-cell"><span class="badge text-bg-light" t-esc="f.category"/></td>
+                                            <td class="small text-nowrap d-none d-md-table-cell"><span class="badge bg-light text-dark" t-esc="f.category"/></td>
                                             <td class="small text-nowrap">
-                                                <span t-att-class="'badge ' + (f.status === 'dead' ? 'text-bg-danger' : 'text-bg-warning')"
+                                                <span t-att-class="'badge ' + (f.status === 'dead' ? 'bg-danger' : 'bg-warning text-dark')"
                                                       t-esc="f.status === 'dead' ? 'Dead-letter' : 'Retrying'"/>
                                             </td>
                                             <td class="text-end">

@@ -7,20 +7,26 @@
             <kanban default_group_by="state" quick_create="0">
                 <field name="severity"/>
                 <templates>
-                    <t t-name="card">
-                        <div class="d-flex justify-content-between">
-                            <field name="title" class="fw-bold"/>
-                            <field name="severity" widget="badge" decoration-danger="severity in ('high', 'critical')"
-                                   decoration-warning="severity == 'medium'"/>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between">
+                                <field name="title" class="fw-bold"/>
+                                <field name="severity" widget="badge" decoration-danger="severity in ('high', 'critical')"
+                                       decoration-warning="severity == 'medium'"/>
+                            </div>
+                            <div class="text-muted"><field name="integration_id"/></div>
+                            <div class="small text-muted">
+                                <field name="occurrence_count"/> occurrence(s) · due <field name="due_date"/>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="activity_ids" widget="kanban_activity"/>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="owner_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
                         </div>
-                        <field name="integration_id" class="text-muted"/>
-                        <div class="small text-muted">
-                            <field name="occurrence_count"/> occurrence(s) · due <field name="due_date"/>
-                        </div>
-                        <footer>
-                            <field name="activity_ids" widget="kanban_activity"/>
-                            <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
-                        </footer>
                     </t>
                 </templates>
             </kanban>
@@ -30,8 +36,8 @@
         <field name="name">ict.incident.list</field>
         <field name="model">ict.incident</field>
         <field name="arch" type="xml">
-            <list decoration-danger="severity == 'critical' and is_open" decoration-muted="not is_open">
-                <field name="is_open" column_invisible="1"/>
+            <tree decoration-danger="severity == 'critical' and is_open" decoration-muted="not is_open">
+                <field name="is_open" invisible="1"/>
                 <field name="create_date" string="Opened"/>
                 <field name="title"/>
                 <field name="integration_id"/>
@@ -43,7 +49,7 @@
                 <field name="due_date"/>
                 <field name="resolution_hours" optional="hide"/>
                 <field name="state" widget="badge" decoration-success="state in ('resolved', 'closed')"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="ict_incident_view_form" model="ir.ui.view">
@@ -52,16 +58,16 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_assign_to_me" type="object" string="Assign to me" invisible="owner_id or not is_open"/>
+                    <button name="action_assign_to_me" type="object" string="Assign to me" attrs="{'invisible': ['|', ('owner_id', '!=', False), ('is_open', '=', False)]}"/>
                     <button name="action_investigate" type="object" string="Investigate" class="btn-primary"
-                            invisible="state not in ('new', 'assigned', 'waiting')"/>
-                    <button name="action_wait" type="object" string="Waiting" invisible="state != 'investigating'"/>
+                            attrs="{'invisible': [('state', 'not in', ['new', 'assigned', 'waiting'])]}"/>
+                    <button name="action_wait" type="object" string="Waiting" attrs="{'invisible': [('state', '!=', 'investigating')]}"/>
                     <button name="action_resolve" type="object" string="Resolve" class="btn-primary"
-                            invisible="state not in ('assigned', 'investigating', 'waiting')"/>
-                    <button name="action_close" type="object" string="Close" invisible="state != 'resolved'"/>
-                    <button name="action_ignore" type="object" string="Ignore" invisible="not is_open"
+                            attrs="{'invisible': [('state', 'not in', ['assigned', 'investigating', 'waiting'])]}"/>
+                    <button name="action_close" type="object" string="Close" attrs="{'invisible': [('state', '!=', 'resolved')]}"/>
+                    <button name="action_ignore" type="object" string="Ignore" attrs="{'invisible': [('is_open', '=', False)]}"
                             groups="vax_ict_core.group_ict_manager"/>
-                    <button name="action_reopen" type="object" string="Reopen" invisible="is_open"/>
+                    <button name="action_reopen" type="object" string="Reopen" attrs="{'invisible': [('is_open', '!=', False)]}"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,assigned,investigating,waiting,resolved,closed"/>
                 </header>
                 <sheet>
@@ -71,6 +77,7 @@
                         </button>
                     </div>
                     <field name="is_open" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
                     <div class="oe_title">
                         <h1><field name="title" placeholder="What is broken?"/></h1>
                     </div>
@@ -80,48 +87,52 @@
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="severity"/>
                             <field name="source"/>
-                            <field name="reconciliation_id" invisible="not reconciliation_id"/>
+                            <field name="reconciliation_id" attrs="{'invisible': [('reconciliation_id', '=', False)]}"/>
                         </group>
                         <group>
                             <field name="owner_id" widget="many2one_avatar_user"/>
                             <field name="due_date"/>
                             <field name="occurrence_count"/>
                             <field name="last_occurrence_at"/>
-                            <field name="resolved_at" invisible="not resolved_at"/>
-                            <field name="resolution_hours" invisible="not resolved_at"/>
+                            <field name="resolved_at" attrs="{'invisible': [('resolved_at', '=', False)]}"/>
+                            <field name="resolution_hours" attrs="{'invisible': [('resolved_at', '=', False)]}"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Investigation" name="investigation">
                             <group>
-                                <field name="details" readonly="1" invisible="not details"/>
+                                <field name="details" readonly="1" attrs="{'invisible': [('details', '=', False)]}"/>
                                 <field name="root_cause"/>
                                 <field name="resolution_summary"/>
                             </group>
                         </page>
                         <page string="Transactions" name="transactions">
                             <field name="transaction_ids">
-                                <list>
+                                <tree>
                                     <field name="name"/>
                                     <field name="status"/>
                                     <field name="error_category"/>
                                     <field name="attempt_count"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="History" name="history">
                             <field name="note_ids" readonly="1">
-                                <list>
+                                <tree>
                                     <field name="create_date"/>
                                     <field name="note_type"/>
                                     <field name="author_id"/>
                                     <field name="body"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -160,7 +171,7 @@
     <record id="ict_incident_action" model="ir.actions.act_window">
         <field name="name">Incidents</field>
         <field name="res_model">ict.incident</field>
-        <field name="view_mode">kanban,list,form,pivot</field>
+        <field name="view_mode">kanban,tree,form,pivot</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No open incident</p>

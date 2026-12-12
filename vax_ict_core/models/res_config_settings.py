@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from ..services import crypto
@@ -12,6 +12,8 @@ class ResConfigSettings(models.TransientModel):
         help="0 keeps audit entries forever.")
     ict_encryption_configured = fields.Boolean(compute='_compute_ict_encryption_configured')
 
+    # In 16 the settings onchange only computes fields that depend on something.
+    @api.depends('company_id')
     def _compute_ict_encryption_configured(self):
         for rec in self:
             rec.ict_encryption_configured = crypto.is_configured()

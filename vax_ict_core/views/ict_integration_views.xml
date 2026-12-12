@@ -4,7 +4,7 @@
         <field name="name">ict.integration.list</field>
         <field name="model">ict.integration</field>
         <field name="arch" type="xml">
-            <list decoration-muted="state in ('draft', 'paused')">
+            <tree decoration-muted="state in ('draft', 'paused')">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="connector_id"/>
@@ -18,7 +18,7 @@
                 <field name="error_rate_24h" optional="show"/>
                 <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
                 <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -30,18 +30,24 @@
                 <field name="health"/>
                 <field name="state"/>
                 <templates>
-                    <t t-name="card">
-                        <div class="d-flex justify-content-between">
-                            <field name="name" class="fw-bold fs-5"/>
-                            <field name="health" widget="badge" decoration-success="health == 'healthy'"
-                                   decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="health" widget="badge" decoration-success="health == 'healthy'"
+                                       decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
+                            </div>
+                            <div class="text-muted"><field name="connector_id"/> · <field name="environment"/></div>
+                            <div class="small"><field name="health_message"/></div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="owner_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-muted"><field name="connector_id"/> · <field name="environment"/></div>
-                        <div class="small"><field name="health_message"/></div>
-                        <footer>
-                            <field name="state" widget="badge" decoration-success="state == 'active'"/>
-                            <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
-                        </footer>
                     </t>
                 </templates>
             </kanban>
@@ -55,16 +61,16 @@
             <form>
                 <header>
                     <button name="action_set_credentials" type="object" string="Set credentials"
-                            class="btn-primary" invisible="credentials_complete or not id"
+                            class="btn-primary" attrs="{'invisible': ['|', ('credentials_complete', '!=', False), ('id', '=', False)]}"
                             groups="vax_ict_core.group_ict_manager"/>
                     <button name="action_test_connection" type="object" string="Test connection"
-                            invisible="not id" groups="vax_ict_core.group_ict_manager"/>
+                            attrs="{'invisible': [('id', '=', False)]}" groups="vax_ict_core.group_ict_manager"/>
                     <button name="action_activate" type="object" string="Activate" class="btn-primary"
-                            invisible="state == 'active' or not credentials_complete" groups="vax_ict_core.group_ict_manager"/>
-                    <button name="action_pause" type="object" string="Pause" invisible="state != 'active'"
+                            attrs="{'invisible': ['|', ('state', '=', 'active'), ('credentials_complete', '=', False)]}" groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_pause" type="object" string="Pause" attrs="{'invisible': [('state', '!=', 'active')]}"
                             groups="vax_ict_core.group_ict_manager"/>
                     <button name="action_backfill" type="object" string="Fetch missed records"
-                            invisible="state != 'active'" groups="vax_ict_core.group_ict_manager"/>
+                            attrs="{'invisible': [('state', '!=', 'active')]}" groups="vax_ict_core.group_ict_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,active,paused"/>
                 </header>
                 <sheet>
@@ -85,15 +91,15 @@
                             <field name="open_incident_count" widget="statinfo" string="Incidents"/>
                         </button>
                     </div>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                    <widget name="web_ribbon" title="Test" bg_color="text-bg-warning" invisible="environment != 'test' or not active"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '!=', False)]}"/>
+                    <widget name="web_ribbon" title="Test" bg_color="bg-warning" attrs="{'invisible': ['|', ('environment', '!=', 'test'), ('active', '=', False)]}"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name" placeholder="e.g. Main Shopify store"/></h1>
                     </div>
                     <group>
                         <group>
-                            <field name="connector_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="connector_id" options="{'no_create': True}" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
                             <field name="environment"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="company_id" invisible="1"/>
@@ -101,10 +107,10 @@
                         <group>
                             <field name="health" widget="badge" decoration-success="health == 'healthy'"
                                    decoration-warning="health == 'degraded'" decoration-danger="health == 'down'"/>
-                            <field name="health_message" invisible="not health_message"/>
+                            <field name="health_message" attrs="{'invisible': [('health_message', '=', False)]}"/>
                             <field name="last_success_at"/>
-                            <field name="last_connection_test_at" invisible="not last_connection_test_at"/>
-                            <field name="last_connection_message" invisible="not last_connection_test_at"
+                            <field name="last_connection_test_at" attrs="{'invisible': [('last_connection_test_at', '=', False)]}"/>
+                            <field name="last_connection_message" attrs="{'invisible': [('last_connection_test_at', '=', False)]}"
                                    decoration-danger="not last_connection_test_ok"/>
                             <field name="last_connection_test_ok" invisible="1"/>
                         </group>
@@ -129,13 +135,13 @@
                                 The fingerprint tells two values apart without revealing them.
                             </p>
                             <field name="credential_ids" readonly="1">
-                                <list create="0" delete="0">
+                                <tree create="0" delete="0">
                                     <field name="label"/>
                                     <field name="is_set" string="Stored"/>
                                     <field name="fingerprint"/>
                                     <field name="set_at"/>
                                     <field name="set_by_id"/>
-                                </list>
+                                </tree>
                             </field>
                             <button name="action_set_credentials" type="object" string="Set or replace credentials"
                                     class="btn-secondary" icon="fa-key"/>
@@ -149,10 +155,10 @@
                                 <field name="webhook_verified"/>
                                 <field name="last_webhook_at"/>
                                 <field name="webhook_rejected_count"/>
-                                <field name="last_rejected_at" invisible="not last_rejected_at"/>
+                                <field name="last_rejected_at" attrs="{'invisible': [('last_rejected_at', '=', False)]}"/>
                                 <field name="webhook_max_bytes"/>
                             </group>
-                            <field name="webhook_setup_info" readonly="1" class="text-muted" invisible="not webhook_setup_info"/>
+                            <field name="webhook_setup_info" readonly="1" class="text-muted" attrs="{'invisible': [('webhook_setup_info', '=', False)]}"/>
                             <button name="action_regenerate_webhook_token" type="object" string="Generate a new webhook URL"
                                     class="btn-link" groups="vax_ict_core.group_ict_admin"
                                     confirm="The current URL stops working. Update it at the provider. Continue?"/>
@@ -168,11 +174,11 @@
                                 <group>
                                     <field name="last_sync_at"/>
                                     <field name="last_sync_state"/>
-                                    <field name="pagination_state" invisible="not pagination_state"/>
+                                    <field name="pagination_state" attrs="{'invisible': [('pagination_state', '=', False)]}"/>
                                 </group>
                             </group>
                             <field name="schedule_ids" context="{'default_integration_id': id}">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="name"/>
                                     <field name="kind"/>
                                     <field name="interval"/>
@@ -181,12 +187,12 @@
                                     <field name="last_run_at"/>
                                     <field name="last_run_state"/>
                                     <field name="active" widget="boolean_toggle"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Mappings" name="mappings">
                             <field name="mapping_ids" context="{'default_integration_id': id}">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="sequence" widget="handle"/>
                                     <field name="direction"/>
                                     <field name="external_field"/>
@@ -196,7 +202,7 @@
                                     <field name="required"/>
                                     <field name="default_value"/>
                                     <field name="active" widget="boolean_toggle"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Recovery" name="recovery">
@@ -214,7 +220,7 @@
                                 </group>
                                 <group string="Dead-letter">
                                     <field name="dead_letter_incident"/>
-                                    <field name="dead_letter_severity" invisible="not dead_letter_incident"/>
+                                    <field name="dead_letter_severity" attrs="{'invisible': [('dead_letter_incident', '=', False)]}"/>
                                 </group>
                             </group>
                             <p class="text-muted">
@@ -236,7 +242,7 @@
                                 </group>
                             </group>
                             <field name="alert_rule_ids" context="{'default_integration_id': id, 'default_company_id': company_id}">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="name"/>
                                     <field name="trigger_type"/>
                                     <field name="threshold"/>
@@ -244,8 +250,8 @@
                                     <field name="notification_policy"/>
                                     <field name="recipient_ids" widget="many2many_tags"/>
                                     <field name="active" widget="boolean_toggle"/>
-                                    <field name="company_id" column_invisible="1"/>
-                                </list>
+                                    <field name="company_id" invisible="1"/>
+                                </tree>
                             </field>
                         </page>
                         <page string="Retention" name="retention">
@@ -264,7 +270,11 @@
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -294,7 +304,7 @@
     <record id="ict_integration_action" model="ir.actions.act_window">
         <field name="name">Integrations</field>
         <field name="res_model">ict.integration</field>
-        <field name="view_mode">list,kanban,form</field>
+        <field name="view_mode">tree,kanban,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Connect your first integration</p>
             <p>Pick a connector (install the Shopify or Stripe addon), set its credentials, test the connection and activate it.</p>
@@ -304,16 +314,16 @@
     <record id="ict_tag_action" model="ir.actions.act_window">
         <field name="name">Tags</field>
         <field name="res_model">ict.tag</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">tree</field>
     </record>
     <record id="ict_tag_view_list" model="ir.ui.view">
         <field name="name">ict.tag.list</field>
         <field name="model">ict.tag</field>
         <field name="arch" type="xml">
-            <list editable="bottom">
+            <tree editable="bottom">
                 <field name="name"/>
                 <field name="color" widget="color_picker"/>
-            </list>
+            </tree>
         </field>
     </record>
 </odoo>

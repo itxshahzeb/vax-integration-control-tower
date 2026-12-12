@@ -4,7 +4,7 @@
         <field name="name">ict.connector.list</field>
         <field name="model">ict.connector</field>
         <field name="arch" type="xml">
-            <list create="0">
+            <tree create="0">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="technical_key"/>
@@ -12,7 +12,7 @@
                 <field name="installed_module"/>
                 <field name="service_available"/>
                 <field name="integration_count"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="ict_connector_view_form" model="ir.ui.view">
@@ -44,7 +44,7 @@
     <record id="ict_connector_action" model="ir.actions.act_window">
         <field name="name">Connectors</field>
         <field name="res_model">ict.connector</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">No connector installed</p>
             <p>Install a connector addon such as Shopify or Stripe for Integration Control Tower.</p>

@@ -87,10 +87,9 @@ class IctCommon(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        had = 'ict_encryption_key' in config._runtime_options
-        config._runtime_options['ict_encryption_key'] = TEST_KEY
-        if not had:
-            cls.addClassCleanup(config._runtime_options.pop, 'ict_encryption_key', None)
+        saved = config.get('ict_encryption_key')
+        config['ict_encryption_key'] = TEST_KEY
+        cls.addClassCleanup(config.__setitem__, 'ict_encryption_key', saved)
         assert crypto.is_configured()
 
         cls.company_a = cls.env.company

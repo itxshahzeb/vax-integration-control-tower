@@ -8,6 +8,8 @@
             <field name="code">model._cron_process_jobs()</field>
             <field name="interval_number">1</field>
             <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
             <field name="priority">5</field>
         </record>
         <record id="ir_cron_ict_schedules" model="ir.cron">
@@ -17,6 +19,8 @@
             <field name="code">model._cron_run_schedules()</field>
             <field name="interval_number">5</field>
             <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
         </record>
         <record id="ir_cron_ict_health" model="ir.cron">
             <field name="name">ICT: connector health</field>
@@ -25,6 +29,8 @@
             <field name="code">model._cron_health_check()</field>
             <field name="interval_number">10</field>
             <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
         </record>
         <record id="ir_cron_ict_retention" model="ir.cron">
             <field name="name">ICT: retention purge</field>
@@ -33,6 +39,8 @@
             <field name="code">model._cron_retention()</field>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
         </record>
     </data>
 </odoo>

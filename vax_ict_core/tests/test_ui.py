@@ -14,16 +14,15 @@ class TestDashboardUi(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        had = 'ict_encryption_key' in config._runtime_options
-        config._runtime_options['ict_encryption_key'] = TEST_KEY
-        if not had:
-            cls.addClassCleanup(config._runtime_options.pop, 'ict_encryption_key', None)
+        saved = config.get('ict_encryption_key')
+        config['ict_encryption_key'] = TEST_KEY
+        cls.addClassCleanup(config.__setitem__, 'ict_encryption_key', saved)
         cls.company = cls.env['res.company'].create({'name': 'ICT UI company'})
         cls.user = new_test_user(cls.env, login='ict_ui', groups='base.group_user,vax_ict_core.group_ict_manager',
                                  company_id=cls.company.id, company_ids=[(6, 0, cls.company.ids)])
 
     def test_empty(self):
-        self.start_tour('/odoo/action-vax_ict_core.ict_dashboard_action', 'vax_ict_dashboard_empty_tour',
+        self.start_tour('/web#action=vax_ict_core.ict_dashboard_action', 'vax_ict_dashboard_empty_tour',
                         login='ict_ui')
 
     @mute_logger('odoo.addons.vax_ict_core.models.ict_transaction')
@@ -41,4 +40,4 @@ class TestDashboardUi(HttpCase):
                 'payload': payload}, raw_body=json.dumps(payload), signature_valid=True)
         FakeService.outcomes = [IctError("bad", VALIDATION)]
         self.env['ict.retry.job']._process_due_jobs()
-        self.start_tour('/odoo/action-vax_ict_core.ict_dashboard_action', 'vax_ict_dashboard_tour', login='ict_ui')
+        self.start_tour('/web#action=vax_ict_core.ict_dashboard_action', 'vax_ict_dashboard_tour', login='ict_ui')

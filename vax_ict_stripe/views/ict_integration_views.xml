@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="vax_ict_core.ict_integration_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="Stripe" name="stripe" invisible="connector_key != 'stripe'">
+                <page string="Stripe" name="stripe" attrs="{'invisible': [('connector_key', '!=', 'stripe')]}">
                     <field name="connector_key" invisible="1"/>
                     <group>
                         <group string="Matching">

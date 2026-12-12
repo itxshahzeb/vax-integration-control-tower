@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="Shopify" name="vax_shopify" invisible="not vax_shopify_order_id">
+                <page string="Shopify" name="vax_shopify" attrs="{'invisible': [('vax_shopify_order_id', '=', False)]}">
                     <group>
                         <group>
                             <field name="vax_ict_integration_id"/>
@@ -23,13 +23,13 @@
                         </group>
                     </group>
                     <field name="vax_shopify_refund_ids" readonly="1">
-                        <list>
+                        <tree>
                             <field name="shopify_refund_id"/>
                             <field name="refunded_at"/>
                             <field name="amount"/>
-                            <field name="currency_id" column_invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
                             <field name="note"/>
-                        </list>
+                        </tree>
                     </field>
                 </page>
             </xpath>

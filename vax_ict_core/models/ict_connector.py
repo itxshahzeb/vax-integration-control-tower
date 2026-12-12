@@ -21,13 +21,16 @@ class IctConnector(models.Model):
     service_available = fields.Boolean(compute='_compute_service_available',
                                        help="False when the connector's Python code is not loaded.")
 
-    _technical_key_unique = models.Constraint('UNIQUE(technical_key)', "Each connector key must be unique.")
+    _sql_constraints = [
+        ('technical_key_unique', 'UNIQUE(technical_key)', "Each connector key must be unique."),
+    ]
 
     def _compute_integration_count(self):
-        counts = dict(self.env['ict.integration']._read_group(
-            [('connector_id', 'in', self.ids)], ['connector_id'], ['__count']))
+        groups = self.env['ict.integration']._read_group(
+            [('connector_id', 'in', self.ids)], ['connector_id'], ['connector_id'], lazy=False)
+        counts = {g['connector_id'][0]: g['__count'] for g in groups}
         for connector in self:
-            connector.integration_count = counts.get(connector, 0)
+            connector.integration_count = counts.get(connector.id, 0)
 
     def _compute_service_available(self):
         for connector in self:

@@ -125,10 +125,9 @@ for n in range(1, 13):
                         'id': 'txn_demo_%03d' % n, 'fee': int(amount * 0.029 + 30), 'net': amount - int(amount * 0.029 + 30),
                         'currency': company.currency_id.name.lower()}}})
 partner = env['res.partner'].search([], limit=1)
-method = env.ref('payment.payment_method_unknown')
 for pi in intents[:10]:  # Odoo knows 10 of the 12 payments; one with a different amount
     amount = pi['amount'] / 100.0 + (5.0 if pi['id'] == 'pi_demo_004' else 0.0)
-    env['payment.transaction'].create({'provider_id': provider.id, 'payment_method_id': method.id, 'amount': amount,
+    env['payment.transaction'].create({'provider_id': provider.id, 'amount': amount,
                                        'currency_id': company.currency_id.id, 'partner_id': partner.id,
                                        'reference': pi['description'], 'provider_reference': pi['id'], 'state': 'done'})
 by_id = {pi['id']: pi for pi in intents}

@@ -31,12 +31,12 @@ class IctDashboard(models.AbstractModel):
         live = integrations.filtered(lambda i: i.state in ('active', 'error'))
 
         ev_domain = scope + [('received_at', '>=', since)]
-        ev_states = dict(Event._read_group(ev_domain, ['state'], ['__count']))
-        [[duplicates]] = Event._read_group(ev_domain, [], ['duplicate_count:sum'])
+        ev_states = {g['state']: g['__count'] for g in Event._read_group(ev_domain, ['state'], ['state'], lazy=False)}
+        duplicates = Event._read_group(ev_domain, ['duplicate_count:sum'], [])[0]['duplicate_count']
 
         tx_domain = scope + [('create_date', '>=', since)]
-        tx_status = dict(Tx._read_group(tx_domain, ['status'], ['__count']))
-        [[avg_ms]] = Tx._read_group(tx_domain + [('status', '=', 'success')], [], ['duration_ms:avg'])
+        tx_status = {g['status']: g['__count'] for g in Tx._read_group(tx_domain, ['status'], ['status'], lazy=False)}
+        avg_ms = Tx._read_group(tx_domain + [('status', '=', 'success')], ['duration_ms:avg'], [])[0]['duration_ms']
         total_tx = sum(tx_status.values())
         failed_tx = tx_status.get('failed', 0) + tx_status.get('dead', 0)
 
@@ -45,7 +45,8 @@ class IctDashboard(models.AbstractModel):
                             order='scheduled_at asc', limit=1)
 
         open_incidents = Incident.search(scope + [('is_open', '=', True)])
-        [[mttr]] = Incident._read_group(scope + [('resolved_at', '>=', since)], [], ['resolution_hours:avg'])
+        mttr = Incident._read_group(scope + [('resolved_at', '>=', since)], ['resolution_hours:avg'],
+                                    [])[0]['resolution_hours']
 
         return {
             'period': period,
@@ -122,12 +123,13 @@ class IctDashboard(models.AbstractModel):
         index = {b: n for n, b in enumerate(buckets)}
         series = {'success': [0] * len(buckets), 'failed': [0] * len(buckets), 'pending': [0] * len(buckets)}
         tz_dom = Tx.with_context(tz='UTC')
-        for status, bucket, count in tz_dom._read_group(domain, ['status', granularity], ['__count']):
+        groups = tz_dom._read_group(domain, ['status'], ['status', granularity], lazy=False)
+        for group in groups:
+            status, count = group['status'], group['__count']
+            bucket = (group.get('__range') or {}).get(granularity)
             if not bucket:
                 continue
-            key = bucket.replace(tzinfo=None) if hasattr(bucket, 'tzinfo') else bucket
-            if period != '24h' and not hasattr(key, 'hour'):
-                key = fields.Datetime.to_datetime(key)
+            key = fields.Datetime.to_datetime(bucket['from'])
             n = index.get(key)
             if n is None:
                 continue

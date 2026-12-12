@@ -13,6 +13,8 @@ $ict-bg: #f4f6fa;
     a { cursor: pointer; }
 }
 .o_ict_cp { background: #fff; }
+// Odoo 16 has no min-w-0 utility class.
+.o_ict_dashboard .min-w-0 { min-width: 0; }
 // Odoo keeps .o_action at overflow: hidden; the inner .o_content scrolls.
 .o_ict_scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .o_ict_inner { max-width: 1500px; margin: 0 auto; padding: 16px; }

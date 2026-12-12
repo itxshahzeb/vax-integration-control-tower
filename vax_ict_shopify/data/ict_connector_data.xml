@@ -16,7 +16,7 @@ Order reconciliation</field>
     <data noupdate="1">
         <record id="product_shopify_charges" model="product.product">
             <field name="name">Shopify shipping, tax and adjustments</field>
-            <field name="type">service</field>
+            <field name="detailed_type">service</field>
             <field name="default_code">SHOPIFY-CHARGES</field>
             <field name="list_price">0</field>
             <field name="taxes_id" eval="[(5, 0, 0)]"/>

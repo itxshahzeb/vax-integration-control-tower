@@ -11,16 +11,16 @@ from odoo.addons.vax_ict_core.services import backoff, crypto, errors, sanitize
 class TestServices(TransactionCase):
 
     def _with_keys(self, primary, old=None):
-        saved = {k: config._runtime_options.get(k) for k in (crypto.KEY_OPTION, crypto.OLD_KEYS_OPTION)}
-        config._runtime_options[crypto.KEY_OPTION] = primary
-        config._runtime_options[crypto.OLD_KEYS_OPTION] = old or ''
+        saved = {k: config.options.get(k) for k in (crypto.KEY_OPTION, crypto.OLD_KEYS_OPTION)}
+        config.options[crypto.KEY_OPTION] = primary
+        config.options[crypto.OLD_KEYS_OPTION] = old or ''
 
         def restore():
             for k, v in saved.items():
                 if v is None:
-                    config._runtime_options.pop(k, None)
+                    config.options.pop(k, None)
                 else:
-                    config._runtime_options[k] = v
+                    config.options[k] = v
         self.addCleanup(restore)
 
     def test_encrypt_roundtrip_and_rotation(self):
@@ -39,10 +39,7 @@ class TestServices(TransactionCase):
             crypto.decrypt(token)  # old ciphertext without the old key
 
     def test_missing_key(self):
-        self._with_keys('')
-        saved_file = config._file_options.pop(crypto.KEY_OPTION, None)
-        if saved_file:
-            self.addCleanup(config._file_options.__setitem__, crypto.KEY_OPTION, saved_file)
+        self._with_keys('')  # in 16 the file and runtime options share one dict
         self.assertFalse(crypto.is_configured())
         with self.assertRaises(errors.IctError):
             crypto.encrypt('x')

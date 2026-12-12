@@ -6,16 +6,15 @@
         <field name="inherit_id" ref="vax_ict_core.ict_integration_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='environment']" position="after">
-                <field name="shopify_shop_domain" invisible="connector_key != 'shopify'"
-                       required="connector_key == 'shopify'" placeholder="my-store.myshopify.com"/>
+                <field name="shopify_shop_domain" attrs="{'invisible': [('connector_key', '!=', 'shopify')], 'required': [('connector_key', '=', 'shopify')]}" placeholder="my-store.myshopify.com"/>
                 <field name="connector_key" invisible="1"/>
             </xpath>
             <xpath expr="//page[@name='webhooks']//button[@name='action_regenerate_webhook_token']" position="before">
                 <button name="action_shopify_register_webhooks" type="object" string="Register webhooks in Shopify"
-                        class="btn-secondary me-2" invisible="connector_key != 'shopify' or not credentials_complete"/>
+                        class="btn-secondary me-2" attrs="{'invisible': ['|', ('connector_key', '!=', 'shopify'), ('credentials_complete', '=', False)]}"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page string="Shopify" name="shopify" invisible="connector_key != 'shopify'">
+                <page string="Shopify" name="shopify" attrs="{'invisible': [('connector_key', '!=', 'shopify')]}">
                     <group>
                         <group string="Orders">
                             <field name="shopify_create_customers"/>

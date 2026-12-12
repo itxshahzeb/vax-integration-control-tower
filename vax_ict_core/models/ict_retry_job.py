@@ -7,6 +7,8 @@ from datetime import timedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from ..services.cron import commit_progress
+
 _logger = logging.getLogger(__name__)
 
 JOB_STATES = [
@@ -60,8 +62,15 @@ class IctRetryJob(models.Model):
     result_message = fields.Char(readonly=True)
     error_category = fields.Selection(related='transaction_id.error_category')
 
-    _idempotency_unique = models.Constraint('UNIQUE(idempotency_key)', "This job already exists.")
-    _claim_idx = models.Index("(scheduled_at, priority) WHERE state = 'pending'")
+    _sql_constraints = [
+        ('idempotency_unique', 'UNIQUE(idempotency_key)', "This job already exists."),
+    ]
+
+    def init(self):
+        self.env.cr.execute("""
+            CREATE INDEX IF NOT EXISTS ict_retry_job_claim_idx
+                ON ict_retry_job (scheduled_at, priority) WHERE state = 'pending'
+        """)
 
     @api.model
     def _create_for(self, tx, kind, reason, delay=0, approval=False, priority=10):
@@ -150,14 +159,13 @@ class IctRetryJob(models.Model):
 
     @api.model
     def _cron_process_jobs(self):
-        Cron = self.env['ir.cron']
         self._recover_stale()
-        Cron._commit_progress(0)
+        commit_progress(self.env)
         while True:
             job = self._claim_next()
             if not job:
                 break
-            Cron._commit_progress(0)  # make the claim visible to other workers
+            commit_progress(self.env)  # make the claim visible to other workers
             try:
                 job._run()
             except Exception:  # noqa: BLE001 - keep the worker alive; the job is retried later
@@ -166,7 +174,7 @@ class IctRetryJob(models.Model):
                 job.write({'state': 'pending', 'locked_at': False,
                            'scheduled_at': fields.Datetime.now() + timedelta(minutes=5),
                            'result_message': _("Worker error; retried in 5 minutes")})
-            if Cron._commit_progress(1) <= 0:
+            if commit_progress(self.env) <= 0:
                 break
 
     # ------------------------------------------------------------------

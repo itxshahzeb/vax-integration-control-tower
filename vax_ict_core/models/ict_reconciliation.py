@@ -40,7 +40,7 @@ class IctReconciliation(models.Model):
     matched_count = fields.Integer("Matched", readonly=True)
     discrepancy_count = fields.Integer("Differences", readonly=True)
     open_count = fields.Integer("To review", compute='_compute_open_count')
-    match_rate = fields.Float("Match rate (%)", readonly=True, aggregator='avg')
+    match_rate = fields.Float("Match rate (%)", readonly=True, group_operator='avg')
     parameters_json = fields.Text("Parameters", readonly=True)
     error_message = fields.Text(readonly=True)
     line_ids = fields.One2many('ict.reconciliation.line', 'reconciliation_id', string="Lines")
@@ -56,10 +56,12 @@ class IctReconciliation(models.Model):
 
     @api.depends('line_ids.state')
     def _compute_open_count(self):
-        counts = dict(self.env['ict.reconciliation.line']._read_group(
-            [('reconciliation_id', 'in', self.ids), ('state', '=', 'open')], ['reconciliation_id'], ['__count']))
+        groups = self.env['ict.reconciliation.line']._read_group(
+            [('reconciliation_id', 'in', self.ids), ('state', '=', 'open')],
+            ['reconciliation_id'], ['reconciliation_id'], lazy=False)
+        counts = {g['reconciliation_id'][0]: g['__count'] for g in groups}
         for run in self:
-            run.open_count = counts.get(run, 0)
+            run.open_count = counts.get(run.id, 0)
 
     @api.constrains('date_from', 'date_to')
     def _check_dates(self):
@@ -177,7 +179,7 @@ class IctReconciliation(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window', 'name': _("Differences"), 'res_model': 'ict.reconciliation.line',
-            'view_mode': 'list,form', 'domain': [('reconciliation_id', '=', self.id), ('state', '!=', 'matched')],
+            'view_mode': 'tree,form', 'domain': [('reconciliation_id', '=', self.id), ('state', '!=', 'matched')],
             'context': {'search_default_open': 1},
         }
 

@@ -4,7 +4,7 @@
         <field name="name">ict.retry.job.list</field>
         <field name="model">ict.retry.job</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" decoration-danger="state == 'dead'" decoration-warning="state == 'awaiting_approval'">
+            <tree create="0" edit="0" decoration-danger="state == 'dead'" decoration-warning="state == 'awaiting_approval'">
                 <header>
                     <button name="action_run_now" type="object" string="Run now" groups="vax_ict_core.group_ict_operator"/>
                     <button name="action_approve" type="object" string="Approve" groups="vax_ict_core.group_ict_manager"/>
@@ -21,7 +21,7 @@
                 <field name="result_message" optional="show"/>
                 <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'done'"
                        decoration-warning="state in ('awaiting_approval', 'failed')" decoration-danger="state == 'dead'"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="ict_retry_job_view_form" model="ir.ui.view">
@@ -31,11 +31,11 @@
             <form create="0" edit="0">
                 <header>
                     <button name="action_approve" type="object" string="Approve replay" class="btn-primary"
-                            invisible="state != 'awaiting_approval'" groups="vax_ict_core.group_ict_manager"/>
-                    <button name="action_run_now" type="object" string="Run now" invisible="state != 'pending'"
+                            attrs="{'invisible': [('state', '!=', 'awaiting_approval')]}" groups="vax_ict_core.group_ict_manager"/>
+                    <button name="action_run_now" type="object" string="Run now" attrs="{'invisible': [('state', '!=', 'pending')]}"
                             groups="vax_ict_core.group_ict_operator"/>
                     <button name="action_cancel" type="object" string="Cancel"
-                            invisible="state not in ('pending', 'awaiting_approval')" groups="vax_ict_core.group_ict_operator"
+                            attrs="{'invisible': [('state', 'not in', ['pending', 'awaiting_approval'])]}" groups="vax_ict_core.group_ict_operator"
                             confirm="Cancel this job?"/>
                     <field name="state" widget="statusbar" statusbar_visible="pending,running,done"/>
                 </header>
@@ -89,7 +89,7 @@
     <record id="ict_retry_job_action" model="ir.actions.act_window">
         <field name="name">Retry queue</field>
         <field name="res_model">ict.retry.job</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="context">{'search_default_waiting': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">The queue is empty</p>

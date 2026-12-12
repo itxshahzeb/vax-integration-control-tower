@@ -51,9 +51,14 @@ class IctEvent(models.Model):
     last_duplicate_at = fields.Datetime(readonly=True)
     processed_at = fields.Datetime(readonly=True)
 
-    _provider_event_unique = models.Constraint(
-        'UNIQUE(integration_id, provider_event_id)', "This provider event was already received.")
-    _state_received_idx = models.Index('(state, received_at)')
+    _sql_constraints = [
+        ('provider_event_unique', 'UNIQUE(integration_id, provider_event_id)',
+         "This provider event was already received."),
+    ]
+
+    def init(self):
+        self.env.cr.execute(
+            "CREATE INDEX IF NOT EXISTS ict_event_state_received_idx ON ict_event (state, received_at)")
 
     @api.model
     def _ingest(self, integration, envelope, raw_body=None, signature_valid=False, source='webhook'):

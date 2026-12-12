@@ -1,6 +1,6 @@
 {
     'name': "Integration Control Tower: Stripe",
-    'version': '19.0.1.0.0',
+    'version': '16.0.1.0.0',
     'category': 'Productivity/Integrations',
     'summary': "Stripe payment, refund, dispute and payout monitoring and reconciliation",
     'description': """

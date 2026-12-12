@@ -4,7 +4,7 @@
         <field name="name">vax.stripe.object.list</field>
         <field name="model">vax.stripe.object</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" delete="0" decoration-muted="status in ('canceled', 'failed')">
+            <tree create="0" edit="0" delete="0" decoration-muted="status in ('canceled', 'failed')">
                 <field name="stripe_created_at"/>
                 <field name="integration_id" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
@@ -19,7 +19,7 @@
                 <field name="settlement_currency_code" optional="hide"/>
                 <field name="payment_transaction_id"/>
                 <field name="matched" optional="hide"/>
-            </list>
+            </tree>
         </field>
     </record>
     <record id="vax_stripe_object_view_form" model="ir.ui.view">
@@ -28,7 +28,7 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <header>
-                    <button name="action_open_payment" type="object" string="Open Odoo payment" invisible="not payment_transaction_id"/>
+                    <button name="action_open_payment" type="object" string="Open Odoo payment" attrs="{'invisible': [('payment_transaction_id', '=', False)]}"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -46,7 +46,7 @@
                         <group string="Stripe">
                             <field name="status"/>
                             <field name="stripe_created_at"/>
-                            <field name="arrival_date" invisible="object_type != 'payout'"/>
+                            <field name="arrival_date" attrs="{'invisible': [('object_type', '!=', 'payout')]}"/>
                             <field name="payment_intent_id"/>
                             <field name="charge_id"/>
                             <field name="balance_transaction_id"/>
@@ -109,7 +109,7 @@
     <record id="vax_stripe_object_action" model="ir.actions.act_window">
         <field name="name">Stripe records</field>
         <field name="res_model">vax.stripe.object</field>
-        <field name="view_mode">list,form,pivot</field>
+        <field name="view_mode">tree,form,pivot</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">No Stripe record yet</p>
             <p>Payments, refunds, disputes and payouts appear here as Stripe events are processed.</p>
