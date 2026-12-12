@@ -6,6 +6,7 @@ from datetime import timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.sql import create_index
 
 _logger = logging.getLogger(__name__)
 
@@ -60,8 +61,14 @@ class IctRetryJob(models.Model):
     result_message = fields.Char(readonly=True)
     error_category = fields.Selection(related='transaction_id.error_category')
 
-    _idempotency_unique = models.Constraint('UNIQUE(idempotency_key)', "This job already exists.")
-    _claim_idx = models.Index("(scheduled_at, priority) WHERE state = 'pending'")
+    _sql_constraints = [
+        ('idempotency_unique', 'UNIQUE(idempotency_key)',
+         "This job already exists."),
+    ]
+
+    def init(self):
+        create_index(self.env.cr, 'ict_retry_job_claim_idx', self._table, ['scheduled_at', 'priority'],
+                     where="state = 'pending'")
 
     @api.model
     def _create_for(self, tx, kind, reason, delay=0, approval=False, priority=10):

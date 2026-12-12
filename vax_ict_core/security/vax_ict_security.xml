@@ -1,38 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="res_groups_privilege_ict" model="res.groups.privilege">
+    <record id="module_category_ict" model="ir.module.category">
         <field name="name">Integration Control Tower</field>
         <field name="sequence">60</field>
-        <field name="category_id" ref="base.module_category_productivity"/>
+        <field name="parent_id" ref="base.module_category_productivity"/>
     </record>
 
     <record id="group_ict_viewer" model="res.groups">
         <field name="name">Viewer</field>
-        <field name="sequence">10</field>
-        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="category_id" ref="module_category_ict"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         <field name="comment">Read-only: dashboard, transactions, sanitized events, audit.</field>
     </record>
     <record id="group_ict_operator" model="res.groups">
         <field name="name">Operator</field>
-        <field name="sequence">20</field>
-        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="category_id" ref="module_category_ict"/>
         <field name="implied_ids" eval="[(4, ref('group_ict_viewer'))]"/>
         <field name="comment">Retries failed transactions, requests replays (approved by a manager), resolves differences, works on assigned incidents.</field>
     </record>
     <record id="group_ict_manager" model="res.groups">
         <field name="name">Manager</field>
-        <field name="sequence">30</field>
-        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="category_id" ref="module_category_ict"/>
         <field name="implied_ids" eval="[(4, ref('group_ict_operator'))]"/>
         <field name="comment">Configures integrations, mappings, schedules and alerts; approves replays; manages every incident; test-environment credentials only.</field>
     </record>
     <record id="group_ict_admin" model="res.groups">
         <field name="name">Administrator</field>
-        <field name="sequence">40</field>
-        <field name="privilege_id" ref="res_groups_privilege_ict"/>
+        <field name="category_id" ref="module_category_ict"/>
         <field name="implied_ids" eval="[(4, ref('group_ict_manager'))]"/>
-        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
         <field name="comment">Everything, including live credentials, webhook URLs and raw payloads. Nobody can delete audit history.</field>
     </record>
 

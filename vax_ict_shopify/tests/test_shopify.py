@@ -108,7 +108,7 @@ class TestShopify(IctCommon):
         mug_line = order.order_line.filtered(lambda l: l.product_id == self.mug)
         self.assertEqual(mug_line.price_unit, 20.0)
         self.assertAlmostEqual(mug_line.discount, 12.5)
-        self.assertFalse(order.order_line.tax_ids)
+        self.assertFalse(order.order_line.tax_id)
         self.assertEqual(sorted(order.order_line.filtered(
             lambda l: l.product_id == self.shop.shopify_charges_product_id).mapped('name')), ['Shipping', 'Taxes'])
         self.assertEqual(order.state, 'draft')
@@ -260,10 +260,13 @@ class TestShopifyWebhook(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        had = 'ict_encryption_key' in config._runtime_options
-        config._runtime_options['ict_encryption_key'] = TEST_KEY
-        if not had:
-            cls.addClassCleanup(config._runtime_options.pop, 'ict_encryption_key', None)
+        had = 'ict_encryption_key' in config.options
+        saved = config.options.get('ict_encryption_key')
+        config.options['ict_encryption_key'] = TEST_KEY
+        if had:
+            cls.addClassCleanup(config.options.__setitem__, 'ict_encryption_key', saved)
+        else:
+            cls.addClassCleanup(config.options.pop, 'ict_encryption_key', None)
         cls.shop = cls.env['ict.integration'].create({
             'name': 'Shop', 'connector_id': cls.env.ref('vax_ict_shopify.ict_connector_shopify').id,
             'shopify_shop_domain': DOMAIN})

@@ -26,7 +26,10 @@ class IctSyncSchedule(models.Model):
     last_run_at = fields.Datetime(readonly=True)
     last_run_state = fields.Char(readonly=True)
 
-    _interval_positive = models.Constraint('CHECK(interval >= 5)', "Run at most every 5 minutes.")
+    _sql_constraints = [
+        ('interval_positive', 'CHECK(interval >= 5)',
+         "Run at most every 5 minutes."),
+    ]
 
     def _run(self):
         self.ensure_one()

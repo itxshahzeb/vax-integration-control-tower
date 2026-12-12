@@ -14,10 +14,13 @@ class TestDashboardUi(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        had = 'ict_encryption_key' in config._runtime_options
-        config._runtime_options['ict_encryption_key'] = TEST_KEY
-        if not had:
-            cls.addClassCleanup(config._runtime_options.pop, 'ict_encryption_key', None)
+        had = 'ict_encryption_key' in config.options
+        saved = config.options.get('ict_encryption_key')
+        config.options['ict_encryption_key'] = TEST_KEY
+        if had:
+            cls.addClassCleanup(config.options.__setitem__, 'ict_encryption_key', saved)
+        else:
+            cls.addClassCleanup(config.options.pop, 'ict_encryption_key', None)
         cls.company = cls.env['res.company'].create({'name': 'ICT UI company'})
         cls.user = new_test_user(cls.env, login='ict_ui', groups='base.group_user,vax_ict_core.group_ict_manager',
                                  company_id=cls.company.id, company_ids=[(6, 0, cls.company.ids)])

@@ -6,6 +6,7 @@ from psycopg2 import IntegrityError
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import mute_logger
+from odoo.tools.sql import create_index
 
 from ..services import backoff
 from ..services.errors import (ALERT_ADMIN, ERROR_CATEGORIES, UNKNOWN, UNKNOWN_MAX_ATTEMPTS, IctError,
@@ -67,9 +68,13 @@ class IctTransaction(models.Model):
     reconciliation_count = fields.Integer(compute='_compute_counts')
     audit_count = fields.Integer(compute='_compute_counts')
 
-    _idempotency_unique = models.Constraint(
-        'UNIQUE(integration_id, idempotency_key)', "This operation is already registered for the integration.")
-    _status_create_idx = models.Index('(status, create_date)')
+    _sql_constraints = [
+        ('idempotency_unique', 'UNIQUE(integration_id, idempotency_key)',
+         "This operation is already registered for the integration."),
+    ]
+
+    def init(self):
+        create_index(self.env.cr, 'ict_transaction_status_create_idx', self._table, ['status', 'create_date'])
 
     @api.depends('external_reference', 'external_id', 'event_type')
     def _compute_name(self):

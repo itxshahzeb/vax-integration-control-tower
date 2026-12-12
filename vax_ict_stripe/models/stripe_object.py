@@ -42,7 +42,10 @@ class VaxStripeObject(models.Model):
     payment_transaction_id = fields.Many2one('payment.transaction', "Odoo payment", index=True, ondelete='set null')
     matched = fields.Boolean(compute='_compute_matched', store=True)
 
-    _stripe_unique = models.Constraint('UNIQUE(integration_id, stripe_id)', "This Stripe object is already stored.")
+    _sql_constraints = [
+        ('stripe_unique', 'UNIQUE(integration_id, stripe_id)',
+         "This Stripe object is already stored."),
+    ]
 
     @api.depends('currency_code')
     def _compute_currency_id(self):

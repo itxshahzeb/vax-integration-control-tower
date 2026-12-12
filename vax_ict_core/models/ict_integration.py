@@ -29,7 +29,10 @@ class IctTag(models.Model):
     name = fields.Char(required=True, translate=True)
     color = fields.Integer()
 
-    _name_unique = models.Constraint('UNIQUE(name)', "Tag names must be unique.")
+    _sql_constraints = [
+        ('name_unique', 'UNIQUE(name)',
+         "Tag names must be unique."),
+    ]
 
 
 class IctIntegration(models.Model):

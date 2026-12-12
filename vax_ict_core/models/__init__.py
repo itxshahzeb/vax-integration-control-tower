@@ -13,3 +13,4 @@ from . import ict_alert
 from . import ict_sync_schedule
 from . import ict_dashboard
 from . import res_config_settings
+from . import ir_cron

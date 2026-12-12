@@ -375,7 +375,7 @@ class ShopifyService(ConnectorService):
                 'price_unit': price,
                 'technical_price_unit': price,
                 'discount': discount,
-                'tax_ids': [(6, 0, [])],
+                'tax_id': [(6, 0, [])],
             }))
             computed += gross - discount_amount
         charges = integration.shopify_charges_product_id
@@ -394,7 +394,7 @@ class ShopifyService(ConnectorService):
             raise IctError(_("Set the shipping / tax product on the integration."), VALIDATION)
         for name, amount in extra:
             lines.append((0, 0, {'product_id': charges.id, 'name': name, 'product_uom_qty': 1,
-                                 'price_unit': amount, 'technical_price_unit': amount, 'tax_ids': [(6, 0, [])]}))
+                                 'price_unit': amount, 'technical_price_unit': amount, 'tax_id': [(6, 0, [])]}))
         vals = {
             'partner_id': self._partner(env, data).id,
             'company_id': company.id,

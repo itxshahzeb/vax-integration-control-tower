@@ -18,9 +18,10 @@ class SaleOrder(models.Model):
     vax_shopify_refunded_amount = fields.Monetary("Refunded in Shopify", compute='_compute_vax_shopify_refunded',
                                                   store=True)
 
-    _vax_shopify_order_unique = models.Constraint(
-        'UNIQUE(vax_ict_integration_id, vax_shopify_order_id)',
-        "This Shopify order is already imported for this integration.")
+    _sql_constraints = [
+        ('vax_shopify_order_unique', 'UNIQUE(vax_ict_integration_id, vax_shopify_order_id)',
+         "This Shopify order is already imported for this integration."),
+    ]
 
     @api.depends('vax_shopify_refund_ids.amount')
     def _compute_vax_shopify_refunded(self):
