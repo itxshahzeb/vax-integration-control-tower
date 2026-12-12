@@ -1,6 +1,6 @@
 {
     'name': "Integration Control Tower",
-    'version': '17.0.1.0.1',
+    'version': '17.0.1.0.2',
     'category': 'Productivity/Integrations',
     'summary': "Monitor, reconcile and recover every critical integration in Odoo",
     'description': """
@@ -60,7 +60,7 @@ Connectors are separate addons (Shopify, Stripe).
     },
     'price': 29.0,
     'currency': 'USD',
-    'images': ['static/description/cover.png'],
+    'images': ['static/description/cover.gif', 'static/description/cover.png'],
     'installable': True,
     'application': True,
 }

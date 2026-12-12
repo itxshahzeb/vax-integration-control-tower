@@ -14,7 +14,7 @@ h1 span{color:var(--a)}
 .ver{position:absolute;left:64px;bottom:44px;display:flex;gap:8px}
 .ver span{font-size:14px;font-weight:700;background:rgba(255,255,255,.12);padding:6px 11px;border-radius:6px}
 .shot{position:absolute;right:-70px;top:96px;width:600px;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:6px solid rgba(255,255,255,.95);transform:perspective(1400px) rotateY(-14deg) rotateX(4deg)}
-.badge{position:absolute;right:46px;bottom:40px;background:#fff;color:#14213d;border-radius:14px;padding:14px 20px;box-shadow:0 14px 30px rgba(0,0,0,.35);font-weight:800;font-size:18px;display:flex;align-items:center;gap:12px}
+.badge{transform-origin:right bottom;position:absolute;right:46px;bottom:40px;background:#fff;color:#14213d;border-radius:14px;padding:14px 20px;box-shadow:0 14px 30px rgba(0,0,0,.35);font-weight:800;font-size:18px;display:flex;align-items:center;gap:12px}
 .badge .dot{width:14px;height:14px;border-radius:50%;background:var(--a)}
 .badge small{display:block;font-weight:600;color:#5a6b85;font-size:13px}
 </style></head><body>
@@ -27,7 +27,7 @@ h1 span{color:var(--a)}
   <div class="f"><i>✓</i>Auto-retry &amp; dead-letter recovery</div>
   <div class="f"><i>✓</i>Reconciliation, incidents &amp; audit log</div></div>
  <img class="shot" src="../../vax_ict_core/static/description/screenshots/01_dashboard.png">
- <div class="badge"><span class="dot"></span><div>95.6% success<small>45 events · 0 queued</small></div></div>
+ <div class="badge"><span class="dot"></span><div><span data-to="95.6" data-dec="1" data-suf="%">95.6%</span> success<small>45 events · 0 queued</small></div></div>
  <div class="ver"><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>Community &amp; Enterprise</span></div>
 </div>
 <div class="c" id="shopify" style="--a:#a6e36b;--a2:#3d6b1f">
@@ -51,7 +51,39 @@ h1 span{color:var(--a)}
   <div class="f"><i>✓</i>Matched to Odoo payment transactions</div>
   <div class="f"><i>✓</i>Missing &amp; mismatched payments flagged</div></div>
  <img class="shot" src="../../vax_ict_core/static/description/screenshots/11_stripe_records.png">
- <div class="badge"><span class="dot"></span><div>$758.00 gross<small>$25.27 fees · $732.73 net</small></div></div>
+ <div class="badge"><span class="dot"></span><div><span data-to="758" data-dec="2" data-pre="$">$758.00</span> gross<small>$25.27 fees · $732.73 net</small></div></div>
  <div class="ver"><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>Community &amp; Enterprise</span></div>
 </div>
+
+<script>
+// Deterministic animation: render(t) with t in [0,1]; used to export GIF frames.
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const seg = (t, a, b) => ease((t - a) / (b - a));
+window.render = function (t) {
+  document.querySelectorAll('.c').forEach(c => {
+    const shot = c.querySelector('.shot');
+    const k = seg(t, 0.0, 0.28);
+    shot.style.opacity = k;
+    shot.style.transform = `perspective(1400px) rotateY(${-14 - (1 - k) * 18}deg) rotateX(4deg) translateX(${(1 - k) * 220}px)`;
+    const h = seg(t, 0.0, 0.2);
+    c.querySelector('h1').style.opacity = h;
+    c.querySelector('h1').style.transform = `translateY(${(1 - h) * 24}px)`;
+    c.querySelector('.sub').style.opacity = seg(t, 0.08, 0.28);
+    c.querySelectorAll('.f').forEach((f, i) => {
+      const a = seg(t, 0.25 + i * 0.1, 0.38 + i * 0.1);
+      f.style.opacity = a; f.style.transform = `translateX(${(1 - a) * -30}px)`;
+    });
+    const b = c.querySelector('.badge'), bk = seg(t, 0.58, 0.72);
+    b.style.opacity = bk; b.style.transform = `scale(${0.6 + bk * 0.4})`;
+    const num = b.querySelector('[data-to]');
+    if (num) {
+      const to = parseFloat(num.dataset.to), dec = +(num.dataset.dec || 0);
+      num.textContent = (num.dataset.pre || '') + (to * seg(t, 0.6, 0.85)).toFixed(dec) + (num.dataset.suf || '');
+    }
+    const g = c.querySelector('.glow');
+    g.style.opacity = 0.25 + 0.15 * Math.sin(t * Math.PI * 2);
+  });
+};
+window.addEventListener('load', () => render(1));
+</script>
 </body></html>
