@@ -1,6 +1,6 @@
 {
     'name': "Stripe Connector – Control Tower",
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'category': 'Productivity/Integrations',
     'summary': "Stripe payment, refund, dispute and payout monitoring and reconciliation",
     'description': """
@@ -31,7 +31,7 @@ Stripe connector for Integration Control Tower
     ],
     'price': 50.0,
     'currency': 'USD',
-    'images': ['static/description/cover.png'],
+    'images': ['static/description/cover.gif', 'static/description/cover.png'],
     'installable': True,
     'application': False,
 }
