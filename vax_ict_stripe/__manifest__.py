@@ -1,6 +1,6 @@
 {
-    'name': "Integration Control Tower: Stripe",
-    'version': '17.0.1.0.0',
+    'name': "Stripe Connector – Control Tower",
+    'version': '17.0.1.0.1',
     'category': 'Productivity/Integrations',
     'summary': "Stripe payment, refund, dispute and payout monitoring and reconciliation",
     'description': """
