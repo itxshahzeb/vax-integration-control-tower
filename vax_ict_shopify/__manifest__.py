@@ -1,6 +1,6 @@
 {
     'name': "Shopify Connector – Control Tower",
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Productivity/Integrations',
     'summary': "Shopify orders and refunds into Odoo, monitored and reconciled by the Control Tower",
     'description': """
@@ -30,7 +30,7 @@ Shopify connector for Integration Control Tower
     ],
     'price': 70.0,
     'currency': 'USD',
-    'images': ['static/description/cover.png'],
+    'images': ['static/description/cover.gif', 'static/description/cover.png'],
     'installable': True,
     'application': False,
 }
